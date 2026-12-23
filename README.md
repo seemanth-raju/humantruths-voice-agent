@@ -7,7 +7,7 @@ The interview has a greeting, verbal consent and an 18+ check. It then holds an 
 | Deliverable | Where |
 |---|---|
 | Sample call (full voice pipeline, Lingala, simulated participant) | [examples/sample_voice_call_ln.json](examples/sample_voice_call_ln.json) · [report](examples/sample_voice_call_ln_report.json) |
-| Verification | `./scripts/verify.sh`, about 480 tests, no credentials needed · [docs/EVALUATION.md](docs/EVALUATION.md) |
+| Verification | `./scripts/verify.sh`, about 550 tests, no credentials needed · [docs/EVALUATION.md](docs/EVALUATION.md) |
 | Interview design | [docs/INTERVIEW_GUIDE.md](docs/INTERVIEW_GUIDE.md) · provider research: [docs/LINGALA_RESEARCH.md](docs/LINGALA_RESEARCH.md) |
 
 ## Design in one paragraph
@@ -95,7 +95,7 @@ If the transcript makes no sense, the model says so and asks again in simpler wo
 - **Skip:** "I don't want to answer that", "leka motuna".
 - **Repeat:** "zongela".
 
-Withdrawal is checked before anything else in every phase. An explicit request ("Please end this call", "Stop recording", "Je veux arrêter", "Nalingi kotika") closes the call at once. "They should stop giving vaccines", "I want to stop taking vaccines" and "I don't want to stop" are not withdrawals and stay research data. When it is not clear ("Stop, I'm tired", "Goodbye" in the middle of the interview), the agent asks "Would you like to stop?". The interview resumes only on a clear "no" or "continue"; an unclear reply is asked once more in plain words, and a second unclear reply closes the call as withdrawn, because continuing without a clear wish to continue is the worse mistake.
+Withdrawal is checked before anything else in every phase. An explicit request ("Please end this call", "Stop recording", "I don't wish to continue", "Je veux arrêter", "Nalingi kotika") closes the call at once. "They should stop giving vaccines", "I want to stop taking vaccines", "I don't want to continue vaccinating my kids" and "I don't want to stop" are not withdrawals and stay research data. When it is not clear ("Stop, I'm tired", "Goodbye" in the middle of the interview), the agent asks "Would you like to stop?". The interview resumes only on a clear "no" or "continue"; an unclear reply is asked once more in plain words, and a second unclear reply closes the call as withdrawn, because continuing without a clear wish to continue is the worse mistake.
 
 A skip ("Please skip this question", "Passez cette question", "Leka motuna oyo") is final. The policy closes the objective itself and no model is consulted for that turn, so a model cannot reopen a topic the participant declined. The record validator also rejects any record in which that happened.
 
@@ -144,7 +144,7 @@ Examples (fictional, simulated participants): [voice call](examples/sample_voice
 
 | Tool | What it exercises |
 |---|---|
-| `./scripts/verify.sh` | ~480 unit tests and scripted scenarios: gates, withdrawal/skip phrasing, silence, time limit, model guardrails (invented evidence, closed objectives, repeated questions, stop confirmation, late proposals after barge-in), real Pipecat frame flow |
+| `./scripts/verify.sh` | ~550 unit tests and scripted scenarios: gates, withdrawal/skip phrasing, silence, time limit, model guardrails (invented evidence, closed objectives, repeated questions, stop confirmation, late proposals after barge-in), real Pipecat frame flow |
 | `./scripts/simulate.sh converse --persona mother --language ln` | The real interviewer against a model-played participant, with English glosses: lets someone without Lingala read the conversation. Personas: `mother`, `nurse_trust`, `reluctant` |
 | `./scripts/simulate.sh voice_converse --persona mother` | The full voice pipeline with an unscripted participant: an LLM persona speaks through ElevenLabs into the real VAD, speech recognition, LLM interviewer and Eleven v3, including a barge-in. Writes `call.wav` (participant left, agent right), the record and a report |
 | `./scripts/simulate.sh audio --scenario mixed` | Scripted synthetic audio through the same pipeline with the fixed fallback questions; regression for gates, switching and barge-in |

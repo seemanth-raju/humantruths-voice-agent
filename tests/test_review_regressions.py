@@ -608,3 +608,47 @@ def test_talking_about_skipping_something_is_an_answer(text):
     asked = i.active_objective
     i.respond(text)
     assert i.objectives[asked]["status"] != "skipped" and i.answers[-1]["text"] == text
+
+
+# ---- "I don't wish to continue": the interview, or something else in their life? ----
+
+NOT_CONTINUING = [
+    "I don't wish to continue anymore.", "I don't want to continue", "I do not wish to continue", "I'd rather not continue",
+    "I would like to discontinue", "I no longer want to continue", "I don't want to do this anymore", "I don't want to go on",
+    "I can't continue", "I want to leave", "I don't want to continue with this interview", "I don't want to continue taking part",
+    "Je ne souhaite plus continuer", "Je ne veux plus continuer", "Je préfère ne pas continuer", "Je ne peux plus continuer",
+    "Nalingi kokoba te", "Nalingi kokoba lisusu te", "Nalingi lisusu kokoba te", "Nakoki kokoba te"]
+CONTINUING_SOMETHING_ELSE = [
+    "I don't want to continue vaccinating my kids", "I don't wish to continue the vaccines",
+    "I can't continue to pay for the transport", "I don't want to continue taking the medicine",
+    "My wife doesn't wish to continue", "I want to leave the village", "I'd like to leave my job at the market",
+    "Je ne veux plus continuer à vacciner mes enfants", "Je ne souhaite plus continuer les vaccins",
+    "Je veux partir au village", "Nalingi kokoba kozwa mangwele te"]
+
+
+def _language_of(text):
+    return "fr" if text.startswith("Je") else "ln" if text.startswith("Na") else "en"
+
+
+@pytest.mark.parametrize("text", NOT_CONTINUING)
+@pytest.mark.parametrize("phase", ["consent", "eligibility", "research"])
+def test_not_wishing_to_continue_ends_the_interview(text, phase):
+    assert withdrawal(text) == "confirmed" and command(text) == "stop"
+    language = _language_of(text)
+    i = Interview(language=language)
+    i.start()
+    if phase != "consent":
+        i.respond(YES[language])
+    if phase == "research":
+        i.respond(ADULT[language])
+    i.respond(text)
+    assert i.status == "withdrawn" and not i.answers and not i.pending_llm
+    assert validate_record(i.record())["passed"]
+
+
+@pytest.mark.parametrize("text", CONTINUING_SOMETHING_ELSE)
+def test_not_continuing_something_else_is_an_answer(text):
+    assert withdrawal(text) is None and command(text) is None
+    i = research(_language_of(text))
+    i.respond(text)
+    assert i.status == "active" and not i.confirming_stop and i.answers[-1]["text"] == text

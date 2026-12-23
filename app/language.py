@@ -349,8 +349,20 @@ _STOP_EXPLICIT = re.compile(
     r"coupez|stopper|stoppez|kata|tokata|kokata|tika|totika|kotika|sukisa|tosukisa)\b (?:\w+ ){0,2}" + _END_NOUN + r"\b"
     r"|\bstop (?:\w+ )?recording\b|\bhang up\b|\braccroch\w*\b|\bwithdraw my consent\b|\bi withdraw\b"
     r"|\bwant to withdraw\b|\bretire mon consentement\b|\bmettre fin\b|\bend interview\b"
-    r"|\b(?:don t|dont|do not) want to continue\b|\bje ne veux (?:plus|pas) continuer\b"
-    r"|\bnalingi lisusu te\b|\bnalingi kokoba te\b|\bnakoki kokoba te\b|\btosukisa awa\b")
+    r"|\bnalingi lisusu te\b|\b(?:nalingi|nakoki) (?:lisusu )?kokoba (?:lisusu )?te\b|\btosukisa awa\b")
+# "I don't wish to continue" ends the call; "I don't want to continue vaccinating my kids" is
+# an answer. What follows decides, and it must be the participant speaking for themselves.
+_NOT_CONTINUING = re.compile(
+    r"\bi (?:really |just )?(?:(?:don t|dont|do not) (?:really )?(?:want|wish|care|feel able) to|"
+    r"no longer (?:want|wish) to|(?:d|would) (?:rather|prefer) not(?: to)?|prefer not to|can t|cannot|can not|won t|will not) "
+    r"(?:continue|go on|carry on|keep going)\b"
+    r"|\bi (?:(?:want|wish|need) to|(?:d|would) like to) discontinue\b"
+    r"|\bje ne (?:veux|souhaite|desire|peux) (?:plus|pas) continuer\b"
+    r"|\bje prefere(?:rais)? ne (?:pas|plus) continuer\b")
+# These say it only when nothing else follows: "I want to leave the village" is an answer.
+_LEAVING = re.compile(r"\bi (?:(?:don t|dont|do not) want to do (?:this|it) any ?more|"
+                      r"(?:(?:want|wish) to|(?:d|would) like to) leave)\b"
+                      r"|\bje (?:veux|voudrais|souhaite) partir\b")
 # "I don't want to stop" is the opposite of a withdrawal.
 _STOP_NEGATED = re.compile(
     r"\b(?:don t|dont|do not|never|didn t|did not|won t|wouldn t|not) "
@@ -371,7 +383,7 @@ _POLITE_PHRASES = ("right now", "tout de suite", "s il vous plait", "s il te pla
 _POLITE = {"now", "here", "please", "today", "thanks", "sir", "madam", "immediately", "there", "ok", "okay", "sorry",
            "this", "that", "it", "all", "maintenant", "ici", "merci", "svp", "la", "sasaipi", "sikoyo", "awa", "boye",
            "oyo", "yes", "no", "oui", "non", "ee", "te", "i", "we", "let", "s", "us", "can", "just", "je", "on",
-           "to", "want"}
+           "to", "want", "anymore", "any", "more", "longer", "further", "with", "and", "plus", "avec", "ca"}
 _ABOUT_THE_CALL = {"call", "interview", "conversation", "recording", "survey", "session", "study", "discussion",
                    "questions", "appel", "entretien", "enregistrement", "etude", "masolo", "telefone", "mituna",
                    "talking", "answering", "asking", "participating", "speaking", "parler", "repondre", "participer",
@@ -413,6 +425,15 @@ def withdrawal(text):
                    key=lambda v: (v == "confirmed", v == "possible"), default=None)
     words = t.split()
     if _STOP_EXPLICIT.search(t):
+        return "confirmed"
+    found = _NOT_CONTINUING.search(t)
+    if found:
+        after = t[found.end():].replace("taking part", "participating").split()
+        verdict = _what_follows(after)
+        # "continue to work", "continuer à vacciner": something else they do.
+        return None if verdict == "possible" and after[0] in {"to", "a"} else verdict
+    found = _LEAVING.search(t)
+    if found and _what_follows(t[found.end():].split()) == "confirmed":
         return "confirmed"
     for phrase in STOP_PHRASES:
         found = re.search(r"(?<!\w)" + phrase + r"(?!\w)", t)
