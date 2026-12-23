@@ -6,7 +6,7 @@ The interview has a greeting, verbal consent and an 18+ check. It then holds an 
 
 | Deliverable | Where |
 |---|---|
-| Sample call (full voice pipeline, Lingala, simulated participant) | [examples/sample_voice_call_ln.json](examples/sample_voice_call_ln.json) · [report](examples/sample_voice_call_ln_report.json) |
+| Sample call (full voice pipeline, Lingala, simulated participant) | [examples/sample_voice_call_ln.json](examples/sample_voice_call_ln.json) · [report](examples/sample_voice_call_ln_report.json) · [41 s of audio with an interruption](examples/sample_voice_call_ln_interruption.m4a) |
 | Verification | `./scripts/verify.sh`, about 550 tests, no credentials needed · [docs/EVALUATION.md](docs/EVALUATION.md) |
 | Interview design | [docs/INTERVIEW_GUIDE.md](docs/INTERVIEW_GUIDE.md) · provider research: [docs/LINGALA_RESEARCH.md](docs/LINGALA_RESEARCH.md) |
 
@@ -139,6 +139,8 @@ One JSON document per call, stored in SQLite (`DATABASE_PATH`) and exported with
 It does not judge language quality.
 
 Examples (fictional, simulated participants): [voice call](examples/sample_voice_call_ln.json) and [text-only conversation](examples/sample_simulated_conversation_ln.json).
+
+The [audio excerpt](examples/sample_voice_call_ln_interruption.m4a) is from that voice call (transcript entries 8 to 10). The male voice is the interviewer; the female voice is the simulated participant, who cuts in with "Ah, wait" just after the interviewer starts a question. The interviewer stops, listens and asks again. The excerpt was cleaned for listening: small gaps added by the test recorder were removed and the volume was levelled.
 
 ## Testing
 
