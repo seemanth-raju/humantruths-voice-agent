@@ -160,7 +160,7 @@ From the sample call: Lingala, simulated participant, 3.8 minutes, completed. Me
 | Interruption | participant talked over the start of a question; the question was taken back and both parts of the answer joined |
 | Lingala word error rate, intended vs recognised | 0.54 (often word boundaries: "na ngai" → "nangai") |
 
-English, two browser calls with a human speaker (4.4 and 3.8 minutes): both completed and the agent never spoke over the participant. In the second call the first sound came 1.7 s after the participant stopped, and the question itself after 2.9 s (medians). About 1.4 s of that is deliberate quiet, so that a pause is not mistaken for the end of an answer. Each call also had silences of 7–9 s. Two causes were found and fixed afterwards, and simulated calls since then stay under 4.5 s; that still needs confirming with a human.
+English, three browser calls with a human speaker (2.7 to 4.4 minutes): all completed and the agent never spoke over the participant. In the latest call the first sound came 1.7 s after the participant stopped, and the question itself after 2.8 s (medians). About 1.4 s of that is deliberate quiet, so that a pause is not mistaken for the end of an answer. The first two calls also had silences of 7–9 s. Two causes were found and fixed, and the longest wait in the third call was 4.3 s.
 
 These times run from the end of the participant's speech to the *start* of the agent's audio. They are not model time-to-first-token: the agent waits for the model's complete reply, because it is checked before it is spoken.
 
@@ -168,6 +168,7 @@ These times run from the end of the participant's speech to the *start* of the a
 
 - **Lingala quality is unverified.** The fixed Lingala prompts are drafts, and generated questions can contain wrong or unnatural words. The English gloss is written by the same model, so it shows what was *meant*, not what was said. A native speaker must review both before this is used with participants.
 - **Lingala recognition is still weak.** Longer answers contain many misspelled or wrongly split words. The interviewer usually follows the meaning, but it can misread who did what. Quote checks prove a quote is in the transcript, not that the transcript is right. Transcripts are stored as recognised, never corrected.
+- **Findings need a human reader.** Quotes are checked against the transcript; the wording of summaries and findings is not. In one English call the participant called waiting among sick patients "pain", and the summary reported physical pain from the injection.
 - The simulated participant is an LLM with a synthetic voice, from the same company as the recogniser. That may flatter recognition.
 - The next question starts about 3 s after an English answer and nearly 4 s after a Lingala one, where both the model and the voice are slower. A short listening sound ("Mm-hm") covers part of the wait in most turns.
 - Speech providers process audio before consent is recognised. The LLM receives research turns only after both gates. ElevenLabs and Google (or Groq) are external processors; retention terms must be settled before real research.

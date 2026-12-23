@@ -67,16 +67,18 @@ The clips use ElevenLabs voices, which may favour ElevenLabs. Two settings matte
 
 ## 5. English calls with a human in the browser
 
-| | Call 1 | Call 2 |
-|---|---:|---:|
-| Length, outcome | 4.4 min, completed | 3.8 min, completed |
-| Agent spoke before the participant had finished | 0 | 0 |
-| End of speech → first audio of the question, median | 2.7 s | 2.9 s |
-| Longest wait | 8.6 s | 7.8 s |
+| | Call 1 | Call 2 | Call 3, after the fixes below |
+|---|---:|---:|---:|
+| Length, outcome | 4.4 min, completed | 3.8 min, completed | 2.7 min, completed |
+| Agent spoke before the participant had finished | 0 | 0 | 0 |
+| End of speech → first audio of the question, median | 2.7 s | 2.9 s | 2.8 s |
+| Longest wait | 8.6 s | 7.8 s | 4.3 s |
 
-In call 2 the first sound of any kind came after 1.7 s (median), because a listening sound plays while the question is prepared.
+In calls 2 and 3 the first sound of any kind came after 1.7 s (median), because a listening sound plays while the question is prepared.
 
-The long waits had two causes. Pipecat's 5 s fallback ran when the last words arrived late; it is now 1 s. And when live and final text arrived within milliseconds of each other, Pipecat's interruption handling discarded the final text. Replaying 72 event timings, the old code lost words in 9 and the current code in none. The second is the likely cause in call 2, not a proven one.
+The long waits had two causes. Pipecat's 5 s fallback ran when the last words arrived late; it is now 1 s. And when live and final text arrived within milliseconds of each other, Pipecat's interruption handling discarded the final text. Replaying 72 event timings, the old code lost words in 9 and the current code in none. The second is the likely cause in call 2, not a proven one. In call 3 the longest wait was one slow model reply (3.4 s, just inside the 3.5 s deadline). One call is encouraging, not proof.
+
+Call 3 also showed two weaknesses. The participant said that waiting among sick patients was "pain"; the summary turned this into physical pain from the injection, which nobody said. Quotes are verified, the wording around them is not, so findings need a human reader. And one question was yes/no ("Was there anything about that hour of waiting that made it feel long or difficult?").
 
 ## 6. Latency
 
