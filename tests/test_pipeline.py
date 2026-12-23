@@ -399,7 +399,7 @@ async def test_age_answer_in_two_pieces_is_one_answer(tmp_path):
     task = PipelineTask(Pipeline([make_aggregator(interrupt_min_words=1), controller, tts, OutputTelemetry(controller)]))
     runner = asyncio.create_task(PipelineRunner(handle_sigint=False).run(task))
     try:
-        for piece in ("Yeah.", "I make it."):
+        for piece in ("Yeah.", "I'm eighteen."):
             await task.queue_frames([VADUserStartedSpeakingFrame(),
                                      TranscriptionFrame(piece, "test", utc(), finalized=True),
                                      VADUserStoppedSpeakingFrame()])

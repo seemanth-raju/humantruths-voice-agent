@@ -55,7 +55,8 @@ class ParticipantVoice:
         self.tts = build_tts(http, voice_id=voice_id, language=language)
         self.capture = Capture()
         self.task = PipelineTask(Pipeline([self.tts, self.capture]),
-                                 params=PipelineParams(audio_out_sample_rate=RATE), enable_rtvi=False)
+                                 params=PipelineParams(audio_out_sample_rate=RATE), enable_rtvi=False,
+                                 idle_timeout_secs=None)  # it never "speaks", so Pipecat would cancel it after 300 s
         self.runner = asyncio.create_task(PipelineRunner(handle_sigint=False).run(self.task))
 
     async def say(self, text):

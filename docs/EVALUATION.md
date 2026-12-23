@@ -4,10 +4,10 @@ What has been measured, how, and what it does and does not show. Lingala partici
 
 ## 1. Automated checks (no credentials)
 
-`./scripts/verify.sh` runs about 350 tests and six scripted scenarios. They cover:
+`./scripts/verify.sh` runs about 480 tests and six scripted scenarios. They cover:
 
-- **Gates:** consent and age in English, French and Lingala. Natural phrasing such as "Oui, bien sûr, pas de problème" passes. Hedges such as "I think so, but I'm not sure" get the question again. Confusion, conditions and worries are never consent ("I am confused", "Je ne sais pas", "Nayebi te"). Minors are closed out however they say it ("I'm under 18", "Je suis mineur", "not 18 yet"); someone else's age ("My son is 18") is asked again. Nothing is stored before both gates pass.
-- **Participant control:** withdrawal anywhere in a short turn ("Je veux arrêter maintenant") in every phase. Explicit requests ("Please end this call", "Stop recording") close the call; "I don't want to stop" and "I want to stop taking vaccines" do not. An unclear reply to "Would you like to stop?" never resumes the interview. A skip is final: no model proposal can reopen it. Repeat after a silence check-in repeats the real question. "They should stop giving vaccines" stays research data.
+- **Gates:** consent and age in English, French and Lingala. Natural phrasing such as "Oui, bien sûr, pas de problème" passes. Hedges such as "I think so, but I'm not sure" get the question again. Confusion, conditions and worries are never consent ("I am confused", "Je ne sais pas", "Nayebi te"). A leading "yes" counts only when plain agreement follows, so it does not override a refusal, an inability or a request for information. An age below 18 beats "I'm an adult", and doubtful or contradictory ages are asked again. Minors are closed out however they say it ("I'm under 18", "Je suis mineur", "not 18 yet"); someone else's age ("My son is 18") is asked again. Nothing is stored before both gates pass.
+- **Participant control:** withdrawal anywhere in a short turn ("Je veux arrêter maintenant") in every phase. Explicit requests ("Please end this call", "Stop recording") close the call; "I don't want to stop" and "I want to stop taking vaccines" do not. An unclear reply to "Would you like to stop?" never resumes the interview. An unrelated negation does not hide a request to end ("We never stop working. Please end this call."). A skip is final: no model proposal can reopen it. Repeat after a silence check-in repeats the real question. "They should stop giving vaccines" stays research data.
 - **Silence and time:** check-in, offer, close; at a gate, re-ask the gate; the time limit moves to wrap-up, also when the participant only asks for repeats, and a hard limit (`INTERVIEW_HARD_LIMIT_GRACE_SECONDS` after it) closes the call in any phase.
 - **Model guardrails:**
   - coverage claimed with an invented quote is ignored; quotes match whole words only and only answer turns can be cited,
@@ -78,6 +78,24 @@ Scripted clips through live recognition (`simulate.sh audio --scenario control_e
 
 These found a fault that text tests had missed. "Nayebi te" (I don't know) was recognised as "Naye bi, te" and ended the call as a refusal, and an age of 17 written "nambula zomi nansambo" was not understood. Split words are now rejoined, and words that were not understood before "te" lead to the question being asked again.
 
+### Final code
+
+| | English | Lingala |
+|---|---:|---:|
+| Length, outcome | 3.7 min, completed | 5.6 min, completed |
+| LLM questions applied | 10 / 10 | 9 / 10 |
+| End of speech → question, median | 2.9 s | 3.8 s |
+| Longest wait | 3.5 s | 5.3 s |
+| Word error rate | 0.07 | 0.83 (see below) |
+
+Consent, age, a barge-in, all four objectives and structural validation passed in both. The scripted checks above also passed again in all three languages. Across the English runs on nearly identical code the median was 2.8 to 3.3 s and the longest wait 3.5 to 4.5 s; it follows the speed of the model's replies.
+
+- **Two Lingala runs before this one did not finish.** Pipecat cancels a pipeline that has been idle for 300 s, and the harness's participant voice counted as idle, so the simulated participant fell silent after five minutes. Real calls are not affected: speech from either side resets that timer. The harness is fixed.
+- **Recognition sometimes writes Lingala in Cyrillic.** The app spells it back in Latin letters before using it and the conversations continued normally, but the word error rate compares the raw text, so those runs score 0.8 to 0.9.
+- **Question style is still a weakness.** The Lingala interviewer asked several yes/no or either/or questions ("is it easy or hard for you to go to the health center?").
+
+**Docker.** The image was rebuilt from this code. A scripted WebRTC client held a ten-turn English call with the container: "I am confused" and "My son is 18" were asked again, "Stop, I'm tired" → "I'm not sure" was clarified, "Skip this question" skipped the objective, and "Please end this call" ended it as withdrawn. The record passed validation.
+
 ## 4. Recognition: ElevenLabs against Gladia
 
 | Test | ElevenLabs Scribe realtime | Gladia solaria-1 |
@@ -147,7 +165,7 @@ Caveats: the participant's Lingala was written by an LLM and spoken by a non-nat
 
 - Native-speaker review of the fixed Lingala prompts and of generated questions. Model glosses are not a check: in one earlier case the Lingala said "who is stealing your news" and the gloss said "who gives you information".
 - Recognition of real Lingala speakers.
-- A call from a browser to the Docker container. A scripted WebRTC client on the host completed the gates and a research turn with the container (Colima, macOS).
+- A call from a browser to the Docker container. A scripted WebRTC client on the host completed a ten-turn call with the container (Colima, macOS).
 - Interviews longer than about 5 minutes with audio. The text simulator and the time limit are the evidence for the 30-minute design.
 
 Earlier results for the v1 fixed questionnaire are in [archive/EVALUATION_v1.md](archive/EVALUATION_v1.md).

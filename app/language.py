@@ -58,7 +58,7 @@ def reply_language(current, text, provider_languages=()):
         return "ln", "lingala_turn"
     return current, None
 
-_NEUTRAL = ("no problem", "pas de probleme", "pas de souci", "likambo te")
+_NEUTRAL = ("no problem", "no worries", "no objection", "no issue", "pas de probleme", "pas de souci", "likambo te")
 _YES_FIRST = {"yes", "yeah", "yep", "oui", "ouais", "ee", "e", "iyo"}
 # Agreement must be explicit. "I am" and "I do" only count as the whole answer: inside a
 # sentence they say nothing ("I am confused", "I do have a question").
@@ -72,7 +72,25 @@ _REFUSALS = (
     "do not agree", "don t agree", "dont agree", "do not consent", "don t consent", "dont consent",
     "do not want to", "don t want to", "dont want to", "not interested", "i disagree", "i decline",
     "i refuse", "i will not participate", "ne veux pas", "n accepte pas", "pas d accord", "je refuse",
+    # Unable or unwilling, however the sentence begins ("Yes, I can't consent").
+    "can t", "cant", "cannot", "can not", "unable", "not able", "won t", "wont", "will not", "refuse", "decline",
+    "ne peux pas", "ne peut pas", "ne vais pas", "pas possible", "impossible",
 )
+# What may follow an opening "yes" and still be plain agreement. Anything else ("Yes, I would
+# prefer to leave") is asked again, because no list of refusals is ever complete.
+_AGREEABLE = set("""i am m do did will can may we you it is s that this the a to with me my for and all now so just
+    please sure okay ok fine good great alright right well absolutely definitely certainly course perfect sounds very
+    thanks thank happy glad take part participate join save record answers responses start begin ready let go ahead
+    hello hi sir madam totally understood older over adult years old one
+    merci bien sur tout a fait absolument vous pouvez allez y je j ai suis ca c est va pret prete commencer participer
+    volontiers parfait enregistrer mes reponses majeur majeure bonjour madame monsieur
+    malamu matondi mingi na nazali nalingi tokoki okoki kobanda kosangana ya solo yo ngai mokolo mbote penza mpenza
+    """.split()) | _YES_FIRST
+# Asking to know more first is not agreement ("Yes, tell me more").
+_ASKS_MORE = re.compile(
+    r"\b(?:more|tell me|explain|what|why|how|who|which|information|info|details|understand|clarify|"
+    r"plus d|dites moi|expliquez|explique|expliquer|pourquoi|comment|quoi|qui|renseignements|comprendre|"
+    r"limbola|limbwela|koyeba|nini|ndenge nini|nani)\b")
 # Doubt, a condition or a question in the same breath: ask again instead of assuming.
 _HEDGES = ("not", "maybe", "perhaps", "i think", "i guess", "depends", "but", "if", "unless", "only", "first",
            "before", "wait", "confused", "unsure", "uncomfortable", "hesitant", "worried", "afraid", "question", "minor",
@@ -108,13 +126,13 @@ def yes_no(text):
     # A misheard verb before "te" is asked again: a call must not end on words nobody understood.
     refused = words[-1] == "te" and (set(words) == {"te"} or words[-2] == "nazali"
                                     or bool(_REFUSABLE & set(words)))
-    negative = (words[0] in _NO_FIRST or refused
+    negative = (words[0] in _NO_FIRST or refused or any(w in {"no", "nope", "non"} for w in words)
                 or any(contains(t, p) for p in _REFUSALS))
-    positive = (words[0] in _YES_FIRST or " ".join(core) in _YES_EXACT
+    positive = (words[0] in _YES_FIRST and all(w in _AGREEABLE for w in words) or " ".join(core) in _YES_EXACT
                 or any(contains(t, p) for p in _YES_PHRASES))
     if negative:
-        return None if positive and words[0] in _YES_FIRST and words[-1] != "te" else False
-    if positive and "?" not in text and not any(contains(t, h) for h in _HEDGES):
+        return None if words[0] in _YES_FIRST and words[-1] != "te" else False
+    if positive and "?" not in text and not any(contains(t, h) for h in _HEDGES) and not _ASKS_MORE.search(t):
         return True
     return None
 
@@ -242,7 +260,25 @@ _BARE_AGE = re.compile(r"(?:i am aged |im aged |i am |i m |im |j ai |nazali na m
                        + r"(\d{1,3})(?: years old| year old| years| ans| an| mbula)?(?: now| already| deja| old)?")
 
 
+_UNSURE_AGE = re.compile(r"\b(?:think|guess|maybe|perhaps|probably|possibly|might|may be|about|around|roughly|"
+                         r"approximately|not sure|unsure|don t know|suppose|crois|pense|peut etre|environ|a peu pres|"
+                         r"probablement|sais pas|ntango mosusu|nakanisi|nayebi)\b")
+
+
 def adult_answer(text):
+    """True (18 or older), False (younger) or None (ask again). Eligibility is granted
+    only when nothing in the answer says otherwise: an age below 18 beats "I'm an adult",
+    and doubt ("I think I'm 18") or any other number below 18 is asked again."""
+    result = _adult_answer(text)
+    if result is True:
+        d = _with_digits(normalize(text))
+        ages = [int(n) for n in re.findall(r"\d+", d)] + [a for a in [lingala_age(normalize(text))] if a is not None]
+        if _UNSURE_AGE.search(d) or any(a < 18 for a in ages):
+            return None
+    return result
+
+
+def _adult_answer(text):
     """True (18 or older), False (younger) or None (ask again).
 
     Order matters: what they say about their age beats any number in the sentence, and a
@@ -262,6 +298,14 @@ def adult_answer(text):
         return False if 18 in numbers or _ADULT.search(d) else None
     if _SOON.search(d) or _AGE_THEN.search(d):       # "turning 18", "18 next month"
         return (numbers[0] > 18) if len(numbers) == 1 else None
+    # An age they state for themselves comes before any description: "I'm an adult, I'm 17".
+    # Another number of 18 or more in the same breath ("17 or 18") is asked again.
+    stated = [int(g) for m in _MY_AGE.finditer(d) if not re.search(r"\b(?:not|pas|never|jamais)\s+$", d[:m.start()])
+              for g in m.groups() if g]
+    if lingala_age(t) is not None:
+        stated.append(lingala_age(t))
+    if any(a < 18 for a in stated) and not d.endswith(" te"):
+        return False if all(n < 18 for n in numbers + stated) else None
     m = _UNDER.search(d)
     if m:
         limit = int(m.group(1)) if m.group(1) else 18
@@ -360,9 +404,14 @@ def withdrawal(text):
     else ("they should stop the campaign") stays research data.
     """
     t = normalize(text)
-    words = t.split()
     if _STOP_NEGATED.search(t):
-        return None
+        # Only the negated part is set aside: "We never stop working. Please end this call."
+        # still ends the call, "I don't want to stop the interview" still does not.
+        rest = " ".join((_STOP_NEGATED.sub(" | ", t)).split())
+        rest = re.sub(r"\| (?:(?:or|and|nor|ou|ni|et) (?:to )?(?:stop|quit|end|withdraw|arreter|stopper|terminer)\b ?)+", "| ", rest)
+        return max((withdrawal(part) for part in rest.split("|") if part.strip()),
+                   key=lambda v: (v == "confirmed", v == "possible"), default=None)
+    words = t.split()
     if _STOP_EXPLICIT.search(t):
         return "confirmed"
     for phrase in STOP_PHRASES:
@@ -398,6 +447,13 @@ SKIP_PHRASES = (
 # "They don't want to talk about it" describes someone else: an answer, not a skip.
 _OTHERS = re.compile(r"\b(?:they|he|she|people|who|some|many|others|everyone|husband|wife|mother|father|law|family|"
                      r"parents|neighbors?|neighbours?|friends?|nurses?|doctors?|children)\b")
+# A direct request: "Please skip this question", "Can we move on?", "Passez cette question".
+_SKIP_REQUEST = re.compile(
+    r"\b(?:please|can we|could we|can you|could you|shall we|let s|let us|i want to|i d like to|i would like to|"
+    r"i wish to|want to|pouvez vous|peut on|on peut|je veux|je voudrais|j aimerais|nalingi|tokoki) "
+    r"(?:just |please |maybe )?(?:skip|pass|move on|passer|sauter|koleka|toleka)\b"
+    r"|\b(?:skip|passez|passons|sautez|sautons|leka|toleka) (?:it|(?:this|that|the|to the|cette|la|a la|motuna)"
+    r"(?: next| prochaine)?(?: one| question| part| topic| suivante| oyo)?)(?= please| now| for now| s il| svp|$)")
 SKIP_WORDS = {"skip", "next", "pass", "passer", "passons", "leka", "toleka"}
 
 
@@ -414,6 +470,9 @@ def command(text):
     # "Bye" may be a real goodbye or a recogniser's guess from noise: confirm, never act on it.
     if len(words) <= 4 and (any(w in FAREWELL for w in words) or contains(t, "au revoir")):
         return "farewell"
+    asked = _SKIP_REQUEST.search(t)
+    if asked and not _OTHERS.search(t[:asked.start()]):
+        return "skip"
     if any(contains(t, p) and not _OTHERS.search(t.split(p)[0]) for p in SKIP_PHRASES) or len(words) <= 3 and any(w in SKIP_WORDS for w in words):
         return "skip"
     exact = {normalize(v) for v in REPEAT}
@@ -585,6 +644,8 @@ def _word_breaks(words):
             out.append("".join(words[i:i + size]).replace("aie", "aye"))
         elif words[i].startswith("na") and words[i][2:] in {"mbula", "tuku", "ntuku", "zomi", *_LN_UNITS}:
             out += ["na", words[i][2:]]
+        elif words[i][:4] in {"tuku", "tucu"} and words[i][4:] in _LN_UNITS:   # "tukumisato": tuku misato
+            out += ["tuku", words[i][4:]]
         else:
             out.append(words[i])
         i += size or 1

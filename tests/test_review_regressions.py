@@ -434,7 +434,8 @@ async def test_probe_limit_on_one_objective_does_not_close_the_rest_unasked():
 @pytest.mark.parametrize("heard,consent,adult", [   # as the real recogniser wrote them
     ("Naye bi, te.", None, None), ("Na yebi te", None, None), ("Na ndimi.", True, None),
     ("Nazali nambula zomi nansambo.", None, False), ("Nazali nambula zomi namwambe.", None, True),
-    ("Nazali nambula tuku mibale namitano.", None, True), ("Naiebi te.", None, None),
+    ("Nazali nambula tuku mibale namitano.", None, True), ("Naiebi te.", None, None), ("E. Nazali Nambula. Tukumisato na minei.", None, True),
+    ("Eh, Nazali Nambula.", None, None),
     ("Na ye bi, te.", None, None), ("Nakebi te", None, None), ("Mpasi te", None, None), ("Te, te!", False, None), ("Nan dimi te", False, None), ("Na lingi te", False, None),
     ("Nazali nambula tuku mi bale na mitano.", None, True),
 ])
@@ -455,3 +456,155 @@ def test_lingala_word_breaks_heard_in_the_wrong_place(heard, consent, adult):
 ])
 def test_a_skip_is_about_the_participant_not_other_people(text, expected):
     assert command(text) == expected
+
+
+# ==== second review: a leading "yes", an "adult" label and an unrelated "not" decide nothing ====
+
+NOT_CONSENT = ["Yes, I do not agree", "Yes, I can't consent", "Yes, I cannot participate", "Yes, I am unable to consent",
+               "Yes, I won't take part", "Yes, I refuse", "Yes no", "Yes, tell me more", "Yes, I need more information",
+               "Yes, can you explain more", "Yes, what is this about", "Sure, I'd like more information",
+               "Oui, je ne peux pas accepter", "Oui, je refuse", "Oui, je n'accepte pas",
+               "Oui, je veux plus d'informations", "Oui, expliquez-moi",
+               "Ee, nalingi koyeba mingi", "Ee, limbola",
+               # Refusals no list contains: only plain agreement may follow the "yes".
+               "Yes, I would prefer to leave", "Yes, actually forget it", "Yes, I'd rather not", "Yes, I hate this",
+               "Oui, laissez tomber", "Ee, nazoki"]
+REFUSED = ["Okay, I don't consent", "I can't consent", "I cannot participate", "Je ne peux pas",
+           "Ee, nandimi te", "Ee, nakoki te", "Nakoki te"]
+CONSENT = ["Yes", "Yes, of course", "Yes, no problem", "Sure, go ahead", "Yes, that's fine", "Yes, I'm happy to",
+           "Yes please", "Yes, I agree to take part", "Yes, you can save my answers", "Yes, I am ready", "Yes, that's okay with me",
+           "Oui, allez-y", "Oui, tout à fait", "Ee, malamu", "Oui, bien sûr, pas de problème", "Je veux bien", "Ee, nandimi", "Ee"]
+
+
+@pytest.mark.parametrize("text", NOT_CONSENT)
+def test_an_opening_yes_does_not_override_what_follows(text):
+    assert yes_no(text) is None
+    for language in LANGUAGES:
+        i = Interview(language=language)
+        i.start()
+        i.respond(text)
+        assert i.consent is not True and i.phase == "consent" and i.status == "active", language
+
+
+@pytest.mark.parametrize("text", REFUSED)
+def test_inability_or_refusal_ends_at_the_consent_gate(text):
+    assert yes_no(text) is False
+    i = Interview(language="ln" if text[:2] in {"Ee", "Na"} else "en")
+    i.start()
+    i.respond(text)
+    assert i.status == "consent_declined" and i.consent is False and not i.answers
+    assert validate_record(i.record())["passed"]
+
+
+@pytest.mark.parametrize("text", CONSENT)
+def test_plain_consent_is_not_made_harder(text):
+    assert yes_no(text) is True
+    i = Interview(language="ln" if text.startswith("Ee") else "en")
+    i.start()
+    i.respond(text)
+    assert i.consent is True and i.phase == "eligibility"
+
+
+UNDER_18 = ["I'm an adult, I'm 17", "I'm 17 but I'm an adult", "I'm not a minor, I'm 16",
+            "I am an adult, sixteen years old", "Yes I'm an adult, I'm seventeen",
+            "Je suis majeur, j'ai 17 ans", "Je ne suis pas mineur, j'ai seize ans",
+            "Nazali mokolo, nazali na mbula 17", "Nazali mokolo, nazali na mbula zomi na sambo"]
+UNSURE_AGE = ["I'm 17 or 18", "I think I'm 18", "Maybe 18", "I might be 18", "I'm about 18", "I'm over 18, I'm 17",
+              "I'm 25, no, 17", "I think I'm an adult", "I'm probably over 18", "Yeah. I make it.",
+              "J'ai peut-être 18 ans", "Je crois que je suis majeur", "Je n'ai pas 17 ans"]
+ADULTS = ["I'm 25", "Yes", "I'm 18", "I am over 18", "I'm not a minor", "I'm an adult", "I'm not under 18, I'm 25",
+          "Yes, I'm thirty four.", "J'ai vingt-cinq ans", "Je suis majeur", "J'ai 18 ans",
+          "Nazali na mbula 25", "Nazali mokolo", "Ee"]
+
+
+def at_age_gate(text):
+    language = "ln" if text.startswith(("Nazali", "Ee")) else "fr" if text.startswith(("J", "Oui")) else "en"
+    i = Interview(language=language)
+    i.start()
+    i.respond(YES[language])
+    i.respond(text)
+    return i
+
+
+@pytest.mark.parametrize("text", UNDER_18)
+def test_a_stated_age_below_18_beats_calling_oneself_an_adult(text):
+    assert adult_answer(text) is False
+    i = at_age_gate(text)
+    assert i.status == "ineligible" and i.eligible is False and not i.answers
+    assert validate_record(i.record())["passed"]
+
+
+@pytest.mark.parametrize("text", UNSURE_AGE)
+def test_contradictory_or_uncertain_ages_never_grant_eligibility(text):
+    assert adult_answer(text) is None
+    i = at_age_gate(text)
+    assert i.eligible is None and i.phase == "eligibility" and i.status == "active"
+
+
+@pytest.mark.parametrize("text", ADULTS)
+def test_plain_adult_answers_still_pass(text):
+    assert adult_answer(text) is True
+    assert at_age_gate(text).phase == "research"
+
+
+STOP_DESPITE_NEGATION = [
+    "We never stop working. Please end this call.", "we never stop working please end this call",
+    "I won't stop worrying, please end the interview", "Don't stop me, I want to end this interview",
+    "I didn't stop the vaccines, but stop this interview", "I won't stop worrying. I want to stop.",
+    "Je ne peux pas arrêter de tousser, terminons l'appel",
+    "Je n'ai pas arrêté de travailler, je veux arrêter l'entretien",
+    "Nalingi kotika mangwele te, kasi tika masolo oyo"]
+STILL_NOT_STOP = [
+    "I don't want to stop the interview", "Please don't end this call", "I don't want to stop",
+    "I don't want to stop or end the interview", "I don't want to stop now", "We never stop working",
+    "Je ne veux pas arrêter l'entretien", "Nalingi kotika te", "Nalingi kotika masolo oyo te"]
+
+
+@pytest.mark.parametrize("text", STOP_DESPITE_NEGATION)
+@pytest.mark.parametrize("phase", ["consent", "research"])
+def test_an_unrelated_negation_cannot_hide_a_request_to_end(text, phase):
+    assert withdrawal(text) == "confirmed" and command(text) == "stop"
+    i = research() if phase == "research" else Interview()
+    if phase == "consent":
+        i.start()
+    answers = len(i.answers)
+    i.respond(text)
+    assert i.status == "withdrawn" and len(i.answers) == answers
+    assert validate_record(i.record())["passed"]
+
+
+@pytest.mark.parametrize("text", STILL_NOT_STOP)
+def test_not_wanting_to_stop_is_still_not_a_withdrawal(text):
+    assert withdrawal(text) is None and command(text) is None
+    i = research()
+    i.respond(text)
+    assert i.status == "active" and not i.confirming_stop
+
+
+SKIPS = ["Please skip this question", "Can we skip this question", "Skip that one please", "I want to skip this",
+         "Let's skip this one", "Can you skip this question please", "Could we move on", "Let's move on",
+         "Skip this question.", "Passez cette question s'il vous plaît", "On peut passer cette question",
+         "Pouvez-vous passer à la suivante", "Leka motuna oyo", "Nalingi koleka motuna oyo"]
+NOT_SKIPS = ["I skip vaccines when I travel", "We had to skip the clinic visit last year",
+             "They want to skip the vaccines", "People skip this clinic", "I pass by the clinic every day",
+             "We move on with life"]
+
+
+@pytest.mark.parametrize("text", SKIPS)
+def test_direct_skip_requests_close_the_objective(text):
+    assert command(text) == "skip"
+    i = research("fr" if text[0] in "PO" else "ln" if text[0] in "LN" else "en")
+    asked = i.active_objective
+    i.respond(text)
+    assert i.objectives[asked]["status"] == "skipped" and i.objectives[asked]["closed_by"] == "participant"
+    assert i.answers[-1]["kind"] == "skipped" and i.active_objective != asked and not i.pending_llm
+    assert validate_record(i.record())["passed"]
+
+
+@pytest.mark.parametrize("text", NOT_SKIPS)
+def test_talking_about_skipping_something_is_an_answer(text):
+    assert command(text) is None
+    i = research()
+    asked = i.active_objective
+    i.respond(text)
+    assert i.objectives[asked]["status"] != "skipped" and i.answers[-1]["text"] == text
