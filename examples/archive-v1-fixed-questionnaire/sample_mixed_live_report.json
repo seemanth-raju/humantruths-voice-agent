@@ -1,0 +1,419 @@
+{
+  "mode": "live_provider_audio_simulation_no_browser",
+  "turns": [
+    {
+      "turn": 1,
+      "reference": "Parlons français.",
+      "input_start_ms": 18650.82,
+      "expected": {
+        "phase": "consent",
+        "status": "active",
+        "prompt_id": "greeting",
+        "language": "fr",
+        "consent": null,
+        "eligible": null,
+        "answers": 0
+      },
+      "actual": {
+        "phase": "consent",
+        "status": "active",
+        "prompt_id": "greeting",
+        "language": "fr",
+        "consent": null,
+        "eligible": null,
+        "answers": 0
+      },
+      "recognized": [
+        {
+          "text": "Parlons français.",
+          "language": "fr",
+          "at_ms": 21136.92
+        }
+      ],
+      "wer": 0.0,
+      "cer": 0.0,
+      "state_match": true
+    },
+    {
+      "turn": 2,
+      "reference": "Oui, j'accepte.",
+      "input_start_ms": 55005.63,
+      "expected": {
+        "phase": "eligibility",
+        "status": "active",
+        "prompt_id": "age",
+        "language": "fr",
+        "consent": true,
+        "eligible": null,
+        "answers": 0
+      },
+      "actual": {
+        "phase": "eligibility",
+        "status": "active",
+        "prompt_id": "age",
+        "language": "fr",
+        "consent": true,
+        "eligible": null,
+        "answers": 0
+      },
+      "recognized": [
+        {
+          "text": "Oui.",
+          "language": "fr",
+          "at_ms": 56066.1
+        },
+        {
+          "text": "J'accepte",
+          "language": "fr",
+          "at_ms": 57075.14
+        }
+      ],
+      "wer": 0.0,
+      "cer": 0.0,
+      "state_match": true
+    },
+    {
+      "turn": 3,
+      "reference": "Oui.",
+      "input_start_ms": 66922.75,
+      "expected": {
+        "phase": "questions",
+        "status": "active",
+        "prompt_id": "perceptions",
+        "language": "fr",
+        "consent": true,
+        "eligible": true,
+        "answers": 0
+      },
+      "actual": {
+        "phase": "questions",
+        "status": "active",
+        "prompt_id": "perceptions",
+        "language": "fr",
+        "consent": true,
+        "eligible": true,
+        "answers": 0
+      },
+      "recognized": [
+        {
+          "text": "Oui.",
+          "language": "fr",
+          "at_ms": 68309.47
+        }
+      ],
+      "wer": 0.0,
+      "cer": 0.0,
+      "state_match": true
+    },
+    {
+      "turn": 4,
+      "reference": "Je fais confiance au médecin.",
+      "input_start_ms": 73060.83,
+      "expected": {
+        "phase": "questions",
+        "status": "active",
+        "prompt_id": "probe_trust",
+        "language": "fr",
+        "consent": true,
+        "eligible": true,
+        "answers": 1
+      },
+      "actual": {
+        "phase": "questions",
+        "status": "active",
+        "prompt_id": "probe_trust",
+        "language": "fr",
+        "consent": true,
+        "eligible": true,
+        "answers": 1
+      },
+      "recognized": [
+        {
+          "text": "Je fais confiance aux médecins.",
+          "language": "fr",
+          "at_ms": 75622.07
+        }
+      ],
+      "wer": 0.4,
+      "cer": 0.0714,
+      "state_match": true
+    },
+    {
+      "turn": 5,
+      "reference": "Nazali na confiance na monganga.",
+      "input_start_ms": 81214.24,
+      "expected": {
+        "phase": "questions",
+        "status": "active",
+        "prompt_id": "experiences",
+        "language": "fr",
+        "consent": true,
+        "eligible": true,
+        "answers": 2
+      },
+      "actual": {
+        "phase": "questions",
+        "status": "active",
+        "prompt_id": "experiences",
+        "language": "fr",
+        "consent": true,
+        "eligible": true,
+        "answers": 2
+      },
+      "recognized": [
+        {
+          "text": "Nazalie na confiance na mongang.",
+          "language": "fr",
+          "at_ms": 84792.87
+        }
+      ],
+      "wer": 0.4,
+      "cer": 0.0645,
+      "state_match": true
+    },
+    {
+      "turn": 6,
+      "reference": "Ma famille a parlé des vaccins.",
+      "input_start_ms": 90182.34,
+      "expected": {
+        "phase": "questions",
+        "status": "active",
+        "prompt_id": "probe_experience",
+        "language": "fr",
+        "consent": true,
+        "eligible": true,
+        "answers": 3
+      },
+      "actual": {
+        "phase": "questions",
+        "status": "active",
+        "prompt_id": "probe_experience",
+        "language": "fr",
+        "consent": true,
+        "eligible": true,
+        "answers": 3
+      },
+      "recognized": [
+        {
+          "text": "Ma famille a parlé des vaccins.",
+          "language": "fr",
+          "at_ms": 92921.74
+        }
+      ],
+      "wer": 0.0,
+      "cer": 0.0,
+      "state_match": true
+    },
+    {
+      "turn": 7,
+      "reference": "Je voulais entendre un médecin.",
+      "input_start_ms": 97130.75,
+      "expected": {
+        "phase": "questions",
+        "status": "active",
+        "prompt_id": "trust",
+        "language": "fr",
+        "consent": true,
+        "eligible": true,
+        "answers": 4
+      },
+      "actual": {
+        "phase": "questions",
+        "status": "active",
+        "prompt_id": "trust",
+        "language": "fr",
+        "consent": true,
+        "eligible": true,
+        "answers": 4
+      },
+      "recognized": [
+        {
+          "text": "Je voulais entendre un médecin.",
+          "language": "fr",
+          "at_ms": 99710.21
+        }
+      ],
+      "wer": 0.0,
+      "cer": 0.0,
+      "state_match": true
+    },
+    {
+      "turn": 8,
+      "reference": "Je demande des informations au médecin parce que je lui fais confiance.",
+      "input_start_ms": 105046.56,
+      "expected": {
+        "phase": "questions",
+        "status": "active",
+        "prompt_id": "barriers",
+        "language": "fr",
+        "consent": true,
+        "eligible": true,
+        "answers": 5
+      },
+      "actual": {
+        "phase": "questions",
+        "status": "active",
+        "prompt_id": "barriers",
+        "language": "fr",
+        "consent": true,
+        "eligible": true,
+        "answers": 5
+      },
+      "recognized": [
+        {
+          "text": "Je demande des informations au médecin parce que je lui fais confiance.",
+          "language": "fr",
+          "at_ms": 109726.45
+        }
+      ],
+      "wer": 0.0,
+      "cer": 0.0,
+      "state_match": true
+    },
+    {
+      "turn": 9,
+      "reference": "Le transport coûte cher et la clinique est loin.",
+      "input_start_ms": 114718.0,
+      "expected": {
+        "phase": "closed",
+        "status": "completed",
+        "prompt_id": "close",
+        "language": "fr",
+        "consent": true,
+        "eligible": true,
+        "answers": 6
+      },
+      "actual": {
+        "phase": "closed",
+        "status": "completed",
+        "prompt_id": "close",
+        "language": "fr",
+        "consent": true,
+        "eligible": true,
+        "answers": 6
+      },
+      "recognized": [
+        {
+          "text": "Le transport coûte cher et la clinique est loin.",
+          "language": "fr",
+          "at_ms": 118488.76
+        }
+      ],
+      "wer": 0.0,
+      "cer": 0.0,
+      "state_match": true
+    }
+  ],
+  "expected_status": "completed",
+  "note": "Synthetic audio, real streaming STT/TTS and VAD; simulated paced output, not browser playout or native-speaker accuracy.",
+  "actual_status": "completed",
+  "interruptions": [
+    {
+      "at": "2026-12-22T12:42:43.297347+00:00",
+      "assistant_index": 0
+    }
+  ],
+  "output_interruptions": [
+    {
+      "at_ms": 19082.23,
+      "last_bot_audio_ms": 19051.33
+    },
+    {
+      "at_ms": 55854.55,
+      "last_bot_audio_ms": 54939.57
+    },
+    {
+      "at_ms": 68314.99,
+      "last_bot_audio_ms": 66873.6
+    },
+    {
+      "at_ms": 73401.14,
+      "last_bot_audio_ms": 72994.56
+    },
+    {
+      "at_ms": 81600.69,
+      "last_bot_audio_ms": 81164.9
+    },
+    {
+      "at_ms": 90567.15,
+      "last_bot_audio_ms": 90137.71
+    },
+    {
+      "at_ms": 97516.13,
+      "last_bot_audio_ms": 97064.77
+    },
+    {
+      "at_ms": 105404.9,
+      "last_bot_audio_ms": 104982.12
+    },
+    {
+      "at_ms": 115103.26,
+      "last_bot_audio_ms": 114665.4
+    }
+  ],
+  "all_recognized": [
+    {
+      "text": "Parlons français.",
+      "language": "fr",
+      "at_ms": 21136.92
+    },
+    {
+      "text": "Oui.",
+      "language": "fr",
+      "at_ms": 56066.1
+    },
+    {
+      "text": "J'accepte",
+      "language": "fr",
+      "at_ms": 57075.14
+    },
+    {
+      "text": "Oui.",
+      "language": "fr",
+      "at_ms": 68309.47
+    },
+    {
+      "text": "Je fais confiance aux médecins.",
+      "language": "fr",
+      "at_ms": 75622.07
+    },
+    {
+      "text": "Nazalie na confiance na mongang.",
+      "language": "fr",
+      "at_ms": 84792.87
+    },
+    {
+      "text": "Ma famille a parlé des vaccins.",
+      "language": "fr",
+      "at_ms": 92921.74
+    },
+    {
+      "text": "Je voulais entendre un médecin.",
+      "language": "fr",
+      "at_ms": 99710.21
+    },
+    {
+      "text": "Je demande des informations au médecin parce que je lui fais confiance.",
+      "language": "fr",
+      "at_ms": 109726.45
+    },
+    {
+      "text": "Le transport coûte cher et la clinique est loin.",
+      "language": "fr",
+      "at_ms": 118488.76
+    }
+  ],
+  "duration_seconds": 125.81,
+  "structural_validation": {
+    "passed": true,
+    "errors": [],
+    "scope": "structural only; human language and theme review required"
+  },
+  "minimum_duration_seconds": 0,
+  "duration_passed": true,
+  "passed": true,
+  "greeting_barge_in": {
+    "input_start_to_interrupt_signal_ms": 431.41,
+    "definition": "From initial injected PCM to output interruption signal; not acoustic onset or browser cutoff."
+  }
+}

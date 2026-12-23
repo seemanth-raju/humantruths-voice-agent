@@ -1,0 +1,191 @@
+# Pipecat Lingala Voice Interview
+
+A Dockerized Python voice agent, built with Pipecat, that runs a short qualitative research interview about **vaccine perceptions**. It speaks Lingala, follows occasional French, and can run in English for testing. It runs locally through browser WebRTC or a local audio harness.
+
+The interview has a greeting, verbal consent and an 18+ check. It then holds an open conversation that follows what the participant says, handles interruptions, silence, skipping and withdrawal, and closes warmly. Every call produces a structured record with the transcript, findings linked to verbatim quotes, and latency measurements.
+
+| Deliverable | Where |
+|---|---|
+| Sample call (full voice pipeline, Lingala, simulated participant) | [examples/sample_voice_call_ln.json](examples/sample_voice_call_ln.json) · [report](examples/sample_voice_call_ln_report.json) |
+| Verification | `./scripts/verify.sh`, about 170 tests, no credentials needed · [docs/EVALUATION.md](docs/EVALUATION.md) |
+| Interview design | [docs/INTERVIEW_GUIDE.md](docs/INTERVIEW_GUIDE.md) · provider research: [docs/LINGALA_RESEARCH.md](docs/LINGALA_RESEARCH.md) |
+
+## Design in one paragraph
+
+**The protocol is separate from the conversation.** A deterministic Python policy ([app/interview.py](app/interview.py)) owns everything that must not vary: consent, eligibility, withdrawal, skipping, silence, the time limit, and which research objectives are still open. An LLM interviewer ([app/interviewer.py](app/interviewer.py)) decides *how* to explore the participant's perspective within those boundaries. It sees the objectives, rolling notes on the earlier conversation and the recent turns, and proposes the next question. The policy accepts the proposal only if it passes checks; otherwise a fixed question is spoken instead. Any finding in the record must cite the participant's exact words.
+
+### Why these choices
+
+| Choice | Reason |
+|---|---|
+| **ElevenLabs Scribe realtime** for recognition | On 8 synthetic Lingala clips, 8–9% wrong letters against 17% for Gladia, and about 0.3 s to final text against 0.8 s on a recorded English call. It is told the language and shown the agent's own greeting as context, never an expected answer, so it cannot be primed to hear a consent |
+| **Eleven v3** for the voice | It lists Lingala; Flash v2.5 is faster and is used for English |
+| **Gemini 3.6 Flash** as interviewer | In a replay of misheard answers it noticed when one made no sense; two faster models did not. It costs about 1 s more per turn |
+| **Python policy around the model** | Consent, age and withdrawal must not depend on a prompt |
+| **Pipecat with a silent reply** | Waiting for the model overlaps with waiting for the participant, so patience costs little extra delay |
+
+```mermaid
+flowchart LR
+    B[Browser WebRTC / audio harness] --> N0[VoxLock speaker isolation]
+    N0 --> V[Silero VAD + Smart Turn]
+    V --> S[ElevenLabs Scribe realtime STT]
+    S --> P[Interview policy<br/>consent · 18+ · stop · skip<br/>silence · time · objectives]
+    P -->|after both gates| L[LLM interviewer<br/>Gemini 3.6 Flash]
+    L -->|proposal| P
+    P --> T[ElevenLabs TTS]
+    T --> B
+    P -.background.-> N[Rolling notes · post-call findings]
+    P --> D[(SQLite JSON record)]
+```
+
+## Quick start
+
+Python 3.11.
+
+```bash
+./scripts/bootstrap.sh          # venv + dependencies
+./scripts/verify.sh             # unit tests + scripted scenarios, no credentials needed
+```
+
+Live voice: copy `.env.example` to `.env` and set two keys: `ELEVENLABS_API_KEY` (speech in and out) and `GEMINI_API_KEY` (the interviewer). `GROQ_API_KEY` works instead of Gemini. Without either, the agent still works but asks the fixed fallback questions only. The first native run downloads a 74 MB speaker-isolation model; the Docker image already contains it.
+
+```bash
+./scripts/run.sh
+```
+
+| URL | What it is |
+|---|---|
+| http://127.0.0.1:7860/client/ | Pipecat's playground, Lingala/French profile |
+| http://127.0.0.1:7860/english | Same agent, English only, microphone |
+| http://127.0.0.1:7860/test/ | Plays WAV files into a real WebRTC track, for reproducible tests |
+
+Headphones are best. After a call, `./scripts/review.sh` prints the conversation, English glosses, objective coverage, per-turn latency and findings, then validates the record.
+
+### Docker
+
+```bash
+docker build -t humantruths-voice .
+docker run --rm --env-file .env --network host -v "$PWD/data:/app/data" humantruths-voice
+```
+
+Then open http://127.0.0.1:7860/client/ or http://127.0.0.1:7860/english. With the Compose plugin installed, `docker compose up --build` does the same.
+
+Verified on macOS with Colima: the image builds, and a WebRTC client on the Mac completed consent, the age check and a research turn with the agent in the container, with audio in both directions. That client was a script, not a browser, and the Compose file itself has not been run. Host networking is needed for WebRTC's UDP: on macOS use Colima (`colima start`) or Docker Desktop with host networking enabled. If the connection fails, use the native run above.
+
+## How the interview works
+
+**Gates.** The interview starts with an AI disclosure and asks for consent, then for age. Consent is recognised conservatively: "Oui, bien sûr, pas de problème" counts, but "I think so, but I'm not sure" gets the question again. A clear no ends the call politely. Before both gates pass, the participant's words are not stored (only `[consent: yes]`-style markers), and no LLM is called.
+
+**Objectives, not a script.** The study has four objectives: perceptions, experiences, trust and influence, and barriers. Each starts *unexplored*, becomes *exploring*, and ends *covered* or *skipped*. One answer can cover several. The interviewer marks an objective covered only with a verbatim quote from the participant, and the policy checks that quote against the transcript. The interviewer stays on an objective for at least `INTERVIEW_MIN_PROBES_PER_TOPIC` (2) answers and at most `INTERVIEW_MAX_PROBES_PER_TOPIC` (4). When every objective is closed, or the time limit is reached, the agent asks "anything else?", answers a last question if there is one, says goodbye and hangs up.
+
+**What the model may and may not do.** The model may phrase the next question, choose which open objective to pursue, and follow unexpected but relevant threads, such as family decision-making, a pastor's warning, or doctors who only speak French. It may not:
+- decide consent or eligibility,
+- reopen a closed objective,
+- ask a question it already asked,
+- say more than one question,
+- give advice or include links or instructions,
+- end the interview.
+
+If it thinks the participant wants to stop, the policy asks "Would you like to stop?" and the participant decides. Leading sentences that only restate the participant's answer are trimmed. Anything that fails these checks, times out (3.5 s for Gemini, 2.5 s for Groq) or errors falls back to the fixed question for that objective.
+
+If the transcript makes no sense, the model says so and asks again in simpler words instead of building on a misheard phrase. It answers "who are you?" from a fixed description of the study, and says it cannot advise when asked about health.
+
+**Participant control.** The agent understands phrases in English, French and Lingala, matched anywhere in a short turn:
+- **Stop:** "je veux arrêter maintenant", "nalingi kotika".
+- **Skip:** "I don't want to answer that", "leka motuna".
+- **Repeat:** "zongela".
+
+Withdrawal is checked before anything else in every phase. "They should stop giving vaccines" is still research data.
+
+**Silence.** Timers run only while the agent waits for the participant. After `INTERVIEW_IDLE_TIMEOUT_SECONDS` (8 s) it checks in gently. After a second silence it offers to repeat or move on. After a third it closes. At a gate, it re-asks the gate question instead.
+
+**Turn-taking.** People pause in the middle of a thought, and an interviewer who jumps in is the fastest way to end a good answer.
+- The agent prepares its reply silently as soon as the participant pauses, but speaks only after enough quiet: 1.4 s if the answer sounded finished, 2.5 s if it did not. Pipecat's local Smart Turn model and the wording decide which.
+- If the participant carries on, the unheard reply is dropped and both parts become one answer.
+- If the agent had just started speaking, it stops, takes the question back and records it under `withdrawn`.
+
+**Interruptions.** While the agent speaks, "wait", "stop", "attends" or "zela" stops it at once, other speech needs three words, and "mm-hm" or "okay" never does. An interrupted prompt is marked `interrupted` in the record. "Repeat" after a check-in repeats the real question, not the check-in.
+
+**Language.** The agent starts in Lingala. It follows the participant into French after two clearly French turns. Borrowed French words inside a Lingala sentence do not flip the language. An explicit "parlons français" switches language and repeats the current question.
+
+**Long interviews.** `INTERVIEW_MAX_DURATION_SECONDS` defaults to 1800. The LLM sees only the last `INTERVIEW_HISTORY_TURNS` exchanges plus running notes; the full transcript is always stored. Older turns are folded into the notes in the background, off the speech path.
+
+**After the call.** One background call produces an English summary, findings under open-ended theme names, and English glosses of each participant turn. A finding survives only if its quotes appear in the transcript. Findings with unsupported quotes are dropped, and the count is reported.
+
+## The call record
+
+One JSON document per call, stored in SQLite (`DATABASE_PATH`) and exported with `python -m app.export [--id ID]`. Main fields:
+
+| Field | Contents |
+|---|---|
+| `status` | `completed`, `withdrawn`, `consent_declined`, `ineligible`, `no_response`, `disconnected` |
+| `transcript` | Every turn in the original language, delivery state (`completed`/`interrupted`), source (`llm` or fixed) and English gloss |
+| `objectives` | Status, how each was closed (`llm`, `probe_limit`, `fallback`, `participant`) and verbatim evidence with transcript index |
+| `answers` | Each substantive participant turn, the objective it served, and a link to the transcript |
+| `analysis` | Summary, findings with quotes, dropped-quote count |
+| `latency` | Per turn: end of speech → committed turn, policy time, LLM time and outcome, → first TTS audio; provider TTFB |
+| `interruptions`, `withdrawn`, `idle_events`, `language_switches` | What happened and when |
+| `dropped_segments` | Phrases the recogniser inserted at pauses ("Thank you", "Mm-hmm"), left out of answers but kept here |
+
+`python -m app.validation record.json` checks the record independently:
+- no research data exists without both gates,
+- every answer and quote appears in the transcript,
+- a model-closed objective has evidence,
+- a completed call closed every objective or hit its time limit.
+
+It does not judge language quality.
+
+Examples (fictional, simulated participants): [voice call](examples/sample_voice_call_ln.json) and [text-only conversation](examples/sample_simulated_conversation_ln.json).
+
+## Testing
+
+| Tool | What it exercises |
+|---|---|
+| `./scripts/verify.sh` | ~170 unit tests and scripted scenarios: gates, withdrawal/skip phrasing, silence, time limit, model guardrails (invented evidence, closed objectives, repeated questions, stop confirmation, late proposals after barge-in), real Pipecat frame flow |
+| `./scripts/simulate.sh converse --persona mother --language ln` | The real interviewer against a model-played participant, with English glosses: lets someone without Lingala read the conversation. Personas: `mother`, `nurse_trust`, `reluctant` |
+| `./scripts/simulate.sh voice_converse --persona mother` | The full voice pipeline with an unscripted participant: an LLM persona speaks through ElevenLabs into the real VAD, speech recognition, LLM interviewer and Eleven v3, including a barge-in. Writes `call.wav` (participant left, agent right), the record and a report |
+| `./scripts/simulate.sh audio --scenario mixed` | Scripted synthetic audio through the same pipeline with the fixed fallback questions; regression for gates, switching and barge-in |
+| `./scripts/simulate.sh pauses` | Pauses in the middle of sentences, through live recognition: does the agent wait? |
+| `python -m simulations.compare_stt RUN_DIR` | The same clips through ElevenLabs and Gladia |
+| `/test/` page | Recorded WAVs into a live WebRTC call |
+
+## Measured so far
+
+From the sample call: Lingala, simulated participant, 3.8 minutes, completed. Method, other runs and caveats are in [docs/EVALUATION.md](docs/EVALUATION.md).
+
+| Measure | Result |
+|---|---:|
+| **End of speech → first audio of the next question** | **3.8 s median** (max 4.4 s) |
+| LLM interviewer, running while the agent stays quiet | 2.5 s median, 6 of 6 proposals applied |
+| Interruption | participant talked over the start of a question; the question was taken back and both parts of the answer joined |
+| Lingala word error rate, intended vs recognised | 0.54 (often word boundaries: "na ngai" → "nangai") |
+
+English, two browser calls with a human speaker (4.4 and 3.8 minutes): both completed and the agent never spoke over the participant. In the second call the first sound came 1.7 s after the participant stopped, and the question itself after 2.9 s (medians). About 1.4 s of that is deliberate quiet, so that a pause is not mistaken for the end of an answer. Each call also had silences of 7–9 s. Two causes were found and fixed afterwards, and simulated calls since then stay under 4.5 s; that still needs confirming with a human.
+
+These times run from the end of the participant's speech to the *start* of the agent's audio. They are not model time-to-first-token: the agent waits for the model's complete reply, because it is checked before it is spoken.
+
+## Limitations
+
+- **Lingala quality is unverified.** The fixed Lingala prompts are drafts, and generated questions can contain wrong or unnatural words. The English gloss is written by the same model, so it shows what was *meant*, not what was said. A native speaker must review both before this is used with participants.
+- **Lingala recognition is still weak.** Longer answers contain many misspelled or wrongly split words. The interviewer usually follows the meaning, but it can misread who did what. Quote checks prove a quote is in the transcript, not that the transcript is right. Transcripts are stored as recognised, never corrected.
+- The simulated participant is an LLM with a synthetic voice, from the same company as the recogniser. That may flatter recognition.
+- The next question starts about 3 s after an English answer and nearly 4 s after a Lingala one, where both the model and the voice are slower. A short listening sound ("Mm-hm") covers part of the wait in most turns.
+- Speech providers process audio before consent is recognised. The LLM receives research turns only after both gates. ElevenLabs and Google (or Groq) are external processors; retention terms must be settled before real research.
+- Not built: phone calls (SIP), deployment, authentication, resuming after a disconnect.
+
+## Repository layout
+
+```text
+app/interview.py     policy: gates, control, silence, time, objectives, proposal checks
+app/interviewer.py   LLM interviewer, rolling notes, post-call analysis
+app/protocol.py      objectives and fixed prompts (en/fr/ln)
+app/language.py      consent/age/command parsing, language evidence
+app/pipeline.py      Pipecat processors: turn-taking, silence timer, timing
+app/turns.py         when a turn is finished, what may interrupt the agent
+app/fillers.py       listening sounds
+app/scribe.py        ElevenLabs recognition with Lingala context
+app/validation.py    independent record validator
+bot.py               pipeline assembly; app/server.py local WebRTC server
+simulations/         text, frame, audio and simulated-participant harnesses
+tests/               unit and Pipecat pipeline tests
+```

@@ -1,0 +1,22 @@
+.venv/
+.env
+__pycache__/
+.pytest_cache/
+data/*
+!data/.gitkeep
+*.pyc
+.DS_Store
+.env.*
+!.env.example
+output.mp3
+*.wav
+*.mp3
+.coverage
+*.sqlite3
+*.sqlite
+*.db
+*.log
+*.zip
+
+# Superseded by the narrated walkthrough; kept locally
+examples/archive-v1-fixed-questionnaire/walkthrough.mp4

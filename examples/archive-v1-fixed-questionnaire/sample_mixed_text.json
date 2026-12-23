@@ -1,0 +1,319 @@
+{
+  "id": "41019042-56d4-47ae-88f1-1c324de0b170",
+  "language": "fr",
+  "started_at": "2026-12-22T09:17:09.652578+00:00",
+  "ended_at": "2026-12-22T09:17:09.657718+00:00",
+  "status": "completed",
+  "phase": "closed",
+  "consent": true,
+  "eligible": true,
+  "question_index": 4,
+  "followup": false,
+  "transcript": [
+    {
+      "role": "assistant",
+      "text": "Mbote, matondi na yo. Nazali motuna ya mayele ya kosala na ordinatɛrɛ, mpo na koyeba makanisi na yo na ntina ya mangwele. Tokokoma mpe kobomba biyano na yo. Kosangana ezali na bolingi na yo. Okoki koleka motuna to kotika ntango nyonso. Ondimi kosangana mpe ete tobomba biyano na yo?",
+      "at": "2026-12-22T09:17:09.652635+00:00",
+      "delivery": "interrupted",
+      "language": "ln",
+      "prompt_id": "greeting"
+    },
+    {
+      "role": "assistant",
+      "text": "Mbote, matondi na yo. Nazali motuna ya mayele ya kosala na ordinatɛrɛ, mpo na koyeba makanisi na yo na ntina ya mangwele. Tokokoma mpe kobomba biyano na yo. Kosangana ezali na bolingi na yo. Okoki koleka motuna to kotika ntango nyonso. Ondimi kosangana mpe ete tobomba biyano na yo?",
+      "at": "2026-12-22T09:17:09.653785+00:00",
+      "delivery": "completed",
+      "language": "ln",
+      "prompt_id": "greeting"
+    },
+    {
+      "role": "user",
+      "text": "[consent: yes]",
+      "at": "2026-12-22T09:17:09.654169+00:00"
+    },
+    {
+      "role": "assistant",
+      "text": "Matondi. Ozali na mbula zomi na mwambe to koleka?",
+      "at": "2026-12-22T09:17:09.654170+00:00",
+      "delivery": "completed",
+      "language": "ln",
+      "prompt_id": "age"
+    },
+    {
+      "role": "user",
+      "text": "[18+: yes]",
+      "at": "2026-12-22T09:17:09.654506+00:00"
+    },
+    {
+      "role": "assistant",
+      "text": "Okanisaka nini ntango oyoki balobeli mangwele, to ba vaccins?",
+      "at": "2026-12-22T09:17:09.654508+00:00",
+      "delivery": "completed",
+      "language": "ln",
+      "prompt_id": "perceptions"
+    },
+    {
+      "role": "user",
+      "text": "Nabangi ba effets secondaires mpo nazali na mituna.",
+      "at": "2026-12-22T09:17:09.654757+00:00",
+      "languages": [
+        "fr",
+        "ln"
+      ],
+      "provider_languages": []
+    },
+    {
+      "role": "assistant",
+      "text": "Olobeli makambo ya sécurité. Okoki koyebisa ngai nini ezali kopesa yo nsɔmɔ to kimya?",
+      "at": "2026-12-22T09:17:09.655370+00:00",
+      "delivery": "completed",
+      "language": "ln",
+      "prompt_id": "probe_safety"
+    },
+    {
+      "role": "user",
+      "text": "Je ne connais pas tous les risques et je voudrais plus d'informations.",
+      "at": "2026-12-22T09:17:09.655631+00:00",
+      "languages": [
+        "fr"
+      ],
+      "provider_languages": []
+    },
+    {
+      "role": "assistant",
+      "text": "Pouvez-vous me raconter une expérience qui a influencé votre opinion sur les vaccins ?",
+      "at": "2026-12-22T09:17:09.655827+00:00",
+      "delivery": "completed",
+      "language": "fr",
+      "prompt_id": "experiences"
+    },
+    {
+      "role": "user",
+      "text": "Parlons Lingala",
+      "at": "2026-12-22T09:17:09.655942+00:00",
+      "languages": [],
+      "provider_languages": []
+    },
+    {
+      "role": "assistant",
+      "text": "Okoki koyebisa ngai likambo moko oyo esalaki ete ozala na makanisi wana mpo na mangwele?",
+      "at": "2026-12-22T09:17:09.655974+00:00",
+      "delivery": "completed",
+      "language": "ln",
+      "prompt_id": "experiences"
+    },
+    {
+      "role": "user",
+      "text": "Ndeko na ngai azalaki na lopitalo.",
+      "at": "2026-12-22T09:17:09.656189+00:00",
+      "languages": [
+        "ln"
+      ],
+      "provider_languages": []
+    },
+    {
+      "role": "assistant",
+      "text": "Okoki koyebisa ngai ndenge likambo wana ebongoli makanisi na yo?",
+      "at": "2026-12-22T09:17:09.656324+00:00",
+      "delivery": "completed",
+      "language": "ln",
+      "prompt_id": "probe_experience"
+    },
+    {
+      "role": "user",
+      "text": "Nazali na confiance na monganga.",
+      "at": "2026-12-22T09:17:09.656532+00:00",
+      "languages": [
+        "fr",
+        "ln"
+      ],
+      "provider_languages": []
+    },
+    {
+      "role": "assistant",
+      "text": "Ozwaka nsango ya mangwele wapi, mpe mpo na nini?",
+      "at": "2026-12-22T09:17:09.656671+00:00",
+      "delivery": "completed",
+      "language": "ln",
+      "prompt_id": "trust"
+    },
+    {
+      "role": "user",
+      "text": "Parlons français",
+      "at": "2026-12-22T09:17:09.656785+00:00",
+      "languages": [
+        "fr"
+      ],
+      "provider_languages": []
+    },
+    {
+      "role": "assistant",
+      "text": "Où obtenez-vous habituellement des informations sur les vaccins, et pourquoi ?",
+      "at": "2026-12-22T09:17:09.656792+00:00",
+      "delivery": "completed",
+      "language": "fr",
+      "prompt_id": "trust"
+    },
+    {
+      "role": "user",
+      "text": "Je demande au médecin parce que je lui fais confiance.",
+      "at": "2026-12-22T09:17:09.657209+00:00",
+      "languages": [
+        "fr"
+      ],
+      "provider_languages": []
+    },
+    {
+      "role": "assistant",
+      "text": "Qu'est-ce qui pourrait faciliter ou rendre difficile votre accès à un vaccin ?",
+      "at": "2026-12-22T09:17:09.657371+00:00",
+      "delivery": "completed",
+      "language": "fr",
+      "prompt_id": "barriers"
+    },
+    {
+      "role": "user",
+      "text": "Transport ezali mpasi mpe mbongo ezali moke.",
+      "at": "2026-12-22T09:17:09.657591+00:00",
+      "languages": [
+        "fr"
+      ],
+      "provider_languages": []
+    },
+    {
+      "role": "assistant",
+      "text": "Merci d'avoir partagé votre point de vue et de nous avoir consacré votre temps. Prenez soin de vous.",
+      "at": "2026-12-22T09:17:09.657719+00:00",
+      "delivery": "completed",
+      "language": "fr",
+      "prompt_id": "close"
+    }
+  ],
+  "answers": [
+    {
+      "question_id": "perceptions",
+      "kind": "answer",
+      "text": "Nabangi ba effets secondaires mpo nazali na mituna.",
+      "themes": [
+        "safety"
+      ],
+      "evidence_index": 6,
+      "languages": [
+        "fr",
+        "ln"
+      ]
+    },
+    {
+      "question_id": "perceptions",
+      "kind": "followup",
+      "text": "Je ne connais pas tous les risques et je voudrais plus d'informations.",
+      "themes": [
+        "information"
+      ],
+      "evidence_index": 8,
+      "languages": [
+        "fr"
+      ]
+    },
+    {
+      "question_id": "experiences",
+      "kind": "answer",
+      "text": "Ndeko na ngai azalaki na lopitalo.",
+      "themes": [
+        "experience"
+      ],
+      "evidence_index": 12,
+      "languages": [
+        "ln"
+      ]
+    },
+    {
+      "question_id": "experiences",
+      "kind": "followup",
+      "text": "Nazali na confiance na monganga.",
+      "themes": [
+        "trust"
+      ],
+      "evidence_index": 14,
+      "languages": [
+        "fr",
+        "ln"
+      ]
+    },
+    {
+      "question_id": "trust",
+      "kind": "answer",
+      "text": "Je demande au médecin parce que je lui fais confiance.",
+      "themes": [
+        "trust"
+      ],
+      "evidence_index": 18,
+      "languages": [
+        "fr"
+      ]
+    },
+    {
+      "question_id": "barriers",
+      "kind": "answer",
+      "text": "Transport ezali mpasi mpe mbongo ezali moke.",
+      "themes": [
+        "access"
+      ],
+      "evidence_index": 20,
+      "languages": [
+        "fr"
+      ]
+    }
+  ],
+  "latency": [],
+  "interruptions": [
+    {
+      "at": "2026-12-22T09:17:09.652637+00:00",
+      "assistant_index": 0
+    }
+  ],
+  "started_language": "ln",
+  "language_switches": [
+    {
+      "at": "2026-12-22T09:17:09.655594+00:00",
+      "from": "ln",
+      "to": "fr",
+      "reason": "french_turn",
+      "phase": "questions"
+    },
+    {
+      "at": "2026-12-22T09:17:09.655910+00:00",
+      "from": "fr",
+      "to": "ln",
+      "reason": "requested",
+      "phase": "questions"
+    },
+    {
+      "at": "2026-12-22T09:17:09.656751+00:00",
+      "from": "ln",
+      "to": "fr",
+      "reason": "requested",
+      "phase": "questions"
+    }
+  ],
+  "schema_version": "2.0",
+  "study_id": "vaccine-perceptions",
+  "themes": [
+    "access",
+    "experience",
+    "information",
+    "safety",
+    "trust"
+  ],
+  "verification": {
+    "mode": "synthetic_text",
+    "audio_measured": false,
+    "scenario": "mixed",
+    "expected_status": "completed",
+    "structural_validation": {
+      "passed": true,
+      "errors": [],
+      "scope": "structural only; human language and theme review required"
+    }
+  }
+}

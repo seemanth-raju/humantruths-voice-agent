@@ -1,0 +1,10 @@
+.venv
+.env
+.git
+data
+__pycache__
+.pytest_cache
+.env.*
+!.env.example
+*.wav
+*.mp3

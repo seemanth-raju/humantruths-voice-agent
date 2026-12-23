@@ -1,0 +1,18 @@
+{
+  "transcript": ["Oui.", "Nandimi"],
+  "consent": true,
+  "phase": "eligibility",
+  "turn_metrics": [{
+    "at": "2026-12-22T09:17:56.504044+00:00",
+    "kind": "turn",
+    "assistant_index": 2,
+    "vad_stop_to_turn_ms": 1291.34,
+    "policy_ms": 2.02,
+    "turn_to_first_audio_ms": 952.88,
+    "vad_stop_to_first_audio_ms": 2244.21,
+    "interrupted": false
+  }],
+  "greeting_audio_ms": 20240.0,
+  "reply_audio_ms": 3680.0,
+  "mode": "synthetic_audio_live_providers_no_browser"
+}

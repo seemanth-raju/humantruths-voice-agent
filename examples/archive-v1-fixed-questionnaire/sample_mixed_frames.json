@@ -1,0 +1,431 @@
+{
+  "id": "d3728893-6793-432a-b439-be8c150d55d9",
+  "language": "fr",
+  "started_at": "2026-12-22T09:17:11.313978+00:00",
+  "ended_at": "2026-12-22T09:17:19.425944+00:00",
+  "status": "completed",
+  "phase": "closed",
+  "consent": true,
+  "eligible": true,
+  "question_index": 4,
+  "followup": false,
+  "transcript": [
+    {
+      "role": "assistant",
+      "text": "Mbote, matondi na yo. Nazali motuna ya mayele ya kosala na ordinatɛrɛ, mpo na koyeba makanisi na yo na ntina ya mangwele. Tokokoma mpe kobomba biyano na yo. Kosangana ezali na bolingi na yo. Okoki koleka motuna to kotika ntango nyonso. Ondimi kosangana mpe ete tobomba biyano na yo?",
+      "at": "2026-12-22T09:17:11.319929+00:00",
+      "delivery": "interrupted",
+      "language": "ln",
+      "prompt_id": "greeting"
+    },
+    {
+      "role": "assistant",
+      "text": "Mbote, matondi na yo. Nazali motuna ya mayele ya kosala na ordinatɛrɛ, mpo na koyeba makanisi na yo na ntina ya mangwele. Tokokoma mpe kobomba biyano na yo. Kosangana ezali na bolingi na yo. Okoki koleka motuna to kotika ntango nyonso. Ondimi kosangana mpe ete tobomba biyano na yo?",
+      "at": "2026-12-22T09:17:12.068139+00:00",
+      "delivery": "completed",
+      "language": "ln",
+      "prompt_id": "greeting"
+    },
+    {
+      "role": "user",
+      "text": "[consent: yes]",
+      "at": "2026-12-22T09:17:12.786532+00:00"
+    },
+    {
+      "role": "assistant",
+      "text": "Matondi. Ozali na mbula zomi na mwambe to koleka?",
+      "at": "2026-12-22T09:17:12.786591+00:00",
+      "delivery": "completed",
+      "language": "ln",
+      "prompt_id": "age"
+    },
+    {
+      "role": "user",
+      "text": "[18+: yes]",
+      "at": "2026-12-22T09:17:13.525912+00:00"
+    },
+    {
+      "role": "assistant",
+      "text": "Okanisaka nini ntango oyoki balobeli mangwele, to ba vaccins?",
+      "at": "2026-12-22T09:17:13.525939+00:00",
+      "delivery": "completed",
+      "language": "ln",
+      "prompt_id": "perceptions"
+    },
+    {
+      "role": "user",
+      "text": "Nabangi ba effets secondaires mpo nazali na mituna.",
+      "at": "2026-12-22T09:17:14.260960+00:00",
+      "languages": [
+        "fr",
+        "ln"
+      ],
+      "provider_languages": []
+    },
+    {
+      "role": "assistant",
+      "text": "Olobeli makambo ya sécurité. Okoki koyebisa ngai nini ezali kopesa yo nsɔmɔ to kimya?",
+      "at": "2026-12-22T09:17:14.265037+00:00",
+      "delivery": "completed",
+      "language": "ln",
+      "prompt_id": "probe_safety"
+    },
+    {
+      "role": "user",
+      "text": "Je ne connais pas tous les risques et je voudrais plus d'informations.",
+      "at": "2026-12-22T09:17:15.001319+00:00",
+      "languages": [
+        "fr"
+      ],
+      "provider_languages": []
+    },
+    {
+      "role": "assistant",
+      "text": "Pouvez-vous me raconter une expérience qui a influencé votre opinion sur les vaccins ?",
+      "at": "2026-12-22T09:17:15.002777+00:00",
+      "delivery": "completed",
+      "language": "fr",
+      "prompt_id": "experiences"
+    },
+    {
+      "role": "user",
+      "text": "Parlons Lingala",
+      "at": "2026-12-22T09:17:15.738627+00:00",
+      "languages": [],
+      "provider_languages": []
+    },
+    {
+      "role": "assistant",
+      "text": "Okoki koyebisa ngai likambo moko oyo esalaki ete ozala na makanisi wana mpo na mangwele?",
+      "at": "2026-12-22T09:17:15.738856+00:00",
+      "delivery": "completed",
+      "language": "ln",
+      "prompt_id": "experiences"
+    },
+    {
+      "role": "user",
+      "text": "Ndeko na ngai azalaki na lopitalo.",
+      "at": "2026-12-22T09:17:16.475625+00:00",
+      "languages": [
+        "ln"
+      ],
+      "provider_languages": []
+    },
+    {
+      "role": "assistant",
+      "text": "Okoki koyebisa ngai ndenge likambo wana ebongoli makanisi na yo?",
+      "at": "2026-12-22T09:17:16.476573+00:00",
+      "delivery": "completed",
+      "language": "ln",
+      "prompt_id": "probe_experience"
+    },
+    {
+      "role": "user",
+      "text": "Nazali na confiance na monganga.",
+      "at": "2026-12-22T09:17:17.212264+00:00",
+      "languages": [
+        "fr",
+        "ln"
+      ],
+      "provider_languages": []
+    },
+    {
+      "role": "assistant",
+      "text": "Ozwaka nsango ya mangwele wapi, mpe mpo na nini?",
+      "at": "2026-12-22T09:17:17.213384+00:00",
+      "delivery": "completed",
+      "language": "ln",
+      "prompt_id": "trust"
+    },
+    {
+      "role": "user",
+      "text": "Parlons français",
+      "at": "2026-12-22T09:17:17.949882+00:00",
+      "languages": [
+        "fr"
+      ],
+      "provider_languages": []
+    },
+    {
+      "role": "assistant",
+      "text": "Où obtenez-vous habituellement des informations sur les vaccins, et pourquoi ?",
+      "at": "2026-12-22T09:17:17.949941+00:00",
+      "delivery": "completed",
+      "language": "fr",
+      "prompt_id": "trust"
+    },
+    {
+      "role": "user",
+      "text": "Je demande au médecin parce que je lui fais confiance.",
+      "at": "2026-12-22T09:17:18.688830+00:00",
+      "languages": [
+        "fr"
+      ],
+      "provider_languages": []
+    },
+    {
+      "role": "assistant",
+      "text": "Qu'est-ce qui pourrait faciliter ou rendre difficile votre accès à un vaccin ?",
+      "at": "2026-12-22T09:17:18.689837+00:00",
+      "delivery": "completed",
+      "language": "fr",
+      "prompt_id": "barriers"
+    },
+    {
+      "role": "user",
+      "text": "Transport ezali mpasi mpe mbongo ezali moke.",
+      "at": "2026-12-22T09:17:19.425023+00:00",
+      "languages": [
+        "fr"
+      ],
+      "provider_languages": []
+    },
+    {
+      "role": "assistant",
+      "text": "Merci d'avoir partagé votre point de vue et de nous avoir consacré votre temps. Prenez soin de vous.",
+      "at": "2026-12-22T09:17:19.425953+00:00",
+      "delivery": "completed",
+      "language": "fr",
+      "prompt_id": "close"
+    }
+  ],
+  "answers": [
+    {
+      "question_id": "perceptions",
+      "kind": "answer",
+      "text": "Nabangi ba effets secondaires mpo nazali na mituna.",
+      "themes": [
+        "safety"
+      ],
+      "evidence_index": 6,
+      "languages": [
+        "fr",
+        "ln"
+      ]
+    },
+    {
+      "question_id": "perceptions",
+      "kind": "followup",
+      "text": "Je ne connais pas tous les risques et je voudrais plus d'informations.",
+      "themes": [
+        "information"
+      ],
+      "evidence_index": 8,
+      "languages": [
+        "fr"
+      ]
+    },
+    {
+      "question_id": "experiences",
+      "kind": "answer",
+      "text": "Ndeko na ngai azalaki na lopitalo.",
+      "themes": [
+        "experience"
+      ],
+      "evidence_index": 12,
+      "languages": [
+        "ln"
+      ]
+    },
+    {
+      "question_id": "experiences",
+      "kind": "followup",
+      "text": "Nazali na confiance na monganga.",
+      "themes": [
+        "trust"
+      ],
+      "evidence_index": 14,
+      "languages": [
+        "fr",
+        "ln"
+      ]
+    },
+    {
+      "question_id": "trust",
+      "kind": "answer",
+      "text": "Je demande au médecin parce que je lui fais confiance.",
+      "themes": [
+        "trust"
+      ],
+      "evidence_index": 18,
+      "languages": [
+        "fr"
+      ]
+    },
+    {
+      "question_id": "barriers",
+      "kind": "answer",
+      "text": "Transport ezali mpasi mpe mbongo ezali moke.",
+      "themes": [
+        "access"
+      ],
+      "evidence_index": 20,
+      "languages": [
+        "fr"
+      ]
+    }
+  ],
+  "latency": [
+    {
+      "at": "2026-12-22T09:17:12.068156+00:00",
+      "kind": "turn",
+      "assistant_index": 1,
+      "vad_stop_to_turn_ms": 703.09,
+      "policy_ms": 3.44,
+      "turn_to_first_audio_ms": 6.86,
+      "vad_stop_to_first_audio_ms": 709.96,
+      "interrupted": false
+    },
+    {
+      "at": "2026-12-22T09:17:12.786605+00:00",
+      "kind": "turn",
+      "assistant_index": 3,
+      "vad_stop_to_turn_ms": 702.31,
+      "policy_ms": 3.25,
+      "turn_to_first_audio_ms": 8.47,
+      "vad_stop_to_first_audio_ms": 710.78,
+      "interrupted": false
+    },
+    {
+      "at": "2026-12-22T09:17:13.525947+00:00",
+      "kind": "turn",
+      "assistant_index": 5,
+      "vad_stop_to_turn_ms": 702.28,
+      "policy_ms": 2.72,
+      "turn_to_first_audio_ms": 7.09,
+      "vad_stop_to_first_audio_ms": 709.37,
+      "interrupted": false
+    },
+    {
+      "at": "2026-12-22T09:17:14.265058+00:00",
+      "kind": "turn",
+      "assistant_index": 7,
+      "vad_stop_to_turn_ms": 702.53,
+      "policy_ms": 5.81,
+      "turn_to_first_audio_ms": 11.06,
+      "vad_stop_to_first_audio_ms": 713.59,
+      "interrupted": false
+    },
+    {
+      "at": "2026-12-22T09:17:15.002788+00:00",
+      "kind": "turn",
+      "assistant_index": 9,
+      "vad_stop_to_turn_ms": 703.08,
+      "policy_ms": 4.13,
+      "turn_to_first_audio_ms": 10.04,
+      "vad_stop_to_first_audio_ms": 713.12,
+      "interrupted": false
+    },
+    {
+      "at": "2026-12-22T09:17:15.738864+00:00",
+      "kind": "turn",
+      "assistant_index": 11,
+      "vad_stop_to_turn_ms": 702.02,
+      "policy_ms": 1.43,
+      "turn_to_first_audio_ms": 8.81,
+      "vad_stop_to_first_audio_ms": 710.83,
+      "interrupted": false
+    },
+    {
+      "at": "2026-12-22T09:17:16.476582+00:00",
+      "kind": "turn",
+      "assistant_index": 13,
+      "vad_stop_to_turn_ms": 701.88,
+      "policy_ms": 2.71,
+      "turn_to_first_audio_ms": 7.29,
+      "vad_stop_to_first_audio_ms": 709.17,
+      "interrupted": false
+    },
+    {
+      "at": "2026-12-22T09:17:17.213400+00:00",
+      "kind": "turn",
+      "assistant_index": 15,
+      "vad_stop_to_turn_ms": 703.28,
+      "policy_ms": 2.77,
+      "turn_to_first_audio_ms": 8.64,
+      "vad_stop_to_first_audio_ms": 711.93,
+      "interrupted": false
+    },
+    {
+      "at": "2026-12-22T09:17:17.949948+00:00",
+      "kind": "turn",
+      "assistant_index": 17,
+      "vad_stop_to_turn_ms": 703.13,
+      "policy_ms": 0.95,
+      "turn_to_first_audio_ms": 7.75,
+      "vad_stop_to_first_audio_ms": 710.88,
+      "interrupted": false
+    },
+    {
+      "at": "2026-12-22T09:17:18.689846+00:00",
+      "kind": "turn",
+      "assistant_index": 19,
+      "vad_stop_to_turn_ms": 702.63,
+      "policy_ms": 3.32,
+      "turn_to_first_audio_ms": 8.9,
+      "vad_stop_to_first_audio_ms": 711.54,
+      "interrupted": false
+    },
+    {
+      "at": "2026-12-22T09:17:19.425959+00:00",
+      "kind": "turn",
+      "assistant_index": 21,
+      "vad_stop_to_turn_ms": 700.99,
+      "policy_ms": 2.57,
+      "turn_to_first_audio_ms": 7.87,
+      "vad_stop_to_first_audio_ms": 708.86,
+      "interrupted": false
+    }
+  ],
+  "interruptions": [
+    {
+      "at": "2026-12-22T09:17:11.341144+00:00",
+      "assistant_index": 0
+    }
+  ],
+  "started_language": "ln",
+  "language_switches": [
+    {
+      "at": "2026-12-22T09:17:15.001039+00:00",
+      "from": "ln",
+      "to": "fr",
+      "reason": "french_turn",
+      "phase": "questions"
+    },
+    {
+      "at": "2026-12-22T09:17:15.738373+00:00",
+      "from": "fr",
+      "to": "ln",
+      "reason": "requested",
+      "phase": "questions"
+    },
+    {
+      "at": "2026-12-22T09:17:17.949604+00:00",
+      "from": "ln",
+      "to": "fr",
+      "reason": "requested",
+      "phase": "questions"
+    }
+  ],
+  "schema_version": "2.0",
+  "study_id": "vaccine-perceptions",
+  "themes": [
+    "access",
+    "experience",
+    "information",
+    "safety",
+    "trust"
+  ],
+  "verification": {
+    "mode": "synthetic_pipecat_frames",
+    "audio_measured": false,
+    "note": "Measured server frame timings with fake audio. Not speech-provider or browser latency.",
+    "synthetic_speaker_barge_ins": 1,
+    "scenario": "mixed",
+    "structural_validation": {
+      "passed": true,
+      "errors": [],
+      "scope": "structural only; human language and theme review required"
+    }
+  }
+}

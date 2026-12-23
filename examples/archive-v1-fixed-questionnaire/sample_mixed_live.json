@@ -1,0 +1,764 @@
+{
+  "id": "f94a17a9-0c8e-4b3b-a424-f5b20da0b033",
+  "language": "fr",
+  "started_at": "2026-12-22T12:42:24.222854+00:00",
+  "ended_at": "2026-12-22T12:44:23.434277+00:00",
+  "status": "completed",
+  "phase": "closed",
+  "consent": true,
+  "eligible": true,
+  "question_index": 4,
+  "followup": false,
+  "extended": false,
+  "followup_count": 0,
+  "transcript": [
+    {
+      "role": "assistant",
+      "text": "Mbote, matondi na yo. Nazali motuna ya mayele ya kosala na ordinatɛrɛ, mpo na koyeba makanisi na yo na ntina ya mangwele. Tokokoma mpe kobomba biyano na yo. Kosangana ezali na bolingi na yo. Okoki koleka motuna to kotika ntango nyonso. Ondimi kosangana mpe ete tobomba biyano na yo?",
+      "at": "2026-12-22T12:42:37.699384+00:00",
+      "delivery": "interrupted",
+      "language": "ln",
+      "prompt_id": "greeting"
+    },
+    {
+      "role": "assistant",
+      "text": "Bonjour, merci de votre présence. Je suis un agent d'intelligence artificielle qui étudie les perceptions des vaccins. Vos réponses seront transcrites et conservées. Votre participation est volontaire. Vous pouvez passer une question ou arrêter à tout moment. Acceptez-vous de participer et que vos réponses soient conservées ?",
+      "at": "2026-12-22T12:42:50.367284+00:00",
+      "delivery": "completed",
+      "language": "fr",
+      "prompt_id": "greeting"
+    },
+    {
+      "role": "user",
+      "text": "[consent: yes]",
+      "at": "2026-12-22T12:43:21.847158+00:00"
+    },
+    {
+      "role": "assistant",
+      "text": "Merci. Avez-vous 18 ans ou plus ?",
+      "at": "2026-12-22T12:43:21.847175+00:00",
+      "delivery": "completed",
+      "language": "fr",
+      "prompt_id": "age"
+    },
+    {
+      "role": "user",
+      "text": "[18+: yes]",
+      "at": "2026-12-22T12:43:33.831155+00:00"
+    },
+    {
+      "role": "assistant",
+      "text": "À quoi pensez-vous quand vous entendez parler des vaccins ?",
+      "at": "2026-12-22T12:43:33.831182+00:00",
+      "delivery": "completed",
+      "language": "fr",
+      "prompt_id": "perceptions"
+    },
+    {
+      "role": "user",
+      "text": "Je fais confiance aux médecins.",
+      "at": "2026-12-22T12:43:40.299411+00:00",
+      "languages": [
+        "fr"
+      ],
+      "provider_languages": [
+        "fr"
+      ]
+    },
+    {
+      "role": "assistant",
+      "text": "Vous avez parlé de confiance. Qu'est-ce qui a influencé ce sentiment ?",
+      "at": "2026-12-22T12:43:40.300310+00:00",
+      "delivery": "completed",
+      "language": "fr",
+      "prompt_id": "probe_trust"
+    },
+    {
+      "role": "user",
+      "text": "Nazalie na confiance na mongang.",
+      "at": "2026-12-22T12:43:49.225452+00:00",
+      "languages": [
+        "fr"
+      ],
+      "provider_languages": [
+        "fr"
+      ]
+    },
+    {
+      "role": "assistant",
+      "text": "Pouvez-vous me raconter une expérience qui a influencé votre opinion sur les vaccins ?",
+      "at": "2026-12-22T12:43:49.226531+00:00",
+      "delivery": "completed",
+      "language": "fr",
+      "prompt_id": "experiences"
+    },
+    {
+      "role": "user",
+      "text": "Ma famille a parlé des vaccins.",
+      "at": "2026-12-22T12:43:57.587777+00:00",
+      "languages": [
+        "fr"
+      ],
+      "provider_languages": [
+        "fr"
+      ]
+    },
+    {
+      "role": "assistant",
+      "text": "Comment cette expérience a-t-elle influencé votre opinion ?",
+      "at": "2026-12-22T12:43:57.588799+00:00",
+      "delivery": "completed",
+      "language": "fr",
+      "prompt_id": "probe_experience"
+    },
+    {
+      "role": "user",
+      "text": "Je voulais entendre un médecin.",
+      "at": "2026-12-22T12:44:04.309753+00:00",
+      "languages": [
+        "fr"
+      ],
+      "provider_languages": [
+        "fr"
+      ]
+    },
+    {
+      "role": "assistant",
+      "text": "Où obtenez-vous habituellement des informations sur les vaccins, et pourquoi ?",
+      "at": "2026-12-22T12:44:04.310911+00:00",
+      "delivery": "completed",
+      "language": "fr",
+      "prompt_id": "trust"
+    },
+    {
+      "role": "user",
+      "text": "Je demande des informations au médecin parce que je lui fais confiance.",
+      "at": "2026-12-22T12:44:14.399086+00:00",
+      "languages": [
+        "fr"
+      ],
+      "provider_languages": [
+        "fr"
+      ]
+    },
+    {
+      "role": "assistant",
+      "text": "Qu'est-ce qui pourrait faciliter ou rendre difficile votre accès à un vaccin ?",
+      "at": "2026-12-22T12:44:14.399519+00:00",
+      "delivery": "completed",
+      "language": "fr",
+      "prompt_id": "barriers"
+    },
+    {
+      "role": "user",
+      "text": "Le transport coûte cher et la clinique est loin.",
+      "at": "2026-12-22T12:44:23.433849+00:00",
+      "languages": [
+        "fr"
+      ],
+      "provider_languages": [
+        "fr"
+      ]
+    },
+    {
+      "role": "assistant",
+      "text": "Merci d'avoir partagé votre point de vue et de nous avoir consacré votre temps. Prenez soin de vous.",
+      "at": "2026-12-22T12:44:23.434281+00:00",
+      "delivery": "completed",
+      "language": "fr",
+      "prompt_id": "close"
+    }
+  ],
+  "answers": [
+    {
+      "question_id": "perceptions",
+      "kind": "answer",
+      "text": "Je fais confiance aux médecins.",
+      "themes": [
+        "trust"
+      ],
+      "evidence_index": 6,
+      "languages": [
+        "fr"
+      ]
+    },
+    {
+      "question_id": "perceptions",
+      "kind": "followup",
+      "text": "Nazalie na confiance na mongang.",
+      "themes": [
+        "trust"
+      ],
+      "evidence_index": 8,
+      "languages": [
+        "fr"
+      ]
+    },
+    {
+      "question_id": "experiences",
+      "kind": "answer",
+      "text": "Ma famille a parlé des vaccins.",
+      "themes": [
+        "experience"
+      ],
+      "evidence_index": 10,
+      "languages": [
+        "fr"
+      ]
+    },
+    {
+      "question_id": "experiences",
+      "kind": "followup",
+      "text": "Je voulais entendre un médecin.",
+      "themes": [
+        "trust"
+      ],
+      "evidence_index": 12,
+      "languages": [
+        "fr"
+      ]
+    },
+    {
+      "question_id": "trust",
+      "kind": "answer",
+      "text": "Je demande des informations au médecin parce que je lui fais confiance.",
+      "themes": [
+        "trust",
+        "information"
+      ],
+      "evidence_index": 14,
+      "languages": [
+        "fr"
+      ]
+    },
+    {
+      "question_id": "barriers",
+      "kind": "answer",
+      "text": "Le transport coûte cher et la clinique est loin.",
+      "themes": [
+        "access"
+      ],
+      "evidence_index": 16,
+      "languages": [
+        "fr"
+      ]
+    }
+  ],
+  "latency": [
+    {
+      "at": "2026-12-22T12:42:37.691640+00:00",
+      "kind": "provider",
+      "metric": "TTFBMetricsData",
+      "processor": "ProxyAwareGladiaSTTService#0",
+      "model": null,
+      "value_ms": 0.0
+    },
+    {
+      "at": "2026-12-22T12:42:37.691684+00:00",
+      "kind": "provider",
+      "metric": "ProcessingMetricsData",
+      "processor": "ProxyAwareGladiaSTTService#0",
+      "model": null,
+      "value_ms": 0.0
+    },
+    {
+      "at": "2026-12-22T12:42:37.691693+00:00",
+      "kind": "provider",
+      "metric": "TTFBMetricsData",
+      "processor": "ElevenLabsHttpTTSService#0",
+      "model": null,
+      "value_ms": 0.0
+    },
+    {
+      "at": "2026-12-22T12:42:37.691699+00:00",
+      "kind": "provider",
+      "metric": "ProcessingMetricsData",
+      "processor": "ElevenLabsHttpTTSService#0",
+      "model": null,
+      "value_ms": 0.0
+    },
+    {
+      "at": "2026-12-22T12:42:42.249008+00:00",
+      "kind": "provider",
+      "metric": "TTFBMetricsData",
+      "processor": "ElevenLabsHttpTTSService#0",
+      "model": "eleven_v3",
+      "value_ms": 4548.63
+    },
+    {
+      "at": "2026-12-22T12:42:43.301339+00:00",
+      "kind": "provider",
+      "metric": "ProcessingMetricsData",
+      "processor": "ElevenLabsHttpTTSService#0",
+      "model": "eleven_v3",
+      "value_ms": 5600.89
+    },
+    {
+      "at": "2026-12-22T12:42:43.303909+00:00",
+      "kind": "provider",
+      "metric": "ProcessingMetricsData",
+      "processor": "ProxyAwareGladiaSTTService#0",
+      "model": "solaria-1",
+      "value_ms": 9.46
+    },
+    {
+      "at": "2026-12-22T12:42:45.361582+00:00",
+      "kind": "provider",
+      "metric": "ProcessingMetricsData",
+      "processor": "ProxyAwareGladiaSTTService#0",
+      "model": "solaria-1",
+      "value_ms": 9.22
+    },
+    {
+      "at": "2026-12-22T12:42:46.035982+00:00",
+      "kind": "provider",
+      "metric": "TTFBMetricsData",
+      "processor": "ProxyAwareGladiaSTTService#0",
+      "model": "solaria-1",
+      "value_ms": 1527.75
+    },
+    {
+      "at": "2026-12-22T12:42:50.367294+00:00",
+      "kind": "turn",
+      "assistant_index": 1,
+      "vad_stop_to_turn_ms": 6332.97,
+      "policy_ms": 0.9,
+      "turn_to_first_audio_ms": 8857.2,
+      "vad_stop_to_first_audio_ms": 15190.17,
+      "interrupted": false
+    },
+    {
+      "at": "2026-12-22T12:42:59.219206+00:00",
+      "kind": "provider",
+      "metric": "TTFBMetricsData",
+      "processor": "ElevenLabsHttpTTSService#0",
+      "model": "eleven_v3",
+      "value_ms": 8847.16
+    },
+    {
+      "at": "2026-12-22T12:43:04.198870+00:00",
+      "kind": "provider",
+      "metric": "ProcessingMetricsData",
+      "processor": "ElevenLabsHttpTTSService#0",
+      "model": "eleven_v3",
+      "value_ms": 13827.14
+    },
+    {
+      "at": "2026-12-22T12:43:20.079036+00:00",
+      "kind": "provider",
+      "metric": "ProcessingMetricsData",
+      "processor": "ProxyAwareGladiaSTTService#0",
+      "model": "solaria-1",
+      "value_ms": 6.91
+    },
+    {
+      "at": "2026-12-22T12:43:20.290871+00:00",
+      "kind": "provider",
+      "metric": "ProcessingMetricsData",
+      "processor": "ProxyAwareGladiaSTTService#0",
+      "model": "solaria-1",
+      "value_ms": 10.25
+    },
+    {
+      "at": "2026-12-22T12:43:21.300014+00:00",
+      "kind": "provider",
+      "metric": "ProcessingMetricsData",
+      "processor": "ProxyAwareGladiaSTTService#0",
+      "model": "solaria-1",
+      "value_ms": 12.06
+    },
+    {
+      "at": "2026-12-22T12:43:21.847182+00:00",
+      "kind": "turn",
+      "assistant_index": 3,
+      "vad_stop_to_turn_ms": 1291.31,
+      "policy_ms": 2.44,
+      "turn_to_first_audio_ms": 6334.06,
+      "vad_stop_to_first_audio_ms": 7625.37,
+      "interrupted": false
+    },
+    {
+      "at": "2026-12-22T12:43:22.555554+00:00",
+      "kind": "provider",
+      "metric": "TTFBMetricsData",
+      "processor": "ProxyAwareGladiaSTTService#0",
+      "model": "solaria-1",
+      "value_ms": 945.96
+    },
+    {
+      "at": "2026-12-22T12:43:28.177313+00:00",
+      "kind": "provider",
+      "metric": "TTFBMetricsData",
+      "processor": "ElevenLabsHttpTTSService#0",
+      "model": "eleven_v3",
+      "value_ms": 6326.14
+    },
+    {
+      "at": "2026-12-22T12:43:28.991603+00:00",
+      "kind": "provider",
+      "metric": "ProcessingMetricsData",
+      "processor": "ElevenLabsHttpTTSService#0",
+      "model": "eleven_v3",
+      "value_ms": 7140.49
+    },
+    {
+      "at": "2026-12-22T12:43:32.534220+00:00",
+      "kind": "provider",
+      "metric": "ProcessingMetricsData",
+      "processor": "ProxyAwareGladiaSTTService#0",
+      "model": "solaria-1",
+      "value_ms": 3.73
+    },
+    {
+      "at": "2026-12-22T12:43:33.831191+00:00",
+      "kind": "turn",
+      "assistant_index": 5,
+      "vad_stop_to_turn_ms": null,
+      "policy_ms": 2.44,
+      "turn_to_first_audio_ms": 793.05,
+      "vad_stop_to_first_audio_ms": null,
+      "interrupted": false
+    },
+    {
+      "at": "2026-12-22T12:43:34.617562+00:00",
+      "kind": "provider",
+      "metric": "TTFBMetricsData",
+      "processor": "ElevenLabsHttpTTSService#0",
+      "model": "eleven_v3",
+      "value_ms": 781.17
+    },
+    {
+      "at": "2026-12-22T12:43:35.429069+00:00",
+      "kind": "provider",
+      "metric": "ProcessingMetricsData",
+      "processor": "ElevenLabsHttpTTSService#0",
+      "model": "eleven_v3",
+      "value_ms": 1592.87
+    },
+    {
+      "at": "2026-12-22T12:43:37.625608+00:00",
+      "kind": "provider",
+      "metric": "ProcessingMetricsData",
+      "processor": "ProxyAwareGladiaSTTService#0",
+      "model": "solaria-1",
+      "value_ms": 4.95
+    },
+    {
+      "at": "2026-12-22T12:43:39.846831+00:00",
+      "kind": "provider",
+      "metric": "ProcessingMetricsData",
+      "processor": "ProxyAwareGladiaSTTService#0",
+      "model": "solaria-1",
+      "value_ms": 2.51
+    },
+    {
+      "at": "2026-12-22T12:43:40.300317+00:00",
+      "kind": "turn",
+      "assistant_index": 7,
+      "vad_stop_to_turn_ms": 1291.47,
+      "policy_ms": 2.52,
+      "turn_to_first_audio_ms": 765.2,
+      "vad_stop_to_first_audio_ms": 2056.67,
+      "interrupted": false
+    },
+    {
+      "at": "2026-12-22T12:43:41.008671+00:00",
+      "kind": "provider",
+      "metric": "TTFBMetricsData",
+      "processor": "ProxyAwareGladiaSTTService#0",
+      "model": "solaria-1",
+      "value_ms": 1040.28
+    },
+    {
+      "at": "2026-12-22T12:43:41.058400+00:00",
+      "kind": "provider",
+      "metric": "TTFBMetricsData",
+      "processor": "ElevenLabsHttpTTSService#0",
+      "model": "eleven_v3",
+      "value_ms": 753.13
+    },
+    {
+      "at": "2026-12-22T12:43:42.164823+00:00",
+      "kind": "provider",
+      "metric": "ProcessingMetricsData",
+      "processor": "ElevenLabsHttpTTSService#0",
+      "model": "eleven_v3",
+      "value_ms": 1859.8
+    },
+    {
+      "at": "2026-12-22T12:43:45.825264+00:00",
+      "kind": "provider",
+      "metric": "ProcessingMetricsData",
+      "processor": "ProxyAwareGladiaSTTService#0",
+      "model": "solaria-1",
+      "value_ms": 8.54
+    },
+    {
+      "at": "2026-12-22T12:43:49.017908+00:00",
+      "kind": "provider",
+      "metric": "ProcessingMetricsData",
+      "processor": "ProxyAwareGladiaSTTService#0",
+      "model": "solaria-1",
+      "value_ms": 16.76
+    },
+    {
+      "at": "2026-12-22T12:43:49.226540+00:00",
+      "kind": "turn",
+      "assistant_index": 9,
+      "vad_stop_to_turn_ms": 1291.72,
+      "policy_ms": 2.94,
+      "turn_to_first_audio_ms": 732.84,
+      "vad_stop_to_first_audio_ms": 2024.56,
+      "interrupted": false
+    },
+    {
+      "at": "2026-12-22T12:43:49.933971+00:00",
+      "kind": "provider",
+      "metric": "TTFBMetricsData",
+      "processor": "ProxyAwareGladiaSTTService#0",
+      "model": "solaria-1",
+      "value_ms": 1285.47
+    },
+    {
+      "at": "2026-12-22T12:43:49.951926+00:00",
+      "kind": "provider",
+      "metric": "TTFBMetricsData",
+      "processor": "ElevenLabsHttpTTSService#0",
+      "model": "eleven_v3",
+      "value_ms": 719.21
+    },
+    {
+      "at": "2026-12-22T12:43:51.174816+00:00",
+      "kind": "provider",
+      "metric": "ProcessingMetricsData",
+      "processor": "ElevenLabsHttpTTSService#0",
+      "model": "eleven_v3",
+      "value_ms": 1942.26
+    },
+    {
+      "at": "2026-12-22T12:43:54.791758+00:00",
+      "kind": "provider",
+      "metric": "ProcessingMetricsData",
+      "processor": "ProxyAwareGladiaSTTService#0",
+      "model": "solaria-1",
+      "value_ms": 7.36
+    },
+    {
+      "at": "2026-12-22T12:43:57.146761+00:00",
+      "kind": "provider",
+      "metric": "ProcessingMetricsData",
+      "processor": "ProxyAwareGladiaSTTService#0",
+      "model": "solaria-1",
+      "value_ms": 15.97
+    },
+    {
+      "at": "2026-12-22T12:43:57.588807+00:00",
+      "kind": "turn",
+      "assistant_index": 11,
+      "vad_stop_to_turn_ms": 1291.18,
+      "policy_ms": 2.86,
+      "turn_to_first_audio_ms": 853.05,
+      "vad_stop_to_first_audio_ms": 2144.23,
+      "interrupted": false
+    },
+    {
+      "at": "2026-12-22T12:43:58.296665+00:00",
+      "kind": "provider",
+      "metric": "TTFBMetricsData",
+      "processor": "ProxyAwareGladiaSTTService#0",
+      "model": "solaria-1",
+      "value_ms": 1051.48
+    },
+    {
+      "at": "2026-12-22T12:43:58.435845+00:00",
+      "kind": "provider",
+      "metric": "TTFBMetricsData",
+      "processor": "ElevenLabsHttpTTSService#0",
+      "model": "eleven_v3",
+      "value_ms": 841.13
+    },
+    {
+      "at": "2026-12-22T12:43:59.349180+00:00",
+      "kind": "provider",
+      "metric": "ProcessingMetricsData",
+      "processor": "ElevenLabsHttpTTSService#0",
+      "model": "eleven_v3",
+      "value_ms": 1755.07
+    },
+    {
+      "at": "2026-12-22T12:44:01.740811+00:00",
+      "kind": "provider",
+      "metric": "ProcessingMetricsData",
+      "processor": "ProxyAwareGladiaSTTService#0",
+      "model": "solaria-1",
+      "value_ms": 9.41
+    },
+    {
+      "at": "2026-12-22T12:44:03.935654+00:00",
+      "kind": "provider",
+      "metric": "ProcessingMetricsData",
+      "processor": "ProxyAwareGladiaSTTService#0",
+      "model": "solaria-1",
+      "value_ms": 19.38
+    },
+    {
+      "at": "2026-12-22T12:44:04.310925+00:00",
+      "kind": "turn",
+      "assistant_index": 13,
+      "vad_stop_to_turn_ms": 1291.69,
+      "policy_ms": 3.04,
+      "turn_to_first_audio_ms": 738.19,
+      "vad_stop_to_first_audio_ms": 2029.88,
+      "interrupted": false
+    },
+    {
+      "at": "2026-12-22T12:44:05.017680+00:00",
+      "kind": "provider",
+      "metric": "TTFBMetricsData",
+      "processor": "ProxyAwareGladiaSTTService#0",
+      "model": "solaria-1",
+      "value_ms": 1118.37
+    },
+    {
+      "at": "2026-12-22T12:44:05.042840+00:00",
+      "kind": "provider",
+      "metric": "TTFBMetricsData",
+      "processor": "ElevenLabsHttpTTSService#0",
+      "model": "eleven_v3",
+      "value_ms": 725.3
+    },
+    {
+      "at": "2026-12-22T12:44:06.045539+00:00",
+      "kind": "provider",
+      "metric": "ProcessingMetricsData",
+      "processor": "ElevenLabsHttpTTSService#0",
+      "model": "eleven_v3",
+      "value_ms": 1728.16
+    },
+    {
+      "at": "2026-12-22T12:44:09.629572+00:00",
+      "kind": "provider",
+      "metric": "ProcessingMetricsData",
+      "processor": "ProxyAwareGladiaSTTService#0",
+      "model": "solaria-1",
+      "value_ms": 2.54
+    },
+    {
+      "at": "2026-12-22T12:44:13.951307+00:00",
+      "kind": "provider",
+      "metric": "ProcessingMetricsData",
+      "processor": "ProxyAwareGladiaSTTService#0",
+      "model": "solaria-1",
+      "value_ms": 7.62
+    },
+    {
+      "at": "2026-12-22T12:44:14.399545+00:00",
+      "kind": "turn",
+      "assistant_index": 15,
+      "vad_stop_to_turn_ms": 1291.37,
+      "policy_ms": 1.52,
+      "turn_to_first_audio_ms": 660.32,
+      "vad_stop_to_first_audio_ms": 1951.69,
+      "interrupted": false
+    },
+    {
+      "at": "2026-12-22T12:44:15.054841+00:00",
+      "kind": "provider",
+      "metric": "TTFBMetricsData",
+      "processor": "ElevenLabsHttpTTSService#0",
+      "model": "eleven_v3",
+      "value_ms": 650.27
+    },
+    {
+      "at": "2026-12-22T12:44:15.108465+00:00",
+      "kind": "provider",
+      "metric": "TTFBMetricsData",
+      "processor": "ProxyAwareGladiaSTTService#0",
+      "model": "solaria-1",
+      "value_ms": 1044.69
+    },
+    {
+      "at": "2026-12-22T12:44:15.934094+00:00",
+      "kind": "provider",
+      "metric": "ProcessingMetricsData",
+      "processor": "ElevenLabsHttpTTSService#0",
+      "model": "eleven_v3",
+      "value_ms": 1529.81
+    },
+    {
+      "at": "2026-12-22T12:44:19.328031+00:00",
+      "kind": "provider",
+      "metric": "ProcessingMetricsData",
+      "processor": "ProxyAwareGladiaSTTService#0",
+      "model": "solaria-1",
+      "value_ms": 7.13
+    },
+    {
+      "at": "2026-12-22T12:44:22.714061+00:00",
+      "kind": "provider",
+      "metric": "ProcessingMetricsData",
+      "processor": "ProxyAwareGladiaSTTService#0",
+      "model": "solaria-1",
+      "value_ms": 11.72
+    },
+    {
+      "at": "2026-12-22T12:44:23.434285+00:00",
+      "kind": "turn",
+      "assistant_index": 17,
+      "vad_stop_to_turn_ms": 1291.77,
+      "policy_ms": 1.34,
+      "turn_to_first_audio_ms": 734.22,
+      "vad_stop_to_first_audio_ms": 2025.99,
+      "interrupted": false
+    },
+    {
+      "at": "2026-12-22T12:44:24.143451+00:00",
+      "kind": "provider",
+      "metric": "TTFBMetricsData",
+      "processor": "ProxyAwareGladiaSTTService#0",
+      "model": "solaria-1",
+      "value_ms": 772.21
+    },
+    {
+      "at": "2026-12-22T12:44:24.164067+00:00",
+      "kind": "provider",
+      "metric": "TTFBMetricsData",
+      "processor": "ElevenLabsHttpTTSService#0",
+      "model": "eleven_v3",
+      "value_ms": 725.39
+    },
+    {
+      "at": "2026-12-22T12:44:25.807512+00:00",
+      "kind": "provider",
+      "metric": "ProcessingMetricsData",
+      "processor": "ElevenLabsHttpTTSService#0",
+      "model": "eleven_v3",
+      "value_ms": 2369.08
+    }
+  ],
+  "interruptions": [
+    {
+      "at": "2026-12-22T12:42:43.297347+00:00",
+      "assistant_index": 0
+    }
+  ],
+  "started_language": "ln",
+  "language_switches": [
+    {
+      "at": "2026-12-22T12:42:50.366964+00:00",
+      "from": "ln",
+      "to": "fr",
+      "reason": "requested",
+      "phase": "consent"
+    }
+  ],
+  "demo_recording": null,
+  "schema_version": "2.0",
+  "study_id": "vaccine-perceptions",
+  "themes": [
+    "access",
+    "experience",
+    "information",
+    "trust"
+  ]
+}

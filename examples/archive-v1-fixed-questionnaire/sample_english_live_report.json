@@ -1,0 +1,409 @@
+{
+  "mode": "live_provider_audio_simulation_no_browser",
+  "turns": [
+    {
+      "turn": 1,
+      "reference": "please repeat",
+      "input_start_ms": 16361.23,
+      "expected": {
+        "phase": "consent",
+        "status": "active",
+        "prompt_id": "greeting",
+        "language": "en",
+        "consent": null,
+        "eligible": null,
+        "answers": 0
+      },
+      "actual": {
+        "phase": "consent",
+        "status": "active",
+        "prompt_id": "greeting",
+        "language": "en",
+        "consent": null,
+        "eligible": null,
+        "answers": 0
+      },
+      "recognized": [
+        {
+          "text": "Please repeat.",
+          "language": "en",
+          "at_ms": 18847.17
+        }
+      ],
+      "wer": 0.0,
+      "cer": 0.0,
+      "state_match": true
+    },
+    {
+      "turn": 2,
+      "reference": "yes",
+      "input_start_ms": 36322.97,
+      "expected": {
+        "phase": "eligibility",
+        "status": "active",
+        "prompt_id": "age",
+        "language": "en",
+        "consent": true,
+        "eligible": null,
+        "answers": 0
+      },
+      "actual": {
+        "phase": "eligibility",
+        "status": "active",
+        "prompt_id": "age",
+        "language": "en",
+        "consent": true,
+        "eligible": null,
+        "answers": 0
+      },
+      "recognized": [
+        {
+          "text": "Yes.",
+          "language": "en",
+          "at_ms": 38307.41
+        }
+      ],
+      "wer": 0.0,
+      "cer": 0.0,
+      "state_match": true
+    },
+    {
+      "turn": 3,
+      "reference": "yes",
+      "input_start_ms": 44240.04,
+      "expected": {
+        "phase": "questions",
+        "status": "active",
+        "prompt_id": "perceptions",
+        "language": "en",
+        "consent": true,
+        "eligible": true,
+        "answers": 0
+      },
+      "actual": {
+        "phase": "questions",
+        "status": "active",
+        "prompt_id": "perceptions",
+        "language": "en",
+        "consent": true,
+        "eligible": true,
+        "answers": 0
+      },
+      "recognized": [
+        {
+          "text": "Yes.",
+          "language": "en",
+          "at_ms": 46387.58
+        }
+      ],
+      "wer": 0.0,
+      "cer": 0.0,
+      "state_match": true
+    },
+    {
+      "turn": 4,
+      "reference": "I worry about side effects.",
+      "input_start_ms": 54265.83,
+      "expected": {
+        "phase": "questions",
+        "status": "active",
+        "prompt_id": "probe_safety",
+        "language": "en",
+        "consent": true,
+        "eligible": true,
+        "answers": 1
+      },
+      "actual": {
+        "phase": "questions",
+        "status": "active",
+        "prompt_id": "probe_safety",
+        "language": "en",
+        "consent": true,
+        "eligible": true,
+        "answers": 1
+      },
+      "recognized": [
+        {
+          "text": "I worry about side effects.",
+          "language": "en",
+          "at_ms": 57570.15
+        }
+      ],
+      "wer": 0.0,
+      "cer": 0.0,
+      "state_match": true
+    },
+    {
+      "turn": 5,
+      "reference": "My sister had a fever and I wanted more information.",
+      "input_start_ms": 62644.53,
+      "expected": {
+        "phase": "questions",
+        "status": "active",
+        "prompt_id": "experiences",
+        "language": "en",
+        "consent": true,
+        "eligible": true,
+        "answers": 2
+      },
+      "actual": {
+        "phase": "questions",
+        "status": "active",
+        "prompt_id": "experiences",
+        "language": "en",
+        "consent": true,
+        "eligible": true,
+        "answers": 2
+      },
+      "recognized": [
+        {
+          "text": "My sister had a fever, and I wanted more information.",
+          "language": "en",
+          "at_ms": 66829.55
+        }
+      ],
+      "wer": 0.0,
+      "cer": 0.0,
+      "state_match": true
+    },
+    {
+      "turn": 6,
+      "reference": "My family discussed vaccines.",
+      "input_start_ms": 71757.56,
+      "expected": {
+        "phase": "questions",
+        "status": "active",
+        "prompt_id": "probe_experience",
+        "language": "en",
+        "consent": true,
+        "eligible": true,
+        "answers": 3
+      },
+      "actual": {
+        "phase": "questions",
+        "status": "active",
+        "prompt_id": "probe_experience",
+        "language": "en",
+        "consent": true,
+        "eligible": true,
+        "answers": 3
+      },
+      "recognized": [
+        {
+          "text": "My family discussed vaccines.",
+          "language": "en",
+          "at_ms": 75258.53
+        }
+      ],
+      "wer": 0.0,
+      "cer": 0.0,
+      "state_match": true
+    },
+    {
+      "turn": 7,
+      "reference": "I wanted to hear from a nurse.",
+      "input_start_ms": 78803.06,
+      "expected": {
+        "phase": "questions",
+        "status": "active",
+        "prompt_id": "trust",
+        "language": "en",
+        "consent": true,
+        "eligible": true,
+        "answers": 4
+      },
+      "actual": {
+        "phase": "questions",
+        "status": "active",
+        "prompt_id": "trust",
+        "language": "en",
+        "consent": true,
+        "eligible": true,
+        "answers": 4
+      },
+      "recognized": [
+        {
+          "text": "I wanted to hear from a nurse.",
+          "language": "en",
+          "at_ms": 81802.6
+        }
+      ],
+      "wer": 0.0,
+      "cer": 0.0,
+      "state_match": true
+    },
+    {
+      "turn": 8,
+      "reference": "I trust my doctor.",
+      "input_start_ms": 85788.44,
+      "expected": {
+        "phase": "questions",
+        "status": "active",
+        "prompt_id": "barriers",
+        "language": "en",
+        "consent": true,
+        "eligible": true,
+        "answers": 5
+      },
+      "actual": {
+        "phase": "questions",
+        "status": "active",
+        "prompt_id": "barriers",
+        "language": "en",
+        "consent": true,
+        "eligible": true,
+        "answers": 5
+      },
+      "recognized": [
+        {
+          "text": "I trust my doctor.",
+          "language": "en",
+          "at_ms": 88543.92
+        }
+      ],
+      "wer": 0.0,
+      "cer": 0.0,
+      "state_match": true
+    },
+    {
+      "turn": 9,
+      "reference": "Transport costs money.",
+      "input_start_ms": 92109.08,
+      "expected": {
+        "phase": "closed",
+        "status": "completed",
+        "prompt_id": "close",
+        "language": "en",
+        "consent": true,
+        "eligible": true,
+        "answers": 6
+      },
+      "actual": {
+        "phase": "closed",
+        "status": "completed",
+        "prompt_id": "close",
+        "language": "en",
+        "consent": true,
+        "eligible": true,
+        "answers": 6
+      },
+      "recognized": [
+        {
+          "text": "Transport costs money.",
+          "language": "en",
+          "at_ms": 95180.6
+        }
+      ],
+      "wer": 0.0,
+      "cer": 0.0,
+      "state_match": true
+    }
+  ],
+  "expected_status": "completed",
+  "note": "Synthetic audio, real streaming STT/TTS and VAD; simulated paced output, not browser playout or native-speaker accuracy.",
+  "actual_status": "completed",
+  "interruptions": [
+    {
+      "at": "2026-12-22T12:42:41.508278+00:00",
+      "assistant_index": 0
+    }
+  ],
+  "output_interruptions": [
+    {
+      "at_ms": 16761.33,
+      "last_bot_audio_ms": 16737.54
+    },
+    {
+      "at_ms": 36686.14,
+      "last_bot_audio_ms": 36257.89
+    },
+    {
+      "at_ms": 44605.29,
+      "last_bot_audio_ms": 44175.35
+    },
+    {
+      "at_ms": 54631.39,
+      "last_bot_audio_ms": 54199.01
+    },
+    {
+      "at_ms": 63052.91,
+      "last_bot_audio_ms": 62579.5
+    },
+    {
+      "at_ms": 72120.66,
+      "last_bot_audio_ms": 71692.04
+    },
+    {
+      "at_ms": 79167.42,
+      "last_bot_audio_ms": 78738.24
+    },
+    {
+      "at_ms": 86239.75,
+      "last_bot_audio_ms": 85738.26
+    },
+    {
+      "at_ms": 92453.56,
+      "last_bot_audio_ms": 92046.07
+    }
+  ],
+  "all_recognized": [
+    {
+      "text": "Please repeat.",
+      "language": "en",
+      "at_ms": 18847.17
+    },
+    {
+      "text": "Yes.",
+      "language": "en",
+      "at_ms": 38307.41
+    },
+    {
+      "text": "Yes.",
+      "language": "en",
+      "at_ms": 46387.58
+    },
+    {
+      "text": "I worry about side effects.",
+      "language": "en",
+      "at_ms": 57570.15
+    },
+    {
+      "text": "My sister had a fever, and I wanted more information.",
+      "language": "en",
+      "at_ms": 66829.55
+    },
+    {
+      "text": "My family discussed vaccines.",
+      "language": "en",
+      "at_ms": 75258.53
+    },
+    {
+      "text": "I wanted to hear from a nurse.",
+      "language": "en",
+      "at_ms": 81802.6
+    },
+    {
+      "text": "I trust my doctor.",
+      "language": "en",
+      "at_ms": 88543.92
+    },
+    {
+      "text": "Transport costs money.",
+      "language": "en",
+      "at_ms": 95180.6
+    }
+  ],
+  "duration_seconds": 100.09,
+  "structural_validation": {
+    "passed": true,
+    "errors": [],
+    "scope": "structural only; human language and theme review required"
+  },
+  "minimum_duration_seconds": 0,
+  "duration_passed": true,
+  "passed": true,
+  "greeting_barge_in": {
+    "input_start_to_interrupt_signal_ms": 400.1,
+    "definition": "From initial injected PCM to output interruption signal; not acoustic onset or browser cutoff."
+  }
+}

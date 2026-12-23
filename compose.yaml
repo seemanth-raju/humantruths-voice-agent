@@ -1,0 +1,9 @@
+services:
+  voice:
+    build: .
+    env_file: .env
+    network_mode: host
+    command: ["python", "-m", "uvicorn", "app.server:app", "--host", "127.0.0.1", "--port", "7860"]
+    volumes:
+      - ./data:/app/data
+    init: true

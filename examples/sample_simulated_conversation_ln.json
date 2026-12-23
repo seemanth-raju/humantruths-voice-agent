@@ -1,0 +1,792 @@
+{
+  "id": "fa2db606-955d-4062-921f-163d9b08c42e",
+  "language": "ln",
+  "started_at": "2026-12-22T15:42:50.498009+00:00",
+  "ended_at": "2026-12-22T15:45:44.597358+00:00",
+  "status": "completed",
+  "phase": "closed",
+  "consent": true,
+  "eligible": true,
+  "objectives": {
+    "perceptions": {
+      "status": "covered",
+      "answers": 4,
+      "closed_by": "probe_limit",
+      "evidence": []
+    },
+    "experiences": {
+      "status": "covered",
+      "answers": 0,
+      "closed_by": "llm",
+      "evidence": [
+        {
+          "transcript_index": 5,
+          "quote": "mama na ngai alingi te vaccins, ayebi mobali ya mwana ya libanda azalaki na fievre mingi après injection"
+        }
+      ]
+    },
+    "trust": {
+      "status": "covered",
+      "answers": 4,
+      "closed_by": "probe_limit",
+      "evidence": []
+    },
+    "barriers": {
+      "status": "covered",
+      "answers": 4,
+      "closed_by": "probe_limit",
+      "evidence": [
+        {
+          "transcript_index": 15,
+          "quote": "soki centre ya santé ezali pene te, nakokoka te koyenda na taxi‑bus mbala mibale"
+        }
+      ]
+    }
+  },
+  "active_objective": "barriers",
+  "summary": "Participant states they initially knew little about vaccines. Their mother opposes vaccination due to a neighbor’s husband who experienced high fever after an injection. The mother wants to verify vaccine safety before administering them to the child. The participant agrees they need to know more. The interviewer asks where the participant heard information regarding vaccine safety",
+  "summary_through": 11,
+  "transcript": [
+    {
+      "role": "assistant",
+      "text": "Mbote, matondi na yo. Nazali motuna ya mayele ya kosala na ordinatɛrɛ, mpo na koyeba makanisi na yo na ntina ya mangwele. Tokokoma mpe kobomba biyano na yo. Kosangana ezali na bolingi na yo. Okoki koleka motuna to kotika ntango nyonso. Ondimi kosangana mpe ete tobomba biyano na yo?",
+      "at": "2026-12-22T15:42:50.498019+00:00",
+      "delivery": "generated",
+      "language": "ln",
+      "prompt_id": "greeting"
+    },
+    {
+      "role": "user",
+      "text": "[consent: yes]",
+      "at": "2026-12-22T15:42:50.500192+00:00"
+    },
+    {
+      "role": "assistant",
+      "text": "Matondi. Ozali na mbula zomi na mwambe to koleka?",
+      "at": "2026-12-22T15:42:50.500195+00:00",
+      "delivery": "generated",
+      "language": "ln",
+      "prompt_id": "age"
+    },
+    {
+      "role": "user",
+      "text": "[18+: yes]",
+      "at": "2026-12-22T15:42:50.500612+00:00"
+    },
+    {
+      "role": "assistant",
+      "text": "Okanisaka nini ntango oyoki balobeli mangwele, to ba vaccins?",
+      "at": "2026-12-22T15:42:50.500614+00:00",
+      "delivery": "generated",
+      "language": "ln",
+      "prompt_id": "perceptions"
+    },
+    {
+      "role": "user",
+      "text": "Mokolo ya liboso, na tanga te mingi, kasi mama na ngai alingi te vaccins, ayebi mobali ya mwana ya libanda azalaki na fievre mingi après injection.",
+      "at": "2026-12-22T15:43:03.133989+00:00",
+      "languages": [
+        "fr",
+        "ln"
+      ],
+      "provider_languages": [],
+      "gloss_en": "It's a day of fear, I don't know much, but my mother doesn't like vaccines, she knows the neighbor's child had a high fever after the injection."
+    },
+    {
+      "role": "assistant",
+      "text": "Mpo na nini mama na yo alingi te ba vaccins?",
+      "at": "2026-12-22T15:43:03.139496+00:00",
+      "delivery": "generated",
+      "language": "ln",
+      "prompt_id": "llm:perceptions",
+      "prompt_source": "llm",
+      "gloss_en": "Why does your mother not like vaccines?"
+    },
+    {
+      "role": "user",
+      "text": "Mama na ngai alingi te vaccins po na ndenge yango ya mobali ya libanda, ayebi te soki yango ekozala malamu, mpe alingi ko senga ete toyeba lisusu liboso.",
+      "at": "2026-12-22T15:43:16.228431+00:00",
+      "languages": [
+        "fr",
+        "ln"
+      ],
+      "provider_languages": [],
+      "gloss_en": "My mother doesn't like vaccines because of the neighbor's case, she doesn't know if it will be good, and she wants to know more before [consenting]."
+    },
+    {
+      "role": "assistant",
+      "text": "Mpo na nini oyebi te soki yango ekozala malamu?",
+      "at": "2026-12-22T15:43:16.231250+00:00",
+      "delivery": "generated",
+      "language": "ln",
+      "prompt_id": "llm:perceptions",
+      "prompt_source": "llm",
+      "gloss_en": "Why do you not know if it will be good?"
+    },
+    {
+      "role": "user",
+      "text": "Mpo na ngai, nasengeli koyeba lisusu, kasi mama na ngai alingi koyeba soki ba vaccins ezosala bien avant ya koyamba mwana.",
+      "at": "2026-12-22T15:43:29.485761+00:00",
+      "languages": [
+        "fr",
+        "ln"
+      ],
+      "provider_languages": [],
+      "gloss_en": "For me, I need to know more, but my mother wants to know if the vaccines will work well before giving them to the child."
+    },
+    {
+      "role": "assistant",
+      "text": "Soki oyebi te soki vaccins ezosala bien, oyoki nsango na yango wapi?",
+      "at": "2026-12-22T15:43:29.488048+00:00",
+      "delivery": "generated",
+      "language": "ln",
+      "prompt_id": "llm:trust",
+      "prompt_source": "llm",
+      "gloss_en": "If you don't know whether vaccines will work well, where do you get information about them?"
+    },
+    {
+      "role": "user",
+      "text": "Nazali koyoka mingi te, kasi bazali koloba na radio, na ba groupe ya WhatsApp, mpe bazali koloba na ba maman ya bazali na ba vaccins, ndenge bazali koloba \"c’est bon pour la santé\". Kasi mama na ngai alingi koyeba plus, alingi koyeba soki ba vaccins ezosala bien na ba enfants ya biso.",
+      "at": "2026-12-22T15:43:43.216449+00:00",
+      "languages": [
+        "fr",
+        "ln"
+      ],
+      "provider_languages": [],
+      "gloss_en": "I don't hear much, but they are talking on the radio, in WhatsApp groups, and they are talking to mothers who have [given] vaccines, how they are saying \"it's good for health\". But my mother wants to know more, she wants to know if the vaccines will work well for our children."
+    },
+    {
+      "role": "assistant",
+      "text": "Mpo na yo, ndakisa moko oyo olingi koyeba malamu, ndakisa nini?",
+      "at": "2026-12-22T15:43:43.217842+00:00",
+      "delivery": "generated",
+      "language": "ln",
+      "prompt_id": "llm:trust",
+      "prompt_source": "llm",
+      "gloss_en": "For you, which source do you want to trust more?"
+    },
+    {
+      "role": "user",
+      "text": "Nazali kolinga koyeba soki vaccins ekotinda mwana na biso na nzoto ya malamu, ndenge bazali koloba \"ça protège\". Nasengeli koyeba soki ba effets secondaires ezali moke mpe soki tozali na bolamu ya kokotama na centre ya santé, po na mwana na ngai akoki kosala bien.",
+      "at": "2026-12-22T15:43:56.434463+00:00",
+      "languages": [
+        "fr",
+        "ln"
+      ],
+      "provider_languages": [],
+      "gloss_en": "I want to know if vaccines will keep our child in good health, how they are saying \"it protects\". I need to know if the side effects are few and if we are close to a health center, so that my child can do well."
+    },
+    {
+      "role": "assistant",
+      "text": "Soki oyeba soki tozali na bolamu ya kokotama na centre ya santé, nini ekoki kosala ete kozwa mangwele ezala pɛtɛɛ to mpasi mpo na yo?",
+      "at": "2026-12-22T15:43:56.437657+00:00",
+      "delivery": "generated",
+      "language": "ln",
+      "prompt_id": "llm:barriers",
+      "prompt_source": "llm",
+      "gloss_en": "If you know whether you have the means to go to a health center, what could make getting vaccinated easier or harder for you?"
+    },
+    {
+      "role": "user",
+      "text": "Mpo na ngai, soki centre ya santé ezali pene te, nakokoka te koyenda na taxi‑bus mbala mibale, mpe mama na ngai alingi te kosala makambo ya makasi, yango ekosala mpasi te mpo na mwana na ngai.",
+      "at": "2026-12-22T15:44:10.135356+00:00",
+      "languages": [
+        "ln"
+      ],
+      "provider_languages": [],
+      "gloss_en": "For me, if the health center is not nearby, I cannot go by taxi-bus twice, and my mother doesn't want to do difficult things, it will not cause trouble for my child."
+    },
+    {
+      "role": "assistant",
+      "text": "Ntango oyo oyei, centre ya santé oyo okokaka koyeba ezali wapi?",
+      "at": "2026-12-22T15:44:10.138239+00:00",
+      "delivery": "generated",
+      "language": "ln",
+      "prompt_id": "llm:barriers",
+      "prompt_source": "llm",
+      "gloss_en": "When you go, where is the health centre you can reach?"
+    },
+    {
+      "role": "user",
+      "text": "Mpo na lelo, centre ya santé ezali na Makola, tozali na taxi‑bus moko ya 30 min, kasi mama na ngai alingi te koyenda mbala mibale, ayebaka soki ezali na frais ya ndako ya santé.",
+      "at": "2026-12-22T15:44:23.439220+00:00",
+      "languages": [
+        "ln"
+      ],
+      "provider_languages": [],
+      "gloss_en": "For today, the health center is in Makola, we are on a taxi-bus of 30 min, but my mother doesn't want to go twice, she knows if there are fees for the health facility."
+    },
+    {
+      "role": "assistant",
+      "text": "Frais ya ndako ya santé, nini ekozala?",
+      "at": "2026-12-22T15:44:23.441960+00:00",
+      "delivery": "generated",
+      "language": "ln",
+      "prompt_id": "llm:barriers",
+      "prompt_source": "llm",
+      "gloss_en": "The fees at the health center, what would they be?"
+    },
+    {
+      "role": "user",
+      "text": "Mama alingi koyeba soki frais ya ndako ya santé ezali nini, kasi nasengeli koyeba soki ezali na paiement ya mbongo ya ndambo, to soki bazali na gratuité, mpe soki tozali na besoin ya carte ya mutindo. Na lingi koyeba soki ezali sika ya ba frais ya consultation, ba vaccins, mpe soki tozali na besoin ya transport.",
+      "at": "2026-12-22T15:44:36.534071+00:00",
+      "languages": [
+        "fr",
+        "ln"
+      ],
+      "provider_languages": [],
+      "gloss_en": "Mother wants to know what the fees for the health facility are, but I need to know if there is a small payment, or if there is free access, and if we need a type of card. I want to know if there is a bit of fees for consultation, vaccines, and if we need transport."
+    },
+    {
+      "role": "assistant",
+      "text": "Soki oyebi soki frais ezali nini, nini ekoki kosala ete kozwa mangwele ezala pɛtɛɛ to mpasi mpo na yo?",
+      "at": "2026-12-22T15:44:36.537376+00:00",
+      "delivery": "generated",
+      "language": "ln",
+      "prompt_id": "llm:perceptions",
+      "prompt_source": "llm",
+      "gloss_en": "If you knew what the fees were, what would make getting the vaccine easier or harder for you?"
+    },
+    {
+      "role": "user",
+      "text": "Soki nasengeli koyeba makambo ya frais, nasengeli koyeba soki ba vaccins eza gratuit ou bien soki eza na paiement, mpe soki tozali na carte ya mutindo. Kasi mama alingi te kosala mbongo mingi, yango ekosala mpasi mpo na mwana na ngai, soki tozala na transport ya taxi‑bus ya 30 min. Na lingi koyeba soki tozala na aide, pamba te na kozwela mwana ngai vaccins.",
+      "at": "2026-12-22T15:44:49.804142+00:00",
+      "languages": [
+        "fr",
+        "ln"
+      ],
+      "provider_languages": [],
+      "gloss_en": "If I need to know things about fees, I need to know if vaccines are free or if there is payment, and if we have a type of card. But mother doesn't want to spend a lot of money, it will cause trouble for my child, if we are on a taxi-bus transport of 30 min. I want to know if we have help, so as not to [miss] vaccines for my child."
+    },
+    {
+      "role": "assistant",
+      "text": "Mama na yo alingi koyeba frais, to oyebi na yo moko?",
+      "at": "2026-12-22T15:44:49.806834+00:00",
+      "delivery": "generated",
+      "language": "ln",
+      "prompt_id": "llm:trust",
+      "prompt_source": "llm",
+      "gloss_en": "Does your mother want to know the fees, or do you know them yourself?"
+    },
+    {
+      "role": "user",
+      "text": "Mokolo moko nasili koluka, kasi nakomona te exact frais, mama alingi koyeba soki eza gratuit ou s’il y a un petit paiement, mpe soki ba transport eza na charge. Nazali na ndima te, kasi nasengeli koyeba yango mpo na mwana na ngai.",
+      "at": "2026-12-22T15:45:03.056209+00:00",
+      "languages": [
+        "fr",
+        "ln"
+      ],
+      "provider_languages": [],
+      "gloss_en": "One day I stopped looking, but I didn't see exact fees, mother wants to know if it's free or if there is a small payment, and if transport has a charge. I don't have permission, but I need to know this for my child."
+    },
+    {
+      "role": "assistant",
+      "text": "Mama na yo, oyebi soki yango eza gratuit to eza na paiement?",
+      "at": "2026-12-22T15:45:03.059112+00:00",
+      "delivery": "generated",
+      "language": "ln",
+      "prompt_id": "llm:trust",
+      "prompt_source": "llm",
+      "gloss_en": "Your mother, do you know if it is free or if there is a payment?"
+    },
+    {
+      "role": "user",
+      "text": "Mama alingi koyeba s’il y a paiement, kasi nasengeli koyeba soki vaccins ezali gratuit te to soki eza na petite somme, mpo na mwana na ngai eko pesa problème ya transport.",
+      "at": "2026-12-22T15:45:16.046415+00:00",
+      "languages": [
+        "fr",
+        "ln"
+      ],
+      "provider_languages": [],
+      "gloss_en": "Mother wants to know if there is payment, but I need to know if vaccines are not free or if there is a small sum, because for my child it will give a problem of transport."
+    },
+    {
+      "role": "assistant",
+      "text": "Nini ekoki kosala ete kozwa mangwele ezala pɛtɛɛ to mpasi mpo na yo?",
+      "at": "2026-12-22T15:45:16.049127+00:00",
+      "delivery": "generated",
+      "language": "ln",
+      "prompt_id": "barriers"
+    },
+    {
+      "role": "user",
+      "text": "Soki ba vaccins eza na paiement ya moke, yango ekosala mpasi mpo na transport, kasi soki eza gratuit, nasala makambo ya kotanga mwana na ngai. Na lingi koyeba soki eza gratuit, mpo nakoki kosala plan ya transport te.",
+      "at": "2026-12-22T15:45:32.025672+00:00",
+      "languages": [
+        "fr",
+        "ln"
+      ],
+      "provider_languages": [],
+      "gloss_en": "If vaccines have a small payment, it will cause trouble for transport, but if it's free, I do things to take care of my child. I want to know if it's free, because I cannot make a plan for transport."
+    },
+    {
+      "role": "assistant",
+      "text": "Liboso tosilisa, ezali na likambo mosusu olingi kobakisa na ntina ya mangwele?",
+      "at": "2026-12-22T15:45:32.028457+00:00",
+      "delivery": "generated",
+      "language": "ln",
+      "prompt_id": "wrapup"
+    },
+    {
+      "role": "user",
+      "text": "Mpo na mwana na ngai, soki vaccins eza gratuit, nakokoka koleta na taxi‑bus te, kasi soki ezali paiement ya moke, mama alingi koyeba soki tozala na aide. Na lingi koyeba soki soki eza gratuit, to s’il y a un petit frais, mpo na plan ya transport.",
+      "at": "2026-12-22T15:45:44.592259+00:00",
+      "languages": [
+        "fr",
+        "ln"
+      ],
+      "provider_languages": [],
+      "gloss_en": "For my child, if vaccines are free, I cannot collect [them] by taxi-bus, but if there is a small payment, mother wants to know if we have help. I want to know if if it's free, or if there is a small fee, for the transport plan."
+    },
+    {
+      "role": "assistant",
+      "text": "Matondi mingi mpo okaboli makanisi na yo. Matondi mpo na ntango na yo. Tikala malamu.",
+      "at": "2026-12-22T15:45:44.597376+00:00",
+      "delivery": "generated",
+      "language": "ln",
+      "prompt_id": "close"
+    }
+  ],
+  "answers": [
+    {
+      "objective": "perceptions",
+      "kind": "answer",
+      "text": "Mokolo ya liboso, na tanga te mingi, kasi mama na ngai alingi te vaccins, ayebi mobali ya mwana ya libanda azalaki na fievre mingi après injection.",
+      "themes": [
+        "experience"
+      ],
+      "evidence_index": 5,
+      "languages": [
+        "fr",
+        "ln"
+      ]
+    },
+    {
+      "objective": "perceptions",
+      "kind": "followup",
+      "text": "Mama na ngai alingi te vaccins po na ndenge yango ya mobali ya libanda, ayebi te soki yango ekozala malamu, mpe alingi ko senga ete toyeba lisusu liboso.",
+      "themes": [],
+      "evidence_index": 7,
+      "languages": [
+        "fr",
+        "ln"
+      ]
+    },
+    {
+      "objective": "perceptions",
+      "kind": "followup",
+      "text": "Mpo na ngai, nasengeli koyeba lisusu, kasi mama na ngai alingi koyeba soki ba vaccins ezosala bien avant ya koyamba mwana.",
+      "themes": [
+        "experience"
+      ],
+      "evidence_index": 9,
+      "languages": [
+        "fr",
+        "ln"
+      ]
+    },
+    {
+      "objective": "trust",
+      "kind": "answer",
+      "text": "Nazali koyoka mingi te, kasi bazali koloba na radio, na ba groupe ya WhatsApp, mpe bazali koloba na ba maman ya bazali na ba vaccins, ndenge bazali koloba \"c’est bon pour la santé\". Kasi mama na ngai alingi koyeba plus, alingi koyeba soki ba vaccins ezosala bien na ba enfants ya biso.",
+      "themes": [],
+      "evidence_index": 11,
+      "languages": [
+        "fr",
+        "ln"
+      ]
+    },
+    {
+      "objective": "trust",
+      "kind": "followup",
+      "text": "Nazali kolinga koyeba soki vaccins ekotinda mwana na biso na nzoto ya malamu, ndenge bazali koloba \"ça protège\". Nasengeli koyeba soki ba effets secondaires ezali moke mpe soki tozali na bolamu ya kokotama na centre ya santé, po na mwana na ngai akoki kosala bien.",
+      "themes": [
+        "safety",
+        "experience"
+      ],
+      "evidence_index": 13,
+      "languages": [
+        "fr",
+        "ln"
+      ]
+    },
+    {
+      "objective": "barriers",
+      "kind": "answer",
+      "text": "Mpo na ngai, soki centre ya santé ezali pene te, nakokoka te koyenda na taxi‑bus mbala mibale, mpe mama na ngai alingi te kosala makambo ya makasi, yango ekosala mpasi te mpo na mwana na ngai.",
+      "themes": [
+        "experience"
+      ],
+      "evidence_index": 15,
+      "languages": [
+        "ln"
+      ]
+    },
+    {
+      "objective": "barriers",
+      "kind": "followup",
+      "text": "Mpo na lelo, centre ya santé ezali na Makola, tozali na taxi‑bus moko ya 30 min, kasi mama na ngai alingi te koyenda mbala mibale, ayebaka soki ezali na frais ya ndako ya santé.",
+      "themes": [],
+      "evidence_index": 17,
+      "languages": [
+        "ln"
+      ]
+    },
+    {
+      "objective": "barriers",
+      "kind": "followup",
+      "text": "Mama alingi koyeba soki frais ya ndako ya santé ezali nini, kasi nasengeli koyeba soki ezali na paiement ya mbongo ya ndambo, to soki bazali na gratuité, mpe soki tozali na besoin ya carte ya mutindo. Na lingi koyeba soki ezali sika ya ba frais ya consultation, ba vaccins, mpe soki tozali na besoin ya transport.",
+      "themes": [
+        "access"
+      ],
+      "evidence_index": 19,
+      "languages": [
+        "fr",
+        "ln"
+      ]
+    },
+    {
+      "objective": "perceptions",
+      "kind": "followup",
+      "text": "Soki nasengeli koyeba makambo ya frais, nasengeli koyeba soki ba vaccins eza gratuit ou bien soki eza na paiement, mpe soki tozali na carte ya mutindo. Kasi mama alingi te kosala mbongo mingi, yango ekosala mpasi mpo na mwana na ngai, soki tozala na transport ya taxi‑bus ya 30 min. Na lingi koyeba soki tozala na aide, pamba te na kozwela mwana ngai vaccins.",
+      "themes": [
+        "access",
+        "experience"
+      ],
+      "evidence_index": 21,
+      "languages": [
+        "fr",
+        "ln"
+      ]
+    },
+    {
+      "objective": "trust",
+      "kind": "followup",
+      "text": "Mokolo moko nasili koluka, kasi nakomona te exact frais, mama alingi koyeba soki eza gratuit ou s’il y a un petit paiement, mpe soki ba transport eza na charge. Nazali na ndima te, kasi nasengeli koyeba yango mpo na mwana na ngai.",
+      "themes": [
+        "access",
+        "experience"
+      ],
+      "evidence_index": 23,
+      "languages": [
+        "fr",
+        "ln"
+      ]
+    },
+    {
+      "objective": "trust",
+      "kind": "followup",
+      "text": "Mama alingi koyeba s’il y a paiement, kasi nasengeli koyeba soki vaccins ezali gratuit te to soki eza na petite somme, mpo na mwana na ngai eko pesa problème ya transport.",
+      "themes": [
+        "access",
+        "experience"
+      ],
+      "evidence_index": 25,
+      "languages": [
+        "fr",
+        "ln"
+      ]
+    },
+    {
+      "objective": "barriers",
+      "kind": "followup",
+      "text": "Soki ba vaccins eza na paiement ya moke, yango ekosala mpasi mpo na transport, kasi soki eza gratuit, nasala makambo ya kotanga mwana na ngai. Na lingi koyeba soki eza gratuit, mpo nakoki kosala plan ya transport te.",
+      "themes": [
+        "access",
+        "experience"
+      ],
+      "evidence_index": 27,
+      "languages": [
+        "fr",
+        "ln"
+      ]
+    },
+    {
+      "objective": "closing",
+      "kind": "answer",
+      "text": "Mpo na mwana na ngai, soki vaccins eza gratuit, nakokoka koleta na taxi‑bus te, kasi soki ezali paiement ya moke, mama alingi koyeba soki tozala na aide. Na lingi koyeba soki soki eza gratuit, to s’il y a un petit frais, mpo na plan ya transport.",
+      "themes": [
+        "access",
+        "experience"
+      ],
+      "evidence_index": 29,
+      "languages": [
+        "fr",
+        "ln"
+      ]
+    }
+  ],
+  "analysis": {
+    "provider": "groq",
+    "model": "qwen/qwen3.8-27b",
+    "status": "completed",
+    "summary_en": "The participant, a mother, expresses hesitation regarding childhood vaccinations, primarily influenced by her own mother's concerns about a neighbor's child experiencing high fever after an injection. While the participant receives positive information from radio, WhatsApp, and other mothers, her mother insists on verifying safety and efficacy before consent. A significant barrier is the logistical and financial burden of accessing the health center in Makola, which is a 30-minute taxi-bus ride away. The family is uncertain about the cost structure, specifically whether vaccines and consultations are free or require payment, and whether a health card is needed. The participant has attempted to find exact fee information but was unsuccessful, preventing her from planning for transport costs. The mother is reluctant to make multiple trips or incur significant expenses, creating tension between the desire for vaccination and the practical constraints of cost and distance.",
+    "findings": [
+      {
+        "theme": "hesitancy_due_to_side_effects",
+        "finding_en": "The participant's mother is hesitant about vaccines due to a neighbor's child experiencing high fever after an injection.",
+        "quotes": [
+          {
+            "transcript_index": 5,
+            "quote": "mama na ngai alingi te vaccins, ayebi mobali ya mwana ya libanda azalaki na fievre mingi après injection."
+          }
+        ]
+      },
+      {
+        "theme": "need_for_safety_verification",
+        "finding_en": "The mother wants to verify the safety and benefits of vaccines for their specific children before consenting.",
+        "quotes": [
+          {
+            "transcript_index": 7,
+            "quote": "mama na ngai alingi te vaccins po na ndenge yango ya mobali ya libanda, ayebi te soki yango ekozala malamu"
+          },
+          {
+            "transcript_index": 9,
+            "quote": "mama na ngai alingi koyeba soki ba vaccins ezosala bien avant ya koyamba mwana."
+          }
+        ]
+      },
+      {
+        "theme": "information_sources",
+        "finding_en": "The participant receives information about vaccines from radio, WhatsApp groups, and other mothers, but the mother still seeks more specific knowledge.",
+        "quotes": [
+          {
+            "transcript_index": 11,
+            "quote": "bazali koloba na radio, na ba groupe ya WhatsApp, mpe bazali koloba na ba maman ya bazali na ba vaccins"
+          },
+          {
+            "transcript_index": 11,
+            "quote": "Kasi mama na ngai alingi koyeba plus"
+          }
+        ]
+      },
+      {
+        "theme": "side_effect_management",
+        "finding_en": "The participant is concerned about potential side effects and the availability of health centers to manage them.",
+        "quotes": [
+          {
+            "transcript_index": 13,
+            "quote": "Nasengeli koyeba soki ba effets secondaires ezali moke mpe soki tozali na bolamu ya kokotama na centre ya santé"
+          }
+        ]
+      },
+      {
+        "theme": "transportation_burden",
+        "finding_en": "The mother is reluctant to make multiple trips by taxi-bus to the health center, which is located 30 minutes away in Makola.",
+        "quotes": [
+          {
+            "transcript_index": 15,
+            "quote": "nakokoka te koyenda na taxi‑bus mbala mibale, mpe mama na ngai alingi te kosala makambo ya makasi"
+          },
+          {
+            "transcript_index": 17,
+            "quote": "centre ya santé ezali na Makola, tozali na taxi‑bus moko ya 30 min, kasi mama na ngai alingi te koyenda mbala mibale"
+          }
+        ]
+      },
+      {
+        "theme": "cost_uncertainty",
+        "finding_en": "The family is uncertain about the cost of consultations and vaccines, specifically whether they are free or require payment, and if a health card is needed.",
+        "quotes": [
+          {
+            "transcript_index": 19,
+            "quote": "nasengeli koyeba soki ezali na paiement ya mbongo ya ndambo, to soki bazali na gratuité, mpe soki tozali na besoin ya carte ya mutindo"
+          },
+          {
+            "transcript_index": 21,
+            "quote": "nasengeli koyeba soki ba vaccins eza gratuit ou bien soki eza na paiement, mpe soki tozali na carte ya mutindo"
+          }
+        ]
+      },
+      {
+        "theme": "lack_of_clear_pricing",
+        "finding_en": "The participant has tried to find exact fee information but was unsuccessful, leaving them unable to plan for transport costs.",
+        "quotes": [
+          {
+            "transcript_index": 23,
+            "quote": "nasili koluka, kasi nakomona te exact frais"
+          },
+          {
+            "transcript_index": 27,
+            "quote": "Na lingi koyeba soki eza gratuit, mpo nakoki kosala plan ya transport te."
+          }
+        ]
+      }
+    ],
+    "dropped_quotes": 0,
+    "note": "Model-generated; every quote was checked against the transcript, the wording of findings and glosses was not.",
+    "latency_ms": 3886.43
+  },
+  "latency": [
+    {
+      "kind": "turn",
+      "llm": {
+        "provider": "groq",
+        "model": "qwen/qwen3.8-27b",
+        "status": "applied",
+        "generated": true,
+        "latency_ms": 469.55,
+        "intent": "answer",
+        "covered": [
+          "experiences"
+        ],
+        "rejected_evidence": 0
+      }
+    },
+    {
+      "kind": "turn",
+      "llm": {
+        "provider": "groq",
+        "model": "qwen/qwen3.8-27b",
+        "status": "applied",
+        "generated": true,
+        "latency_ms": 477.11,
+        "intent": "answer",
+        "covered": [],
+        "rejected_evidence": 0
+      }
+    },
+    {
+      "kind": "turn",
+      "llm": {
+        "provider": "groq",
+        "model": "qwen/qwen3.8-27b",
+        "status": "applied",
+        "generated": true,
+        "latency_ms": 950.79,
+        "intent": "answer",
+        "covered": [],
+        "rejected_evidence": 0
+      }
+    },
+    {
+      "kind": "turn",
+      "llm": {
+        "provider": "groq",
+        "model": "qwen/qwen3.8-27b",
+        "status": "applied",
+        "generated": true,
+        "latency_ms": 458.12,
+        "intent": "answer",
+        "covered": [],
+        "rejected_evidence": 0
+      }
+    },
+    {
+      "kind": "turn",
+      "llm": {
+        "provider": "groq",
+        "model": "qwen/qwen3.8-27b",
+        "status": "applied",
+        "generated": true,
+        "latency_ms": 917.61,
+        "intent": "answer",
+        "covered": [],
+        "rejected_evidence": 0
+      }
+    },
+    {
+      "kind": "turn",
+      "llm": {
+        "provider": "groq",
+        "model": "qwen/qwen3.8-27b",
+        "status": "applied",
+        "generated": true,
+        "latency_ms": 506.9,
+        "intent": "answer",
+        "covered": [],
+        "rejected_evidence": 0
+      }
+    },
+    {
+      "kind": "turn",
+      "llm": {
+        "provider": "groq",
+        "model": "qwen/qwen3.8-27b",
+        "status": "applied",
+        "generated": true,
+        "latency_ms": 498.16,
+        "intent": "answer",
+        "covered": [],
+        "rejected_evidence": 0
+      }
+    },
+    {
+      "kind": "turn",
+      "llm": {
+        "provider": "groq",
+        "model": "qwen/qwen3.8-27b",
+        "status": "applied",
+        "generated": true,
+        "latency_ms": 652.57,
+        "intent": "answer",
+        "covered": [],
+        "rejected_evidence": 0
+      }
+    },
+    {
+      "kind": "turn",
+      "llm": {
+        "provider": "groq",
+        "model": "qwen/qwen3.8-27b",
+        "status": "applied",
+        "generated": true,
+        "latency_ms": 711.32,
+        "intent": "answer",
+        "covered": [],
+        "rejected_evidence": 0
+      }
+    },
+    {
+      "kind": "turn",
+      "llm": {
+        "provider": "groq",
+        "model": "qwen/qwen3.8-27b",
+        "status": "applied",
+        "generated": true,
+        "latency_ms": 581.31,
+        "intent": "answer",
+        "covered": [],
+        "rejected_evidence": 0
+      }
+    },
+    {
+      "kind": "turn",
+      "llm": {
+        "provider": "groq",
+        "model": "qwen/qwen3.8-27b",
+        "status": "fallback",
+        "generated": false,
+        "latency_ms": 2462.8,
+        "error": "ValueError",
+        "reason": "utterance is not a single safe question"
+      }
+    }
+  ],
+  "interruptions": [],
+  "idle_events": [],
+  "started_language": "ln",
+  "language_switches": [],
+  "time_limit_reached": false,
+  "duration_seconds": 174.1,
+  "demo_recording": null,
+  "max_duration_seconds": 1800,
+  "max_probes": 3,
+  "schema_version": "3.0",
+  "study_id": "vaccine-perceptions",
+  "themes": [
+    "access",
+    "experience",
+    "safety"
+  ],
+  "verification": {
+    "mode": "simulated_text_participant",
+    "audio_measured": false,
+    "persona": "mother",
+    "structural_validation": {
+      "passed": true,
+      "errors": [],
+      "scope": "structural only; human language and theme review required"
+    }
+  }
+}

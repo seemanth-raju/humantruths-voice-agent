@@ -1,0 +1,355 @@
+{
+  "id": "2e60d752-97be-4ace-9b49-30e71ef0c478",
+  "language": "en",
+  "started_at": "2026-12-22T09:20:15.296070+00:00",
+  "ended_at": "2026-12-22T09:20:21.913170+00:00",
+  "status": "completed",
+  "phase": "closed",
+  "consent": true,
+  "eligible": true,
+  "question_index": 4,
+  "followup": false,
+  "transcript": [
+    {
+      "role": "assistant",
+      "text": "Hello, thank you for joining. I am an AI interviewer studying vaccine perceptions. Your responses will be transcribed and saved. Participation is voluntary; you can skip questions or stop at any time. Do you agree to take part and have your responses saved?",
+      "at": "2026-12-22T09:20:15.304790+00:00",
+      "delivery": "interrupted",
+      "language": "en",
+      "prompt_id": "greeting"
+    },
+    {
+      "role": "assistant",
+      "text": "Hello, thank you for joining. I am an AI interviewer studying vaccine perceptions. Your responses will be transcribed and saved. Participation is voluntary; you can skip questions or stop at any time. Do you agree to take part and have your responses saved?",
+      "at": "2026-12-22T09:20:16.056647+00:00",
+      "delivery": "completed",
+      "language": "en",
+      "prompt_id": "greeting"
+    },
+    {
+      "role": "user",
+      "text": "[consent: yes]",
+      "at": "2026-12-22T09:20:16.779066+00:00"
+    },
+    {
+      "role": "assistant",
+      "text": "Thank you. Are you 18 years of age or older?",
+      "at": "2026-12-22T09:20:16.779088+00:00",
+      "delivery": "completed",
+      "language": "en",
+      "prompt_id": "age"
+    },
+    {
+      "role": "user",
+      "text": "[18+: yes]",
+      "at": "2026-12-22T09:20:17.501669+00:00"
+    },
+    {
+      "role": "assistant",
+      "text": "What comes to mind when you think about vaccines?",
+      "at": "2026-12-22T09:20:17.501694+00:00",
+      "delivery": "completed",
+      "language": "en",
+      "prompt_id": "perceptions"
+    },
+    {
+      "role": "user",
+      "text": "I worry about side effects.",
+      "at": "2026-12-22T09:20:18.236867+00:00",
+      "languages": [
+        "en"
+      ],
+      "provider_languages": []
+    },
+    {
+      "role": "assistant",
+      "text": "You mentioned safety. Could you tell me more about what concerns or reassures you?",
+      "at": "2026-12-22T09:20:18.240470+00:00",
+      "delivery": "completed",
+      "language": "en",
+      "prompt_id": "probe_safety"
+    },
+    {
+      "role": "user",
+      "text": "My sister had a fever and I wanted more information.",
+      "at": "2026-12-22T09:20:18.976552+00:00",
+      "languages": [
+        "en",
+        "fr"
+      ],
+      "provider_languages": []
+    },
+    {
+      "role": "assistant",
+      "text": "Can you tell me about an experience that shaped how you feel about vaccines?",
+      "at": "2026-12-22T09:20:18.978506+00:00",
+      "delivery": "completed",
+      "language": "en",
+      "prompt_id": "experiences"
+    },
+    {
+      "role": "user",
+      "text": "My family discussed vaccines.",
+      "at": "2026-12-22T09:20:19.716487+00:00",
+      "languages": [
+        "en"
+      ],
+      "provider_languages": []
+    },
+    {
+      "role": "assistant",
+      "text": "Could you tell me more about how that experience influenced you?",
+      "at": "2026-12-22T09:20:19.717607+00:00",
+      "delivery": "completed",
+      "language": "en",
+      "prompt_id": "probe_experience"
+    },
+    {
+      "role": "user",
+      "text": "I wanted to hear from a nurse.",
+      "at": "2026-12-22T09:20:20.452977+00:00",
+      "languages": [
+        "en"
+      ],
+      "provider_languages": []
+    },
+    {
+      "role": "assistant",
+      "text": "Where do you usually get information about vaccines, and why?",
+      "at": "2026-12-22T09:20:20.453634+00:00",
+      "delivery": "completed",
+      "language": "en",
+      "prompt_id": "trust"
+    },
+    {
+      "role": "user",
+      "text": "I trust my doctor.",
+      "at": "2026-12-22T09:20:21.186163+00:00",
+      "languages": [
+        "en"
+      ],
+      "provider_languages": []
+    },
+    {
+      "role": "assistant",
+      "text": "What might make it easier or harder for you to get a vaccine?",
+      "at": "2026-12-22T09:20:21.186777+00:00",
+      "delivery": "completed",
+      "language": "en",
+      "prompt_id": "barriers"
+    },
+    {
+      "role": "user",
+      "text": "Transport costs money.",
+      "at": "2026-12-22T09:20:21.912216+00:00",
+      "languages": [
+        "fr"
+      ],
+      "provider_languages": []
+    },
+    {
+      "role": "assistant",
+      "text": "Thank you for sharing your perspective. I appreciate your time. Take care.",
+      "at": "2026-12-22T09:20:21.913187+00:00",
+      "delivery": "completed",
+      "language": "en",
+      "prompt_id": "close"
+    }
+  ],
+  "answers": [
+    {
+      "question_id": "perceptions",
+      "kind": "answer",
+      "text": "I worry about side effects.",
+      "themes": [
+        "safety"
+      ],
+      "evidence_index": 6,
+      "languages": [
+        "en"
+      ]
+    },
+    {
+      "question_id": "perceptions",
+      "kind": "followup",
+      "text": "My sister had a fever and I wanted more information.",
+      "themes": [
+        "information"
+      ],
+      "evidence_index": 8,
+      "languages": [
+        "en",
+        "fr"
+      ]
+    },
+    {
+      "question_id": "experiences",
+      "kind": "answer",
+      "text": "My family discussed vaccines.",
+      "themes": [
+        "experience"
+      ],
+      "evidence_index": 10,
+      "languages": [
+        "en"
+      ]
+    },
+    {
+      "question_id": "experiences",
+      "kind": "followup",
+      "text": "I wanted to hear from a nurse.",
+      "themes": [
+        "trust"
+      ],
+      "evidence_index": 12,
+      "languages": [
+        "en"
+      ]
+    },
+    {
+      "question_id": "trust",
+      "kind": "answer",
+      "text": "I trust my doctor.",
+      "themes": [
+        "trust"
+      ],
+      "evidence_index": 14,
+      "languages": [
+        "en"
+      ]
+    },
+    {
+      "question_id": "barriers",
+      "kind": "answer",
+      "text": "Transport costs money.",
+      "themes": [
+        "access"
+      ],
+      "evidence_index": 16,
+      "languages": [
+        "fr"
+      ]
+    }
+  ],
+  "latency": [
+    {
+      "at": "2026-12-22T09:20:16.056667+00:00",
+      "kind": "turn",
+      "assistant_index": 1,
+      "vad_stop_to_turn_ms": 702.97,
+      "policy_ms": 4.07,
+      "turn_to_first_audio_ms": 8.48,
+      "vad_stop_to_first_audio_ms": 711.46,
+      "interrupted": false
+    },
+    {
+      "at": "2026-12-22T09:20:16.779095+00:00",
+      "kind": "turn",
+      "assistant_index": 3,
+      "vad_stop_to_turn_ms": 703.62,
+      "policy_ms": 2.75,
+      "turn_to_first_audio_ms": 7.09,
+      "vad_stop_to_first_audio_ms": 710.72,
+      "interrupted": false
+    },
+    {
+      "at": "2026-12-22T09:20:17.501701+00:00",
+      "kind": "turn",
+      "assistant_index": 5,
+      "vad_stop_to_turn_ms": 703.36,
+      "policy_ms": 2.27,
+      "turn_to_first_audio_ms": 6.46,
+      "vad_stop_to_first_audio_ms": 709.82,
+      "interrupted": false
+    },
+    {
+      "at": "2026-12-22T09:20:18.240482+00:00",
+      "kind": "turn",
+      "assistant_index": 7,
+      "vad_stop_to_turn_ms": 702.63,
+      "policy_ms": 4.81,
+      "turn_to_first_audio_ms": 9.65,
+      "vad_stop_to_first_audio_ms": 712.28,
+      "interrupted": false
+    },
+    {
+      "at": "2026-12-22T09:20:18.978526+00:00",
+      "kind": "turn",
+      "assistant_index": 9,
+      "vad_stop_to_turn_ms": 702.8,
+      "policy_ms": 3.24,
+      "turn_to_first_audio_ms": 8.69,
+      "vad_stop_to_first_audio_ms": 711.49,
+      "interrupted": false
+    },
+    {
+      "at": "2026-12-22T09:20:19.717625+00:00",
+      "kind": "turn",
+      "assistant_index": 11,
+      "vad_stop_to_turn_ms": 702.92,
+      "policy_ms": 2.39,
+      "turn_to_first_audio_ms": 8.2,
+      "vad_stop_to_first_audio_ms": 711.11,
+      "interrupted": false
+    },
+    {
+      "at": "2026-12-22T09:20:20.453643+00:00",
+      "kind": "turn",
+      "assistant_index": 13,
+      "vad_stop_to_turn_ms": 701.66,
+      "policy_ms": 1.7,
+      "turn_to_first_audio_ms": 6.38,
+      "vad_stop_to_first_audio_ms": 708.04,
+      "interrupted": false
+    },
+    {
+      "at": "2026-12-22T09:20:21.186786+00:00",
+      "kind": "turn",
+      "assistant_index": 15,
+      "vad_stop_to_turn_ms": 700.67,
+      "policy_ms": 1.47,
+      "turn_to_first_audio_ms": 5.81,
+      "vad_stop_to_first_audio_ms": 706.48,
+      "interrupted": false
+    },
+    {
+      "at": "2026-12-22T09:20:21.913195+00:00",
+      "kind": "turn",
+      "assistant_index": 17,
+      "vad_stop_to_turn_ms": 703.36,
+      "policy_ms": 2.4,
+      "turn_to_first_audio_ms": 8.23,
+      "vad_stop_to_first_audio_ms": 711.59,
+      "interrupted": false
+    }
+  ],
+  "interruptions": [
+    {
+      "at": "2026-12-22T09:20:15.327865+00:00",
+      "assistant_index": 0
+    }
+  ],
+  "started_language": "en",
+  "language_switches": [],
+  "schema_version": "2.0",
+  "study_id": "vaccine-perceptions",
+  "themes": [
+    "access",
+    "experience",
+    "information",
+    "safety",
+    "trust"
+  ],
+  "verification": {
+    "mode": "synthetic_pipecat_frames",
+    "audio_measured": false,
+    "note": "Measured server frame timings with fake audio. Not speech-provider or browser latency.",
+    "synthetic_speaker_barge_ins": 1,
+    "scenario": "english",
+    "structural_validation": {
+      "passed": true,
+      "errors": [],
+      "scope": "structural only; human language and theme review required"
+    }
+  }
+}

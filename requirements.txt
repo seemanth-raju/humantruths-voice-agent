@@ -1,0 +1,3 @@
+pipecat-ai[webrtc,runner,silero,deepgram,cartesia,gladia,elevenlabs,rnnoise]==0.0.108
+voxlock==1.3.1
+python-dotenv>=1,<2
