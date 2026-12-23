@@ -7,7 +7,7 @@ The interview has a greeting, verbal consent and an 18+ check. It then holds an 
 | Deliverable | Where |
 |---|---|
 | Sample call (full voice pipeline, Lingala, simulated participant) | [examples/sample_voice_call_ln.json](examples/sample_voice_call_ln.json) · [report](examples/sample_voice_call_ln_report.json) · [41 s of audio with an interruption](examples/sample_voice_call_ln_interruption.m4a) |
-| Verification | `./scripts/verify.sh`, about 550 tests, no credentials needed · [docs/EVALUATION.md](docs/EVALUATION.md) |
+| Verification | `./scripts/verify.sh`, about 620 tests, no credentials needed · [docs/EVALUATION.md](docs/EVALUATION.md) |
 | Interview design | [docs/INTERVIEW_GUIDE.md](docs/INTERVIEW_GUIDE.md) · provider research: [docs/LINGALA_RESEARCH.md](docs/LINGALA_RESEARCH.md) |
 
 ## Design in one paragraph
@@ -146,7 +146,7 @@ The [audio excerpt](examples/sample_voice_call_ln_interruption.m4a) is from that
 
 | Tool | What it exercises |
 |---|---|
-| `./scripts/verify.sh` | ~550 unit tests and scripted scenarios: gates, withdrawal/skip phrasing, silence, time limit, model guardrails (invented evidence, closed objectives, repeated questions, stop confirmation, late proposals after barge-in), real Pipecat frame flow |
+| `./scripts/verify.sh` | ~620 unit tests and scripted scenarios: gates, withdrawal/skip phrasing, silence, time limit, model guardrails (invented evidence, closed objectives, repeated questions, stop confirmation, late proposals after barge-in), real Pipecat frame flow |
 | `./scripts/simulate.sh converse --persona mother --language ln` | The real interviewer against a model-played participant, with English glosses: lets someone without Lingala read the conversation. Personas: `mother`, `nurse_trust`, `reluctant` |
 | `./scripts/simulate.sh voice_converse --persona mother` | The full voice pipeline with an unscripted participant: an LLM persona speaks through ElevenLabs into the real VAD, speech recognition, LLM interviewer and Eleven v3, including a barge-in. Writes `call.wav` (participant left, agent right), the record and a report |
 | `./scripts/simulate.sh audio --scenario mixed` | Scripted synthetic audio through the same pipeline with the fixed fallback questions; regression for gates, switching and barge-in |

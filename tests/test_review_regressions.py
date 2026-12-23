@@ -685,3 +685,30 @@ def test_hesitation_sounds_never_create_a_yes(text):
 @pytest.mark.parametrize("text", ["Uh, no.", "Um, no, I don't agree.", "Euh, non.", "Uh, I don't want to take part."])
 def test_hesitation_sounds_do_not_hide_a_no(text):
     assert yes_no(text) is False
+
+
+# A live call: "Uh, yes, ma'am." (probably "yes, I am" misheard) was asked again at the age question.
+@pytest.mark.parametrize("text", ["Uh, yes, ma'am.", "Yes, sir.", "Yes, man.", "Okay, yes.", "Sure, yes.", "Well, yes.",
+                                  "Sure.", "Absolutely.", "Yes, already."])
+def test_everyday_ways_to_say_yes(text):
+    assert yes_no(text) is True and adult_answer(text) is True
+
+
+@pytest.mark.parametrize("text", ["Yes, that works.", "Yeah, that's cool.", "Yes, that would be fine.", "Sounds good.",
+                                  "I'm okay with that.", "I'm fine with that.", "Yes, you can proceed."])
+def test_everyday_ways_to_consent(text):
+    assert yes_no(text) is True
+
+
+@pytest.mark.parametrize("text", [
+    "Okay.", "It's okay.", "Okay, no.", "Sure, but not now.", "I'm not sure.", "I'm not okay with that.",
+    "I'm okay with that, but don't save it.", "Would I be okay with that?", "Yes, I would rather leave.",
+    "Okay, yes, but I have a question.", "Yes, ma'am, I can't.", "Well, yes, maybe.", "Yeah, I guess.",
+    "Yes, that would be a problem.", "Yes, would you stop?"])
+def test_everyday_words_never_create_a_yes(text):
+    assert yes_no(text) is not True
+
+
+@pytest.mark.parametrize("text", ["Yes, ma'am, I'm sixteen.", "Okay, yes, I'm 17.", "Sure, I'm fifteen."])
+def test_polite_minors_are_still_turned_away(text):
+    assert adult_answer(text) is False

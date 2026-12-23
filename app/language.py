@@ -63,10 +63,13 @@ _YES_FIRST = {"yes", "yeah", "yep", "oui", "ouais", "ee", "e", "iyo"}
 # Agreement must be explicit. "I am" and "I do" only count as the whole answer: inside a
 # sentence they say nothing ("I am confused", "I do have a question").
 _YES_PHRASES = ("i agree", "i do agree", "i consent", "i do consent", "i accept", "of course", "happy to", "glad to",
-                "willing to", "go ahead", "fine with me", "okay with me", "ok with me", "that s fine", "that is fine",
+                "willing to", "go ahead", "fine with me", "okay with me", "ok with me", "fine with that", "okay with that",
+                "ok with that", "good with that", "that s fine", "that is fine",
                 "that s okay", "that is okay", "j accepte", "d accord", "je consens", "je veux bien", "bien sur",
                 "nandimi", "ndimi")
-_YES_EXACT = {"i do", "i am", "i will", "nazali"}
+# "Okay" and "it's okay" alone stay out: one is a listening sound, the other can mean "no thanks".
+_YES_EXACT = {"i do", "i am", "i will", "nazali", "sure", "absolutely", "definitely", "certainly", "sounds good"}
+_BEFORE_YES = re.compile(r"^(?:(?:okay|ok|sure|alright|well|so) )+(?=(?:yes|yeah|yep)\b)")
 _NO_FIRST = {"no", "nope", "non", "te"}
 _REFUSALS = (
     "do not agree", "don t agree", "dont agree", "do not consent", "don t consent", "dont consent",
@@ -81,7 +84,7 @@ _REFUSALS = (
 _AGREEABLE = set("""i am m do did will can may we you it is s that this the a to with me my for and all now so just
     please sure okay ok fine good great alright right well absolutely definitely certainly course perfect sounds very
     thanks thank happy glad take part participate join save record answers responses start begin ready let go ahead
-    hello hi sir madam totally understood older over adult years old one
+    hello hi sir madam ma maam mam man dear would be works cool completely proceed already totally understood older over adult years old one
     merci bien sur tout a fait absolument vous pouvez allez y je j ai suis ca c est va pret prete commencer participer
     volontiers parfait enregistrer mes reponses majeur majeure bonjour madame monsieur
     malamu matondi mingi na nazali nalingi tokoki okoki kobanda kosangana ya solo yo ngai mokolo mbote penza mpenza
@@ -125,6 +128,7 @@ def yes_no(text):
     t = normalize(text)
     for phrase in _NEUTRAL:
         t = " ".join(re.sub(r"(?<!\w)" + phrase + r"(?!\w)", " ", t).split())
+    t = _BEFORE_YES.sub("", t)   # "Okay, yes"
     if not t:
         return None
     # "I don't know" / "I didn't understand" end in the Lingala negator but refuse nothing.
