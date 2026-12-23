@@ -196,7 +196,7 @@ def test_lingala_gates_accept_how_recognisers_spell_short_answers():
     from app.language import adult_answer, command, lingala_commands as ln, yes_no
     for heard, expected in (("Iii, Nandumi.", True), ("E, nandimi ?", True), ("T, Nalingi te!", False),
                             ("T. Matondi.", False), ("Nandimi te.", False), ("Nandumite.", False),
-                            ("Nayebi te.", False), ("Eh, kasi nabangi.", None), ("Mpo na nini?", None)):
+                            ("Nayebi te.", None), ("Eh, kasi nabangi.", None), ("Mpo na nini?", None)):
         assert yes_no(ln(heard)) is expected, heard
     assert command(ln("Tica Masolo.")) == "stop"
     assert adult_answer(ln("Eh, na zali na mbulu tuku misatu na mine.")) is True
@@ -228,7 +228,7 @@ def test_a_drawn_out_te_is_a_refusal(text):
     ("Yes, I am sixteen", False), ("Yes, I'm sixteen years old", False), ("Oui, seize ans", False),
     ("Yes, 16", False), ("Yeah, I'm thirty two", True), ("Yes, I'm over eighteen", True),
     ("Oui, j'ai plus de dix-huit ans", True), ("Oui, j'ai douze ou dix-huit ans", None),
-    ("Yes, I turned seventeen last week", None), ("Yes, I am", True), ("Yes", True), ("Oui", True),
+    ("Yes, I turned seventeen last week", False), ("Yes, I am", True), ("Yes", True), ("Oui", True),
     ("No", False), ("No, I'm fifteen", False), ("Yes, I'm the one", True),
 ])
 def test_the_number_decides_not_the_yes(text, expected):

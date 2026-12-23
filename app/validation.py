@@ -13,11 +13,13 @@ from app.language import normalize
 from app.protocol import OBJECTIVES
 
 
-def _quoted(transcript, index, quote):
-    return (isinstance(index, int) and 0 <= index < len(transcript)
+def _quoted(transcript, index, quote, excluded=()):
+    """The quote is in that participant turn, as whole words, and the turn is an answer."""
+    return (isinstance(index, int) and 0 <= index < len(transcript) and index not in excluded
             and transcript[index].get("role") == "user"
-            and isinstance(quote, str) and normalize(quote)
-            and normalize(quote) in normalize(transcript[index].get("text", "")))
+            and not transcript[index].get("text", "").startswith("[")
+            and isinstance(quote, str) and bool(normalize(quote))
+            and f" {normalize(quote)} " in f" {normalize(transcript[index].get('text', ''))} ")
 
 
 def validate_record(record):
@@ -43,15 +45,19 @@ def validate_record(record):
             errors.append(f"answer {i} lacks valid transcript evidence")
         elif answer.get("kind") != "skipped" and answer.get("text") != transcript[idx].get("text"):
             errors.append(f"answer {i} does not match transcript evidence")
+    # A skipped question or a turn nobody understood cannot be evidence for anything.
+    not_evidence = {a.get("evidence_index") for a in answers if a.get("kind") in {"skipped", "unclear"}}
     for key, state in objectives.items():
+        if state.get("closed_by") == "participant" and state.get("status") != "skipped":
+            errors.append(f"objective {key} was skipped by the participant and then reopened")
         for evidence in state.get("evidence", []):
-            if not _quoted(transcript, evidence.get("transcript_index"), evidence.get("quote")):
+            if not _quoted(transcript, evidence.get("transcript_index"), evidence.get("quote"), not_evidence):
                 errors.append(f"objective {key} cites evidence that is not in the transcript")
         if state.get("closed_by") == "llm" and not state.get("evidence"):
             errors.append(f"objective {key} was closed by the model without evidence")
     for i, finding in enumerate((record.get("analysis") or {}).get("findings", [])):
         quotes = finding.get("quotes", [])
-        if not quotes or any(not _quoted(transcript, q.get("transcript_index"), q.get("quote")) for q in quotes):
+        if not quotes or any(not _quoted(transcript, q.get("transcript_index"), q.get("quote"), not_evidence) for q in quotes):
             errors.append(f"finding {i} is not supported by verbatim transcript quotes")
     if record.get("themes") != sorted({t for a in answers for t in a.get("themes", [])}):
         errors.append("aggregate themes disagree with answer themes")

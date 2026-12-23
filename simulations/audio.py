@@ -47,7 +47,8 @@ FULL = Scenario("ln", (
     "Je demande des informations au médecin parce que je lui fais confiance.",
     "Le transport coûte cher et la clinique est loin.",
 ), "completed", True)
-AUDIO_SCENARIOS = {"demo": DEMO, "full": FULL, "mixed": SCENARIOS["mixed"], "english": SCENARIOS["english"]}
+AUDIO_SCENARIOS = {"demo": DEMO, "full": FULL, "mixed": SCENARIOS["mixed"], "english": SCENARIOS["english"],
+                   **{name: case for name, case in SCENARIOS.items() if name.startswith(("control_", "minor_"))}}
 
 
 def edit_distance(a, b):

@@ -86,7 +86,7 @@ async def run(persona, language, minutes, barge_in_turn, max_turns, output, part
             participant_model = "gemini-2.5-flash"   # the participant shares the configured provider
         state = Interview(language=language)
         state.max_duration_seconds = int(minutes * 60)
-        state.max_probes = 2
+        state.max_probes = 3   # answers per objective, as before the limit became exact
         store = Store(output / "interviews.sqlite3")
         timeline = Timeline()
         speaker = RecordingOutput(timeline)

@@ -65,17 +65,21 @@ EXTRA = {'en': {'wrapup': "That's really helpful, thank you. Before we finish, i
         'wrapup_again': 'Anything else at all?',
         'idle_checkin': "Take your time. I'm listening whenever you're ready.",
         'idle_offer': 'Would you like me to repeat the question, or would you rather move on to another one?',
-        'stop_confirm': 'Would you like to stop the interview now?'},
+        'stop_confirm': 'Would you like to stop the interview now?',
+        'stop_clarify': "No problem. Just say 'stop' to end the interview, or 'continue' to carry on."},
  'fr': {'wrapup': 'Avant de terminer, y a-t-il autre chose que vous aimeriez ajouter au sujet des vaccins ?',
         'wrapup_again': 'Autre chose à ajouter ?',
         'idle_checkin': 'Prenez votre temps, je vous écoute.',
         'idle_offer': 'Voulez-vous que je répète la question, ou préférez-vous passer à une autre ?',
-        'stop_confirm': "Souhaitez-vous arrêter l'entretien maintenant ?"},
+        'stop_confirm': "Souhaitez-vous arrêter l'entretien maintenant ?",
+        'stop_clarify': "Pas de souci. Dites « arrêter » pour terminer l'entretien, ou « continuer » pour poursuivre."},
  'ln': {'wrapup': 'Liboso tosilisa, ezali na likambo mosusu olingi kobakisa na ntina ya mangwele?',
         'wrapup_again': 'Ezali na likambo mosusu?',
         'idle_checkin': 'Zwa ntango na yo. Nazali koyoka yo.',
         'idle_offer': 'Olingi nazongela motuna, to toleka na motuna mosusu?',
-        'stop_confirm': 'Olingi tótika masolo oyo sikoyo?'}}
+        'stop_confirm': 'Olingi tótika masolo oyo sikoyo?',
+        # Needs native review.
+        'stop_clarify': "Likambo te. Lobá 'tika' mpo na kosukisa masolo, to 'tokoba' mpo na kokoba."}}
 # Answers to a participant's own questions. The Lingala lines still need native review.
 ABOUT = {'en': ("Fair question. I'm an AI interviewer, and this is a research interview about how people see vaccines. I ask so much because I want to understand your own experience, and there are no right or wrong answers. Is there anything else you'd like to ask or add?", "I'm sorry, that's not something I can answer. I'm only here to listen, and for anything about your health, a doctor or nurse is the best person to ask. Is there anything else you'd like to add?"),
          'fr': ("C'est une bonne question. Je suis une intelligence artificielle, et ceci est un entretien de recherche sur ce que les gens pensent des vaccins. Je pose ces questions pour comprendre votre expérience, et il n'y a pas de mauvaise réponse. Souhaitez-vous demander ou ajouter autre chose ?", 'Je suis désolé, je ne peux pas répondre à cela. Je suis là pour écouter, et pour votre santé, le mieux est de demander à un médecin ou à une infirmière. Souhaitez-vous ajouter autre chose ?'),

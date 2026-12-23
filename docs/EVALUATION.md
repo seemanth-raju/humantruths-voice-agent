@@ -4,18 +4,19 @@ What has been measured, how, and what it does and does not show. Lingala partici
 
 ## 1. Automated checks (no credentials)
 
-`./scripts/verify.sh` runs about 170 tests and six scripted scenarios. They cover:
+`./scripts/verify.sh` runs about 350 tests and six scripted scenarios. They cover:
 
-- **Gates:** consent and age in English, French and Lingala. Natural phrasing such as "Oui, bien sûr, pas de problème" passes. Hedges such as "I think so, but I'm not sure" get the question again. Minors are closed out. Nothing is stored before both gates pass.
-- **Participant control:** withdrawal anywhere in a short turn ("Je veux arrêter maintenant") in every phase. Skip phrases. Repeat after a silence check-in repeats the real question. "They should stop giving vaccines" stays research data.
-- **Silence and time:** check-in, offer, close; at a gate, re-ask the gate; the time limit moves to wrap-up.
+- **Gates:** consent and age in English, French and Lingala. Natural phrasing such as "Oui, bien sûr, pas de problème" passes. Hedges such as "I think so, but I'm not sure" get the question again. Confusion, conditions and worries are never consent ("I am confused", "Je ne sais pas", "Nayebi te"). Minors are closed out however they say it ("I'm under 18", "Je suis mineur", "not 18 yet"); someone else's age ("My son is 18") is asked again. Nothing is stored before both gates pass.
+- **Participant control:** withdrawal anywhere in a short turn ("Je veux arrêter maintenant") in every phase. Explicit requests ("Please end this call", "Stop recording") close the call; "I don't want to stop" and "I want to stop taking vaccines" do not. An unclear reply to "Would you like to stop?" never resumes the interview. A skip is final: no model proposal can reopen it. Repeat after a silence check-in repeats the real question. "They should stop giving vaccines" stays research data.
+- **Silence and time:** check-in, offer, close; at a gate, re-ask the gate; the time limit moves to wrap-up, also when the participant only asks for repeats, and a hard limit (`INTERVIEW_HARD_LIMIT_GRACE_SECONDS` after it) closes the call in any phase.
 - **Model guardrails:**
-  - coverage claimed with an invented quote is ignored,
+  - coverage claimed with an invented quote is ignored; quotes match whole words only and only answer turns can be cited,
   - proposals for closed objectives are rejected, as are repeated questions and anything other than one question,
   - a detected withdrawal becomes a confirmation question, not a closed call,
   - a proposal that arrives after a barge-in is discarded,
   - the model is never called before both gates or for commands,
-  - findings with unsupported quotes are dropped.
+  - findings with unsupported quotes are dropped,
+  - a summary or analysis computed for a turn that was later taken back is discarded, and background work still running when the call closes is cancelled.
 - **Language:** a real garbled Gladia transcript of Lingala, labelled French, does not switch the interview to French. Two clearly French turns, or an explicit request, do.
 - **Turn-taking:** an unfinished answer is held and joined with what follows; an unheard reply is dropped; "wait" stops the agent and "mm-hm" does not; final words survive an interruption; a late last phrase does not cause a long silence.
 - **Real Pipecat frames:** barge-in marks the prompt interrupted, the LLM question reaches TTS, and silence triggers a spoken check-in.
@@ -36,21 +37,46 @@ The real interviewer against an LLM participant (a different model) with a perso
 
 | Measure | Result |
 |---|---:|
-| Outcome | completed, Lingala throughout, 3.8 min |
-| LLM questions applied | 6 / 6, median 2.5 s |
-| Objectives | 1 closed by the model with evidence, 3 by the follow-up limit or wrap-up |
+| Outcome | completed, Lingala throughout, 5.0 min |
+| LLM questions applied | 10 / 10, median 2.1 s |
+| Objectives | 3 closed by the model with evidence, 1 by the probe limit |
 | Talking over the agent | question withdrawn, answer joined |
-| End of speech → first audio of the question | 3.8 s median, 4.4 s max |
-| Word error rate, intended vs recognised | 0.54 mean |
+| End of speech → first audio of the question | 3.6 s median, 4.4 s max |
+| Word error rate, intended vs recognised | 0.46 mean |
 | Structural validation | passed |
 
-What went well: the questions follow the story, from a friend's child with a fever, to the mother-in-law's fear, to two taxi-buses and what they cost with three children.
+What went well: the questions follow the story, from a neighbour's child with a fever, to who the participant trusts, to two taxi-buses and nurses who speak mostly French, and then to how the participant copes when they do not understand.
 
 What did not:
-- One question was yes/no ("Does the bus fare also make it difficult?") and one offered a choice ("easy or hard"), which the interviewer's instructions forbid. Code checks that there is exactly one question, not that it is open.
-- The participant said the nurses speak only French. Recognition lost that sentence, so the interviewer never followed it up.
+- One question offered a choice ("hard or easy"), which the interviewer's instructions forbid. Code checks that there is exactly one question, not that it is open.
+- One finding says the participant talks with "their mother, and their husband". The transcript says "mamaia mobali na ngai", the husband's mother. The quote is real; the reading of it is wrong.
 
-It was the second of two sample runs. In the first, the test harness failed to synthesise the participant's voice, so nobody spoke and the call timed out.
+### Compared with the version before the pre-submission review
+
+Same persona and harness. The participant improvises, so these are single conversations, not a controlled comparison.
+
+| | English before | English after | Lingala before | Lingala after |
+|---|---:|---:|---:|---:|
+| Length | 2.0 min | 4.5 min | 3.8 min | 5.0 min |
+| LLM questions applied | 5 / 5 | 11 / 11 | 6 / 6 | 10 / 10 |
+| End of speech → question, median | 2.9 s | 2.8 s | 3.8 s | 3.6 s |
+| Longest wait | 3.4 s | 4.0 s | 4.4 s | 4.4 s |
+| Word error rate | 0.06 | 0.06 | 0.54 | 0.46 |
+
+The first runs after the review fixes closed three objectives early: when one reached its probe limit, the others were closed after a single answer. That fallback existed before and the exact probe limit made it more frequent. Now the interviewer continues with the open ones, which is why the calls are longer. Every later run explored all four.
+
+### Spoken checks of consent, age, stop and skip
+
+Scripted clips through live recognition (`simulate.sh audio --scenario control_en` and similar).
+
+| Scenario | Result |
+|---|---|
+| English: "I am confused", "My son is eighteen", "I want to stop taking vaccines", "Stop, I'm tired" → "I'm not sure" → "Let's continue", skip, "Please end this call" | passed |
+| French: the same kinds of phrase, ending in "Je veux arrêter l'entretien" | passed |
+| Minor, English and Lingala | both turned away; Lingala only after a fix |
+| Lingala: "Nayebi te", consent, age, an answer, skip, stop | 2 of 3 repeats passed; in the third, "Ee, nandimi" was heard as "Eén. Nandi meen" and the agent asked again |
+
+These found a fault that text tests had missed. "Nayebi te" (I don't know) was recognised as "Naye bi, te" and ended the call as a refusal, and an age of 17 written "nambula zomi nansambo" was not understood. Split words are now rejoined, and words that were not understood before "te" lead to the question being asked again.
 
 ## 4. Recognition: ElevenLabs against Gladia
 

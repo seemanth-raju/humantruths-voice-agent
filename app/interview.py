@@ -13,7 +13,7 @@ from dataclasses import asdict, dataclass, field
 from datetime import datetime, timezone
 from uuid import uuid4
 
-from app.language import (lingala_commands, asks_about_interview, asks_question, statements, adult_answer, command, detect_languages, is_stop, minimal, normalize,
+from app.language import (lingala_commands, asks_about_interview, asks_question, statements, adult_answer, command, detect_languages, is_stop, minimal, normalize, wants_to_continue,
                           reply_language, requested_language, themes, yes_no)
 from app.protocol import OBJECTIVES, PROMPTS
 
@@ -81,6 +81,8 @@ class Interview:
     _question_index: int | None = field(default=None, repr=False)
     _undo: tuple | None = field(default=None, repr=False)
     _french_turns: int = field(default=0, repr=False)
+    _stop_asks: int = field(default=0, repr=False)
+    _revision: int = field(default=0, repr=False)   # goes up when a turn is taken back
     _t0: float = field(default_factory=time.monotonic, repr=False)
 
     def __post_init__(self):
@@ -216,15 +218,23 @@ class Interview:
         # Withdrawal comes before everything else, in every phase.
         if action == "stop":
             return self._close("withdrawn")
-        if action == "farewell" and self.phase == "research":
-            self.confirming_stop = True
+        if self.confirming_stop:
+            return self._stop_answer(said, action)
+        # Not clearly a withdrawal ("Stop, I'm tired", "Bye"): the participant decides.
+        if action == "stop_maybe" or action == "farewell" and self.phase == "research":
+            self.confirming_stop, self._stop_asks = True, 0
             return self.prompt("stop_confirm", question=False)
         if action == "farewell" and self.phase != "wrapup":
             return self._close("withdrawn")
-        if self.confirming_stop:
-            self.confirming_stop = False
-            return self._close("withdrawn") if yes_no(said) is True else self._replay()
+        # The time limit holds in every phase, not only when an answer is recorded.
+        late = self.elapsed() - self.max_duration_seconds
+        if late >= _setting("INTERVIEW_HARD_LIMIT_GRACE_SECONDS", 120):
+            self.time_limit_reached = True
+            return self._close("completed" if self.phase in {"research", "wrapup"} else "no_response")
         if requested_language(text) or action == "repeat":
+            if late >= 0 and self.phase == "research":
+                self.time_limit_reached = True
+                return self._wrapup()
             return self._replay()
         if self.phase == "consent":
             self.consent = yes_no(said)
@@ -260,6 +270,20 @@ class Interview:
             return self._close("completed")
         return self._research(text, action, user_index, detected)
 
+    def _stop_answer(self, said, action):
+        """Their reply to "Would you like to stop?". Research resumes only on a clear
+        "no" or "continue"; anything unclear is asked once more, then the call ends."""
+        verdict = yes_no(said)
+        if wants_to_continue(said) or verdict is False and action is None:
+            self.confirming_stop = False
+            return self._replay()
+        if verdict is True or action in {"farewell", "stop_maybe"}:
+            return self._close("withdrawn")
+        self._stop_asks += 1
+        if self._stop_asks >= 2:
+            return self._close("withdrawn")
+        return self.prompt("stop_clarify", question=False)
+
     def _answer(self, objective, kind, text, index, languages):
         self.answers.append({"objective": objective, "kind": kind, "text": text,
                              "themes": themes(text) if text else [], "evidence_index": index,
@@ -274,11 +298,15 @@ class Interview:
         else:
             self._answer(key, "answer" if state["answers"] == 0 else "followup", text, user_index, detected)
             state["answers"] += 1
-            if state["answers"] > self.max_probes:
+            if state["answers"] >= self.max_probes:   # the limit counts answers on this objective
                 state["status"], state["closed_by"] = "covered", "probe_limit"
         if self.elapsed() >= self.max_duration_seconds:
             self.time_limit_reached = True
             return self._wrapup()
+        if action == "skip":
+            # Their word is final: no model is consulted, so none can reopen the topic.
+            self._undo = None
+            return self._advance()
         # Everything below is the fallback; the LLM interviewer may replace it.
         self._undo = (deepcopy(self.objectives), key, self.phase)
         self.pending_llm = True
@@ -291,7 +319,9 @@ class Interview:
         reply = self._advance()
         # Closing is only the fallback here: the interviewer may have more to ask on the
         # last objective, until its probe limit.
-        if self.phase == "wrapup" and action != "skip" and state["answers"] < self.max_probes:
+        # The same holds when this objective reached its limit but others were only touched on.
+        if self.phase == "wrapup" and (state["answers"] < self.max_probes
+                                       or any(v["status"] in OPEN for v in self._undo[0].values())):
             self.pending_llm = True
         return reply
 
@@ -328,12 +358,17 @@ class Interview:
         needle = normalize(quote or "")
         if len(needle.split()) < 2:
             return None
+        # Only turns recorded as answers can be evidence: not a skip, a stop request, a
+        # "repeat that" or a turn the interviewer could not understand.
+        answered = {a["evidence_index"] for a in self.answers if a["kind"] not in {"skipped", "unclear"}}
         candidates = [index] if index is not None else range(len(self.transcript) - 1, -1, -1)
         for i in candidates:
-            if not isinstance(i, int) or not 0 <= i < len(self.transcript):
+            if not isinstance(i, int) or i not in answered or not 0 <= i < len(self.transcript):
                 continue
             item = self.transcript[i]
-            if item["role"] == "user" and not item["text"].startswith("[") and needle in normalize(item["text"]):
+            # Whole words only: "trust doctors" is not a quote from "I distrust doctors".
+            if (item["role"] == "user" and not item["text"].startswith("[")
+                    and f" {needle} " in f" {normalize(item['text'])} "):
                 return i
         return None
 
@@ -352,6 +387,8 @@ class Interview:
         verbatim participant quote, and the interview cannot continue past the objectives
         or the limits this class enforces.
         """
+        if not self.pending_llm or self._undo is None:
+            raise ValueError("no proposal is expected for this turn")
         objectives, active, _ = deepcopy(self._undo)
         if decision.intent == "stop":
             # A model may notice a withdrawal the phrase list missed, but it may not
@@ -364,6 +401,8 @@ class Interview:
         if decision.intent == "skip" and objectives[active]["status"] in OPEN:
             objectives[active]["status"], objectives[active]["closed_by"] = "skipped", "participant"
         target = decision.next_objective
+        if decision.intent == "unclear" and objectives[active]["status"] == "skipped":
+            raise ValueError("the participant skipped this objective")
         if decision.intent == "unclear" and self.unclear_turns < 2:
             # Not an answer: nothing is covered, and the question is still open.
             self.unclear_turns += 1
@@ -425,7 +464,7 @@ class Interview:
 
     # ---- yielding the floor ----------------------------------------------------
 
-    _KEEP = ("latency", "interruptions", "idle_events", "continuations", "withdrawn", "dropped_segments")
+    _KEEP = ("latency", "interruptions", "idle_events", "continuations", "withdrawn", "dropped_segments", "_revision")
 
     def snapshot(self):
         """State before a participant turn, so the turn can be taken back."""
@@ -435,6 +474,7 @@ class Interview:
         """The participant was not finished: forget the reply to the partial answer."""
         self.__dict__.update(deepcopy(snapshot))
         self.continuations += 1
+        self._revision += 1   # background work started for the forgotten turn is now stale
 
     def record(self):
         data = asdict(self)

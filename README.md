@@ -7,7 +7,7 @@ The interview has a greeting, verbal consent and an 18+ check. It then holds an 
 | Deliverable | Where |
 |---|---|
 | Sample call (full voice pipeline, Lingala, simulated participant) | [examples/sample_voice_call_ln.json](examples/sample_voice_call_ln.json) · [report](examples/sample_voice_call_ln_report.json) |
-| Verification | `./scripts/verify.sh`, about 170 tests, no credentials needed · [docs/EVALUATION.md](docs/EVALUATION.md) |
+| Verification | `./scripts/verify.sh`, about 350 tests, no credentials needed · [docs/EVALUATION.md](docs/EVALUATION.md) |
 | Interview design | [docs/INTERVIEW_GUIDE.md](docs/INTERVIEW_GUIDE.md) · provider research: [docs/LINGALA_RESEARCH.md](docs/LINGALA_RESEARCH.md) |
 
 ## Design in one paragraph
@@ -74,9 +74,9 @@ Verified on macOS with Colima: the image builds, and a WebRTC client on the Mac 
 
 ## How the interview works
 
-**Gates.** The interview starts with an AI disclosure and asks for consent, then for age. Consent is recognised conservatively: "Oui, bien sûr, pas de problème" counts, but "I think so, but I'm not sure" gets the question again. A clear no ends the call politely. Before both gates pass, the participant's words are not stored (only `[consent: yes]`-style markers), and no LLM is called.
+**Gates.** The interview starts with an AI disclosure and asks for consent, then for age. Only a clear yes is consent: "Oui, bien sûr, pas de problème" counts, while a hedge, a condition, a worry or a question ("I think so, but I'm not sure", "I am confused", "Nayebi te", "I have a question first") gets the question again. A clear no ends the call politely. The age check reads the participant's own age: "I'm under 18", "Je suis mineur" and "Nazali na mbula 17" close the call, and "My son is 18" or two different numbers get the question again. Before both gates pass, the participant's words are not stored (only `[consent: yes]`-style markers), and no LLM is called.
 
-**Objectives, not a script.** The study has four objectives: perceptions, experiences, trust and influence, and barriers. Each starts *unexplored*, becomes *exploring*, and ends *covered* or *skipped*. One answer can cover several. The interviewer marks an objective covered only with a verbatim quote from the participant, and the policy checks that quote against the transcript. The interviewer stays on an objective for at least `INTERVIEW_MIN_PROBES_PER_TOPIC` (2) answers and at most `INTERVIEW_MAX_PROBES_PER_TOPIC` (4). When every objective is closed, or the time limit is reached, the agent asks "anything else?", answers a last question if there is one, says goodbye and hangs up.
+**Objectives, not a script.** The study has four objectives: perceptions, experiences, trust and influence, and barriers. Each starts *unexplored*, becomes *exploring*, and ends *covered* or *skipped*. One answer can cover several. The interviewer marks an objective covered only with a verbatim quote from the participant, and the policy checks that quote against the transcript. The interviewer stays on an objective for at least `INTERVIEW_MIN_PROBES_PER_TOPIC` (2) answers and at most `INTERVIEW_MAX_PROBES_PER_TOPIC` (4): the fourth answer closes it. An objective closed by `probe_limit` or `fallback` was asked about but not judged covered by evidence, and the record says which. Quotes are matched on whole words ("trust doctors" is not a quote from "I distrust doctors"), and only turns recorded as answers can be cited, never a gate reply, a skip or a "repeat that". When every objective is closed, or the time limit is reached, the agent asks "anything else?", answers a last question if there is one, says goodbye and hangs up.
 
 **What the model may and may not do.** The model may phrase the next question, choose which open objective to pursue, and follow unexpected but relevant threads, such as family decision-making, a pastor's warning, or doctors who only speak French. It may not:
 - decide consent or eligibility,
@@ -95,7 +95,9 @@ If the transcript makes no sense, the model says so and asks again in simpler wo
 - **Skip:** "I don't want to answer that", "leka motuna".
 - **Repeat:** "zongela".
 
-Withdrawal is checked before anything else in every phase. "They should stop giving vaccines" is still research data.
+Withdrawal is checked before anything else in every phase. An explicit request ("Please end this call", "Stop recording", "Je veux arrêter", "Nalingi kotika") closes the call at once. "They should stop giving vaccines", "I want to stop taking vaccines" and "I don't want to stop" are not withdrawals and stay research data. When it is not clear ("Stop, I'm tired", "Goodbye" in the middle of the interview), the agent asks "Would you like to stop?". The interview resumes only on a clear "no" or "continue"; an unclear reply is asked once more in plain words, and a second unclear reply closes the call as withdrawn, because continuing without a clear wish to continue is the worse mistake.
+
+A skip is final. The policy closes the objective itself and no model is consulted for that turn, so a model cannot reopen a topic the participant declined. The record validator also rejects any record in which that happened.
 
 **Silence.** Timers run only while the agent waits for the participant. After `INTERVIEW_IDLE_TIMEOUT_SECONDS` (8 s) it checks in gently. After a second silence it offers to repeat or move on. After a third it closes. At a gate, it re-asks the gate question instead.
 
@@ -131,7 +133,8 @@ One JSON document per call, stored in SQLite (`DATABASE_PATH`) and exported with
 - no research data exists without both gates,
 - every answer and quote appears in the transcript,
 - a model-closed objective has evidence,
-- a completed call closed every objective or hit its time limit.
+- a completed call closed every objective or hit its time limit,
+- a skipped objective stayed skipped, and no evidence cites a skipped or unclear turn.
 
 It does not judge language quality.
 
@@ -141,24 +144,25 @@ Examples (fictional, simulated participants): [voice call](examples/sample_voice
 
 | Tool | What it exercises |
 |---|---|
-| `./scripts/verify.sh` | ~170 unit tests and scripted scenarios: gates, withdrawal/skip phrasing, silence, time limit, model guardrails (invented evidence, closed objectives, repeated questions, stop confirmation, late proposals after barge-in), real Pipecat frame flow |
+| `./scripts/verify.sh` | ~350 unit tests and scripted scenarios: gates, withdrawal/skip phrasing, silence, time limit, model guardrails (invented evidence, closed objectives, repeated questions, stop confirmation, late proposals after barge-in), real Pipecat frame flow |
 | `./scripts/simulate.sh converse --persona mother --language ln` | The real interviewer against a model-played participant, with English glosses: lets someone without Lingala read the conversation. Personas: `mother`, `nurse_trust`, `reluctant` |
 | `./scripts/simulate.sh voice_converse --persona mother` | The full voice pipeline with an unscripted participant: an LLM persona speaks through ElevenLabs into the real VAD, speech recognition, LLM interviewer and Eleven v3, including a barge-in. Writes `call.wav` (participant left, agent right), the record and a report |
 | `./scripts/simulate.sh audio --scenario mixed` | Scripted synthetic audio through the same pipeline with the fixed fallback questions; regression for gates, switching and barge-in |
+| `./scripts/simulate.sh audio --scenario control_en` | Consent, age, stop and skip spoken in ways that once went wrong; also `control_fr`, `control_ln`, `minor_en`, `minor_ln` |
 | `./scripts/simulate.sh pauses` | Pauses in the middle of sentences, through live recognition: does the agent wait? |
 | `python -m simulations.compare_stt RUN_DIR` | The same clips through ElevenLabs and Gladia |
 | `/test/` page | Recorded WAVs into a live WebRTC call |
 
 ## Measured so far
 
-From the sample call: Lingala, simulated participant, 3.8 minutes, completed. Method, other runs and caveats are in [docs/EVALUATION.md](docs/EVALUATION.md).
+From the sample call: Lingala, simulated participant, 5.0 minutes, completed. Method, other runs and caveats are in [docs/EVALUATION.md](docs/EVALUATION.md).
 
 | Measure | Result |
 |---|---:|
-| **End of speech → first audio of the next question** | **3.8 s median** (max 4.4 s) |
-| LLM interviewer, running while the agent stays quiet | 2.5 s median, 6 of 6 proposals applied |
+| **End of speech → first audio of the next question** | **3.6 s median** (max 4.4 s) |
+| LLM interviewer, running while the agent stays quiet | 2.1 s median, 10 of 10 proposals applied |
 | Interruption | participant talked over the start of a question; the question was taken back and both parts of the answer joined |
-| Lingala word error rate, intended vs recognised | 0.54 (often word boundaries: "na ngai" → "nangai") |
+| Lingala word error rate, intended vs recognised | 0.46 (often word boundaries: "na ngai" → "nangai") |
 
 English, three browser calls with a human speaker (2.7 to 4.4 minutes): all completed and the agent never spoke over the participant. In the latest call the first sound came 1.7 s after the participant stopped, and the question itself after 2.8 s (medians). About 1.4 s of that is deliberate quiet, so that a pause is not mistaken for the end of an answer. The first two calls also had silences of 7–9 s. Two causes were found and fixed, and the longest wait in the third call was 4.3 s.
 
@@ -166,6 +170,8 @@ These times run from the end of the participant's speech to the *start* of the a
 
 ## Limitations
 
+- **Short replies over the agent are ignored.** While the agent speaks, fewer than three words do not stop it, so that "mm-hm" does not. A two-word answer given during the greeting is therefore lost, and the silence check-in asks again.
+- **After a skip the next question is a fixed one**, because no model is consulted on that turn. If every remaining objective already has an answer, the interview moves to its closing question.
 - **Lingala quality is unverified.** The fixed Lingala prompts are drafts, and generated questions can contain wrong or unnatural words. The English gloss is written by the same model, so it shows what was *meant*, not what was said. A native speaker must review both before this is used with participants.
 - **Lingala recognition is still weak.** Longer answers contain many misspelled or wrongly split words. The interviewer usually follows the meaning, but it can misread who did what. Quote checks prove a quote is in the transcript, not that the transcript is right. Transcripts are stored as recognised, never corrected.
 - **Findings need a human reader.** Quotes are checked against the transcript; the wording of summaries and findings is not. In one English call the participant called waiting among sick patients "pain", and the summary reported physical pain from the injection.

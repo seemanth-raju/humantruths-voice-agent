@@ -187,7 +187,12 @@ class InterviewProcessor(FrameProcessor):
     def _later(self, coroutine):
         task = asyncio.create_task(coroutine)
         self._background.add(task)
-        task.add_done_callback(self._background.discard)
+        task.add_done_callback(self._finished)
+
+    def _finished(self, task):
+        self._background.discard(task)
+        if not task.cancelled() and task.exception() is not None:
+            print(f"Background work failed: {type(task.exception()).__name__}", flush=True)
 
     async def _after_turn(self):
         if self.session.status == "completed":
@@ -202,7 +207,10 @@ class InterviewProcessor(FrameProcessor):
         if self._turn_task and not self._turn_task.done():
             await asyncio.wait([self._turn_task], timeout=10)
         if self._background:
-            await asyncio.wait(list(self._background), timeout=timeout)
+            _, late = await asyncio.wait(list(self._background), timeout=timeout)
+            for task in late:   # nothing may write to the record after it is closed
+                task.cancel()
+            await asyncio.gather(*late, return_exceptions=True)
 
     async def cleanup(self):
         self._disarm()

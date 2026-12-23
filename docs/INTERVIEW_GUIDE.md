@@ -33,7 +33,7 @@ Objectives are defined in `app/protocol.py`. Each has a reviewed opening questio
 | trust | Who and what they rely on, whom they trust or distrust and why, who influences household decisions | Where do you usually get information about vaccines, and why? |
 | barriers | Practical and social factors that make getting a vaccine easier or harder | What might make it easier or harder for you to get a vaccine? |
 
-The LLM interviewer chooses the next question by following what the participant just said. One answer can cover several objectives. An objective closes when the model cites a verbatim quote showing it was addressed, when the participant declines it, or after `INTERVIEW_MAX_PROBES_PER_TOPIC` follow-ups. It stays open for at least `INTERVIEW_MIN_PROBES_PER_TOPIC` answers, so one short reply does not end a topic.
+The LLM interviewer chooses the next question by following what the participant just said. One answer can cover several objectives. An objective closes when the model cites a verbatim quote showing it was addressed, when the participant declines it, or on the `INTERVIEW_MAX_PROBES_PER_TOPIC`-th answer about it. It stays open for at least `INTERVIEW_MIN_PROBES_PER_TOPIC` answers, so one short reply does not end a topic.
 
 ## Interviewer conduct
 
@@ -52,8 +52,8 @@ These rules are in the system prompt in `app/interviewer.py`, and enforced in co
 
 ## Participant control
 
-- **Stop**, in any phase, takes precedence over everything else. It matches anywhere in a short turn, in English, French and Lingala. If the model thinks the participant wants to stop but no stop phrase matched, the agent asks whether they want to stop; it never ends the call on the model's say-so.
-- **Skip** closes the current objective as `skipped` with no pressure.
+- **Stop**, in any phase, takes precedence over everything else. An explicit request to end the call, the interview or the recording closes it at once, in English, French and Lingala. Talking about stopping something else ("I stopped going to the clinic") or not wanting to stop is an answer. An unclear stop ("Stop, I'm tired") is confirmed first: only a clear "no" or "continue" resumes, and two unclear replies close the call as withdrawn. If the model thinks the participant wants to stop but no stop phrase matched, the agent asks whether they want to stop; it never ends the call on the model's say-so.
+- **Skip** closes the current objective as `skipped` with no pressure. It is final: the model is not consulted on that turn and cannot reopen it.
 - **Repeat** repeats the last real question, even after a silence check-in.
 - **Questions to the interviewer** are answered. "Who are you?" gets a fixed, honest description of the study; health questions get "I'm only here to listen, a doctor or nurse is the best person to ask".
 - **Silence:** a gentle check-in after 8 s, then an offer to repeat or move on, then a warm close. At consent or age, the gate question is asked again.

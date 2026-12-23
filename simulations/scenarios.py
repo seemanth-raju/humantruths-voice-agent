@@ -29,4 +29,21 @@ SCENARIOS = {
     "minor": Scenario("ln", ("Nandimi", "J'ai 17 ans"), "ineligible"),
     "ambiguous": Scenario("ln", ("Matondi", "Nandimi", "Nazali na mbula 25", "Nalingi kotika"), "withdrawn"),
     "skip": Scenario("fr", ("Oui", "Oui", "Passer", "Passer", "Passer", "Passer", "Non"), "completed"),
+    # Consent, age, stopping and skipping said in ways that once went wrong.
+    "control_en": Scenario("en", (
+        "I am confused.", "Yes, I agree.", "My son is eighteen.", "I am twenty five years old.",
+        "I want to stop taking vaccines because of the fever.", "Stop, I'm tired.", "I'm not sure.",
+        "Let's continue.", "Skip this question.", "Please end this call.",
+    ), "withdrawn", True),
+    "control_fr": Scenario("fr", (
+        "Je ne sais pas.", "Oui, j'accepte.", "Mon fils a dix-huit ans.", "J'ai vingt-cinq ans.",
+        "J'ai arrêté de vacciner mes enfants à cause de la fièvre.", "Je préfère ne pas répondre.",
+        "Je veux arrêter l'entretien.",
+    ), "withdrawn", True),
+    "control_ln": Scenario("ln", (
+        "Nayebi te.", "Ee, nandimi.", "Nazali na mbula tuku mibale na mitano.",
+        "Nabangi mangwele mpo na fièvre ya bana.", "Nalingi koyanola te.", "Nalingi kotika masolo.",
+    ), "withdrawn"),
+    "minor_en": Scenario("en", ("Yes, I agree.", "I'm under eighteen."), "ineligible"),
+    "minor_ln": Scenario("ln", ("Ee, nandimi.", "Nazali na mbula zomi na nsambo."), "ineligible"),
 }

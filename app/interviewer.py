@@ -402,9 +402,12 @@ async def refresh_summary(session, interviewer):
     older = _spoken(session, session.summary_through, max(stop, session.summary_through))
     if len(older) < interval:
         return False
+    revision = session._revision
     try:
-        session.summary = await interviewer.summarize(session.summary, older)
-        session.summary_through = stop
+        summary = await interviewer.summarize(session.summary, older)
+        if session._revision != revision:   # a turn was taken back while the model worked
+            return False
+        session.summary, session.summary_through = summary, stop
         return True
     except asyncio.CancelledError:
         raise
@@ -425,8 +428,11 @@ async def analyze_interview(session, interviewer):
     result = {"provider": interviewer.provider, "model": interviewer.model, "status": "failed",
               "summary_en": "", "findings": [], "dropped_quotes": 0,
               "note": "Model-generated; every quote was checked against the transcript, the wording of findings and glosses was not."}
+    revision = session._revision
     try:
         raw = await interviewer.analyze(turns)
+        if session._revision != revision or session.status != "completed":
+            return None   # the conversation it read is no longer the conversation on record
         for finding in raw["findings"]:
             quotes = []
             for quote in finding["quotes"]:
