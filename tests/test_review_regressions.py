@@ -652,3 +652,36 @@ def test_not_continuing_something_else_is_an_answer(text):
     i = research(_language_of(text))
     i.respond(text)
     assert i.status == "active" and not i.confirming_stop and i.answers[-1]["text"] == text
+
+
+# A live call: "Uh, yes, it's fine." was asked again because of the "Uh".
+@pytest.mark.parametrize("text", [
+    "Uh, yes, it's fine.", "Uh, yes.", "Um, yeah, sure.", "Hmm, yes.", "Um, uh, yes, that's fine.", "Yes, uh, sure.",
+    "Oh, yes, of course.", "Euh, oui.", "Euh... oui, d'accord.", "Euh, ee, nandimi."])
+def test_hesitation_sounds_do_not_hide_a_yes(text):
+    assert yes_no(text) is True
+    i = Interview(language="en")
+    i.start()
+    i.respond(text)
+    assert i.consent is True and i.phase == "eligibility"
+
+
+@pytest.mark.parametrize("text,expected", [
+    ("Uh, yes, I am.", True), ("Yes, uh, I am.", True), ("Um, I'm thirty.", True), ("Euh, oui, j'ai trente ans.", True),
+    ("Uh, no.", False), ("Uh, I'm, uh, seventeen.", False), ("Uh, yes, I'm sixteen.", False),
+    ("Uh, I think I'm 18.", None), ("Um, my son is 18.", None)])
+def test_hesitation_sounds_do_not_change_an_age(text, expected):
+    assert adult_answer(text) is expected
+
+
+@pytest.mark.parametrize("text", [
+    "Uh.", "Um, uh...", "Uh-uh.", "Mm-mm.", "Yes, uh-uh.", "Uh, yes, but I have a question.", "Uh, I don't know.",
+    "Um, maybe.", "Yes, um...", "Uh, yes, I can't consent.", "Um, yes, tell me more.", "Uh, yes, I would prefer to leave.",
+    "Euh, je ne sais pas.", "Euh, nayebi te."])
+def test_hesitation_sounds_never_create_a_yes(text):
+    assert yes_no(text) is not True
+
+
+@pytest.mark.parametrize("text", ["Uh, no.", "Um, no, I don't agree.", "Euh, non.", "Uh, I don't want to take part."])
+def test_hesitation_sounds_do_not_hide_a_no(text):
+    assert yes_no(text) is False

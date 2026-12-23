@@ -101,12 +101,27 @@ _HEDGES = ("not", "maybe", "perhaps", "i think", "i guess", "depends", "but", "i
 _REFUSABLE = {"nandimi", "nandima", "nalingi", "nakoki", "nakolinga", "nasepeli", "ndimi"}
 
 
+# "Uh, yes" is a yes. "Uh-uh", "mm-mm" and "uh-huh" mean something themselves, so they stay.
+# So does a hesitation at the end ("Yes, um..."): the answer may not be finished.
+_MEANT_HUM = re.compile(r"\b(?:uh+\W*(?:uh+|huh)|(?:m{2,}|h+m+)\W*(?:m{2,}|h+m+))\b", re.I)
+_OPENING_FILLERS = re.compile(r"^(?:\W*\b(?:uh+|um+|erm?|euh+|hum|h+m+|m{2,}|ah+|oh+)\b[\s,.\u2026-]*)+(?=\w)", re.I)
+_INNER_FILLERS = re.compile(r"(?<=\w)[\s,.\u2026-]+(?:(?:uh+|um+|erm|euh+)\b[\s,.\u2026-]+)+(?=\w)", re.I)
+
+
+def without_fillers(text):
+    """A consent or age answer without its hesitation sounds."""
+    if _MEANT_HUM.search(text):
+        return text
+    return _INNER_FILLERS.sub(" ", _OPENING_FILLERS.sub("", text))
+
+
 def yes_no(text):
     """True / False only for a clear answer; None means ask again.
 
     Deliberately conservative: a hedge, a condition, a question or mixed signals never
     count as agreement, and a bare negation ("I'm not against it") never counts as refusal.
     """
+    text = without_fillers(text)
     t = normalize(text)
     for phrase in _NEUTRAL:
         t = " ".join(re.sub(r"(?<!\w)" + phrase + r"(?!\w)", " ", t).split())
@@ -269,6 +284,7 @@ def adult_answer(text):
     """True (18 or older), False (younger) or None (ask again). Eligibility is granted
     only when nothing in the answer says otherwise: an age below 18 beats "I'm an adult",
     and doubt ("I think I'm 18") or any other number below 18 is asked again."""
+    text = without_fillers(text)
     result = _adult_answer(text)
     if result is True:
         d = _with_digits(normalize(text))

@@ -94,7 +94,7 @@ Consent, age, a barge-in, all four objectives and structural validation passed i
 - **Recognition sometimes writes Lingala in Cyrillic.** The app spells it back in Latin letters before using it and the conversations continued normally, but the word error rate compares the raw text, so those runs score 0.8 to 0.9.
 - **Question style is still a weakness.** The Lingala interviewer asked several yes/no or either/or questions ("is it easy or hard for you to go to the health center?").
 
-After these runs, one more rule was corrected: "I don't wish to continue" now ends the interview, and "I don't want to continue vaccinating my kids" no longer does. That change is covered by unit tests; the voice runs and the Docker call were not repeated.
+After these runs, one more rule was corrected: "I don't wish to continue" now ends the interview, and "I don't want to continue vaccinating my kids" no longer does. Later, a live call showed that "Uh, yes, it's fine" was asked again at the consent question; hesitation sounds are now ignored at the consent and age questions, while "uh-uh" and an unfinished "Yes, um..." are still asked again. These changes are covered by unit tests; the voice runs and the Docker call were not repeated.
 
 **Docker.** A scripted WebRTC client held a ten-turn English call with the container: "I am confused" and "My son is 18" were asked again, "Stop, I'm tired" → "I'm not sure" was clarified, "Skip this question" skipped the objective, and "Please end this call" ended it as withdrawn. The record passed validation.
 
