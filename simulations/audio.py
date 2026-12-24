@@ -35,6 +35,7 @@ from simulations.scenarios import Scenario, SCENARIOS
 
 RATE = 16000
 CHUNK = 640  # 20 ms, mono PCM16
+JOIN_SECONDS = 0.1  # Chunks closer than this are one continuous sound in the recording.
 DEMO = Scenario("ln", (
     "Parlons français.", "Oui, j'accepte.", "Oui.",
     "Je fais confiance au médecin.", "Nazali na confiance na monganga.",
@@ -86,7 +87,9 @@ class Timeline:
 
     def add(self, channel, pcm):
         track = self.tracks[channel]
-        offset = max(len(track), round((time.monotonic() - self.start) * RATE))
+        offset = round((time.monotonic() - self.start) * RATE)
+        if offset - len(track) < RATE * JOIN_SECONDS:
+            offset = len(track)  # Late by scheduling only: a gap here would be heard as a click.
         track.extend(array("h", [0]) * (offset - len(track)))
         track.frombytes(pcm)
 
@@ -101,6 +104,19 @@ class Timeline:
         return round(n / RATE, 2)
 
 
+class Pacer:
+    """Sleep to a schedule, so small delays do not add up over a long sentence."""
+    def __init__(self):
+        self.due = 0.0
+
+    async def wait(self, seconds):
+        now = time.monotonic()
+        if now - self.due > JOIN_SECONDS:
+            self.due = now
+        self.due += seconds
+        await asyncio.sleep(max(0, self.due - now))
+
+
 class RecordingOutput(BaseOutputTransport):
     """Use Pipecat's actual media sender/interrupt clearing; pace PCM as playback."""
     def __init__(self, timeline):
@@ -108,6 +124,7 @@ class RecordingOutput(BaseOutputTransport):
         self.timeline = timeline
         self.interruptions = []
         self.latest_audio_ms = None
+        self.pacer = Pacer()
 
     async def start(self, frame):
         await super().start(frame)
@@ -116,7 +133,7 @@ class RecordingOutput(BaseOutputTransport):
     async def write_audio_frame(self, frame):
         self.latest_audio_ms = self.timeline.ms()
         self.timeline.add(1, frame.audio)
-        await asyncio.sleep(len(frame.audio) / (RATE * 2))
+        await self.pacer.wait(len(frame.audio) / (RATE * 2))
         return True
 
     async def process_frame(self, frame, direction):
@@ -190,15 +207,16 @@ def snapshot(state):
 
 async def inject(task, timeline, pcm, silence_seconds=2):
     # Inject audio, not fake VAD/transcript/interruption frames.
+    pacer = Pacer()
     for offset in range(0, len(pcm), CHUNK):
         chunk = pcm[offset:offset + CHUNK].ljust(CHUNK, b"\0")
         timeline.add(0, chunk)
         await task.queue_frames([InputAudioRawFrame(chunk, RATE, 1)])
-        await asyncio.sleep(.02)
+        await pacer.wait(.02)
     # Silence allows the actual VAD and STT endpointer to finalize speech.
     for _ in range(int(silence_seconds / .02)):
         await task.queue_frames([InputAudioRawFrame(bytes(CHUNK), RATE, 1)])
-        await asyncio.sleep(.02)
+        await pacer.wait(.02)
 
 
 async def run_call(http, scenario, clips, output):

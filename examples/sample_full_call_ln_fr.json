@@ -1,0 +1,1334 @@
+{
+  "id": "7525c2a1-eb40-437d-8244-61795b5df813",
+  "language": "ln",
+  "started_at": "2026-12-24T04:23:25.000488+00:00",
+  "ended_at": "2026-12-24T04:27:45.343583+00:00",
+  "status": "completed",
+  "phase": "closed",
+  "consent": true,
+  "eligible": true,
+  "objectives": {
+    "perceptions": {
+      "status": "covered",
+      "answers": 3,
+      "closed_by": "probe_limit",
+      "evidence": [
+        {
+          "transcript_index": 7,
+          "quote": "Mbala mosusu bavaksa ezali malamu mpo nabana."
+        }
+      ]
+    },
+    "experiences": {
+      "status": "covered",
+      "answers": 1,
+      "closed_by": "llm",
+      "evidence": [
+        {
+          "transcript_index": 7,
+          "quote": "Akutana kina fièvre, makasi nsima yakutobolo."
+        },
+        {
+          "transcript_index": 17,
+          "quote": "yango wana mama, na mobali a bangam penza."
+        }
+      ]
+    },
+    "trust": {
+      "status": "covered",
+      "answers": 1,
+      "closed_by": "llm",
+      "evidence": [
+        {
+          "transcript_index": 13,
+          "quote": "Mbalam ingi nabunzaka na mama, namobali nangai. Ka- sisi soki ezali nali kambo ya makasi. Nakene kolobela ndeko nangai ya mwasi oyo ayebaka mwalingala malamu."
+        },
+        {
+          "transcript_index": 15,
+          "quote": "Ayebaka kotimola malamu mwa makambo ya bahopito. Mpe alobaka mwa lingala ya pete tempo, nakoyoka bangoma lamo."
+        }
+      ]
+    },
+    "barriers": {
+      "status": "covered",
+      "answers": 3,
+      "closed_by": "probe_limit",
+      "evidence": [
+        {
+          "transcript_index": 9,
+          "quote": "Kunan a clinique, bas infirmière bas salakam mingin a français, wanam pe zali mwa likambo."
+        },
+        {
+          "transcript_index": 11,
+          "quote": "Eza pasika si to tele maka kaka, poya koyoka bango malamute. Mpeba taxi bus mibale ezali mokote."
+        }
+      ]
+    }
+  },
+  "active_objective": "barriers",
+  "summary": "",
+  "summary_through": 0,
+  "transcript": [
+    {
+      "role": "assistant",
+      "text": "Mbote, matondi na yo. Nazali motuna ya mayele ya kosala na ordinatɛrɛ, mpo na koyeba makanisi na yo na ntina ya mangwele. Tokobomba biyano na yo. Okoki koleka motuna to kotika ntango nyonso. Ondimi kosangana mpe ete tobomba biyano na yo?",
+      "at": "2026-12-24T04:23:25.436042+00:00",
+      "delivery": "completed",
+      "language": "ln",
+      "prompt_id": "greeting"
+    },
+    {
+      "role": "user",
+      "text": "[consent: yes]",
+      "at": "2026-12-24T04:23:51.141410+00:00"
+    },
+    {
+      "role": "assistant",
+      "text": "Matondi. Ozali na mbula zomi na mwambe to koleka?",
+      "at": "2026-12-24T04:23:51.141429+00:00",
+      "delivery": "completed",
+      "language": "ln",
+      "prompt_id": "age"
+    },
+    {
+      "role": "assistant",
+      "text": "Mpo na koyeba malamu, ozali na mbula 18 to koleka? Lobá ɛɛ to te.",
+      "at": "2026-12-24T04:24:01.527656+00:00",
+      "delivery": "completed",
+      "language": "ln",
+      "prompt_id": "age_clarify"
+    },
+    {
+      "role": "assistant",
+      "text": "Mpo na koyeba malamu, ozali na mbula 18 to koleka? Lobá ɛɛ to te.",
+      "at": "2026-12-24T04:24:25.240612+00:00",
+      "delivery": "completed",
+      "language": "ln",
+      "prompt_id": "age_clarify"
+    },
+    {
+      "role": "user",
+      "text": "[18+: yes]",
+      "at": "2026-12-24T04:24:34.995746+00:00"
+    },
+    {
+      "role": "assistant",
+      "text": "Okanisaka nini ntango oyoki balobeli mangwele, to ba vaccins?",
+      "at": "2026-12-24T04:24:34.995768+00:00",
+      "delivery": "completed",
+      "language": "ln",
+      "prompt_id": "perceptions"
+    },
+    {
+      "role": "user",
+      "text": "Mbala mosusu bavaksa ezali malamu mpo nabana. Kasi epa enabisomama namo bali nangayi azali. Nandege naye? M- Npo namo anayavoisan. Akutana kina fièvre, makasi nsima yakutobolo.",
+      "at": "2026-12-24T04:24:59.163024+00:00",
+      "languages": [
+        "ln"
+      ],
+      "recognition_confidence": null,
+      "provider_languages": [],
+      "gloss_en": "Sometimes vaccines are good for children. But on our side, my husband... How is he? Because of what he saw. He encountered a high fever after the injection."
+    },
+    {
+      "role": "assistant",
+      "text": "Pasi ya makasi nsima ya kozwa mangwele. Nini esalemaki sika mpo na voisin wana?",
+      "at": "2026-12-24T04:24:59.168572+00:00",
+      "delivery": "interrupted",
+      "language": "ln",
+      "prompt_id": "llm:experiences",
+      "prompt_source": "llm",
+      "gloss_en": "High fever after getting the vaccine. What happened next to that neighbor?"
+    },
+    {
+      "role": "user",
+      "text": "Attends. N'oublie pas que Kunan a clinique, bas infirmière bas salakam mingin a français, wanam pe zali mwa likambo.",
+      "at": "2026-12-24T04:25:12.776154+00:00",
+      "languages": [
+        "fr"
+      ],
+      "recognition_confidence": null,
+      "provider_languages": [],
+      "gloss_en": "Wait. Do not forget that over there at the clinic, the nurses mostly work in French, and that is also a bit of an issue."
+    },
+    {
+      "role": "assistant",
+      "text": "Ndenge nini ndakisa ya kofandisa na monoko ya Français na clinique esalaka ete ezala mpasi mpo na bato?",
+      "at": "2026-12-24T04:25:12.779599+00:00",
+      "delivery": "completed",
+      "language": "ln",
+      "prompt_id": "llm:barriers",
+      "prompt_source": "llm",
+      "gloss_en": "How does speaking French at the clinic make things difficult for people?"
+    },
+    {
+      "role": "user",
+      "text": "Eza pasika si to tele maka kaka, poya koyoka bango malamute. Mpeba taxi bus mibale ezali mokote.",
+      "at": "2026-12-24T04:25:33.654972+00:00",
+      "languages": [],
+      "recognition_confidence": null,
+      "provider_languages": [],
+      "gloss_en": "It is difficult when we just stand there, because we do not understand them well. And taking two taxi buses is not easy."
+    },
+    {
+      "role": "assistant",
+      "text": "Kotambola na ba taxi bus mibale mpo na kokenda kuna... You menxionaki maloba ya français. Soki ozali na motuna mpo na mangwele, banani oyoyelaka makanisi?",
+      "at": "2026-12-24T04:25:33.659776+00:00",
+      "delivery": "completed",
+      "language": "ln",
+      "prompt_id": "llm:trust",
+      "prompt_source": "llm",
+      "gloss_en": "Taking two taxi buses to get there... You mentioned the French language earlier. If you have questions about vaccines, who do you listen to?"
+    },
+    {
+      "role": "user",
+      "text": "Mbalam ingi nabunzaka na mama, namobali nangai. Ka- sisi soki ezali nali kambo ya makasi. Nakene kolobela ndeko nangai ya mwasi oyo ayebaka mwalingala malamu.",
+      "at": "2026-12-24T04:26:03.964844+00:00",
+      "languages": [],
+      "recognition_confidence": null,
+      "provider_languages": [],
+      "gloss_en": "Often I talk with my mother-in-law, or my husband. But if it is a serious matter, I go talk to my sister-in-law who knows good Lingala."
+    },
+    {
+      "role": "assistant",
+      "text": "Ndeko na yo ya mwasi asalisaka yo ndenge nini soki ezali likambo ya makasi ya santé?",
+      "at": "2026-12-24T04:26:03.970029+00:00",
+      "delivery": "completed",
+      "language": "ln",
+      "prompt_id": "llm:perceptions",
+      "prompt_source": "llm",
+      "gloss_en": "How does your sister help you when it comes to a serious health issue?"
+    },
+    {
+      "role": "user",
+      "text": "Ayebaka kotimola malamu mwa makambo ya bahopito. Mpe alobaka mwa lingala ya pete tempo, nakoyoka bangoma lamo.",
+      "at": "2026-12-24T04:26:23.463284+00:00",
+      "languages": [],
+      "recognition_confidence": null,
+      "provider_languages": [],
+      "gloss_en": "She knows how to explain hospital matters well. And she speaks simple Lingala so that I can understand them well."
+    },
+    {
+      "role": "assistant",
+      "text": "Esalisaka mpenza kozala na moto asekoli yo malamu. Mpo na mangwele mpenza, omonaka yango ndenge nini mpo na mikóló?",
+      "at": "2026-12-24T04:26:23.468010+00:00",
+      "delivery": "completed",
+      "language": "ln",
+      "prompt_id": "llm:perceptions",
+      "prompt_source": "llm",
+      "gloss_en": "It really helps to have someone explain things clearly to you. Regarding vaccines specifically, how do you view them for adults?"
+    },
+    {
+      "role": "user",
+      "text": "Eh, pona bana. Bazana nzoto kolongono. Asi, yango wana mama, na mobali a bangam penza.",
+      "at": "2026-12-24T04:26:44.927631+00:00",
+      "languages": [],
+      "recognition_confidence": null,
+      "provider_languages": [],
+      "gloss_en": "Eh, for the children. They are healthy. But that is why my husband is really scared."
+    },
+    {
+      "role": "assistant",
+      "text": "Kotambola na bus ezali mpasi, pe balobaka français. Nini mosusu esalaka ete kokenda kozwa mangwele ezala mpasi?",
+      "at": "2026-12-24T04:26:44.931259+00:00",
+      "delivery": "completed",
+      "language": "ln",
+      "prompt_id": "llm:barriers",
+      "prompt_source": "llm",
+      "gloss_en": "Traveling by bus is hard, and they speak French. What else makes going to get a vaccine difficult?"
+    },
+    {
+      "role": "user",
+      "text": "Temps is angaka te.",
+      "at": "2026-12-24T04:27:03.864975+00:00",
+      "languages": [
+        "ln"
+      ],
+      "recognition_confidence": null,
+      "provider_languages": [],
+      "gloss_en": "There is no time."
+    },
+    {
+      "role": "assistant",
+      "text": "Likambo ya ntango... Ndenge nini ozangi ntango ekosala ete kozwa mangwele ezala mpasi?",
+      "at": "2026-12-24T04:27:03.867689+00:00",
+      "delivery": "completed",
+      "language": "ln",
+      "prompt_id": "llm:barriers",
+      "prompt_source": "llm",
+      "gloss_en": "The issue of time... How does lacking time make getting vaccines difficult?"
+    },
+    {
+      "role": "user",
+      "text": "Temps is amokempenza. Na key na marche tongo-tongo. Na- Mh. ...van dit kuna ti na pokwa. Soki na kendé na clinique na kozwa retarde na mon bongo na ngai.",
+      "at": "2026-12-24T04:27:25.609441+00:00",
+      "languages": [
+        "ln"
+      ],
+      "recognition_confidence": null,
+      "provider_languages": [],
+      "gloss_en": "Time is really short. I go to the market early morning. I stay there until evening. If I go to the clinic, I will be delayed and lose my money."
+    },
+    {
+      "role": "assistant",
+      "text": "Liboso tosilisa, ezali na likambo mosusu olingi kobakisa na ntina ya mangwele?",
+      "at": "2026-12-24T04:27:25.615457+00:00",
+      "delivery": "completed",
+      "language": "ln",
+      "prompt_id": "wrapup"
+    },
+    {
+      "role": "user",
+      "text": "Te, kaka na lobaka, mama na mobali, abanga mingi, po ya ba fievre. Kaka- ...si biso to lingaka, kaka ba na bazala na sente malamu.",
+      "at": "2026-12-24T04:27:45.337561+00:00",
+      "languages": [
+        "ln"
+      ],
+      "recognition_confidence": null,
+      "provider_languages": [],
+      "gloss_en": "No, as I said, my husband is very scared because of the fevers. But we just want the children to be in good health."
+    },
+    {
+      "role": "assistant",
+      "text": "Matondi mingi mpo okaboli makanisi na yo. Matondi mpo na ntango na yo. Tikala malamu.",
+      "at": "2026-12-24T04:27:45.343597+00:00",
+      "delivery": "completed",
+      "language": "ln",
+      "prompt_id": "close"
+    }
+  ],
+  "answers": [
+    {
+      "objective": "perceptions",
+      "kind": "answer",
+      "text": "Mbala mosusu bavaksa ezali malamu mpo nabana. Kasi epa enabisomama namo bali nangayi azali. Nandege naye? M- Npo namo anayavoisan. Akutana kina fièvre, makasi nsima yakutobolo.",
+      "themes": [],
+      "evidence_index": 7,
+      "languages": [
+        "ln"
+      ]
+    },
+    {
+      "objective": "experiences",
+      "kind": "answer",
+      "text": "Attends. N'oublie pas que Kunan a clinique, bas infirmière bas salakam mingin a français, wanam pe zali mwa likambo.",
+      "themes": [
+        "access"
+      ],
+      "evidence_index": 9,
+      "languages": [
+        "fr"
+      ]
+    },
+    {
+      "objective": "barriers",
+      "kind": "answer",
+      "text": "Eza pasika si to tele maka kaka, poya koyoka bango malamute. Mpeba taxi bus mibale ezali mokote.",
+      "themes": [],
+      "evidence_index": 11,
+      "languages": []
+    },
+    {
+      "objective": "trust",
+      "kind": "answer",
+      "text": "Mbalam ingi nabunzaka na mama, namobali nangai. Ka- sisi soki ezali nali kambo ya makasi. Nakene kolobela ndeko nangai ya mwasi oyo ayebaka mwalingala malamu.",
+      "themes": [
+        "experience"
+      ],
+      "evidence_index": 13,
+      "languages": []
+    },
+    {
+      "objective": "perceptions",
+      "kind": "followup",
+      "text": "Ayebaka kotimola malamu mwa makambo ya bahopito. Mpe alobaka mwa lingala ya pete tempo, nakoyoka bangoma lamo.",
+      "themes": [],
+      "evidence_index": 15,
+      "languages": []
+    },
+    {
+      "objective": "perceptions",
+      "kind": "followup",
+      "text": "Eh, pona bana. Bazana nzoto kolongono. Asi, yango wana mama, na mobali a bangam penza.",
+      "themes": [],
+      "evidence_index": 17,
+      "languages": []
+    },
+    {
+      "objective": "barriers",
+      "kind": "followup",
+      "text": "Temps is angaka te.",
+      "themes": [],
+      "evidence_index": 19,
+      "languages": [
+        "ln"
+      ]
+    },
+    {
+      "objective": "barriers",
+      "kind": "followup",
+      "text": "Temps is amokempenza. Na key na marche tongo-tongo. Na- Mh. ...van dit kuna ti na pokwa. Soki na kendé na clinique na kozwa retarde na mon bongo na ngai.",
+      "themes": [
+        "access"
+      ],
+      "evidence_index": 21,
+      "languages": [
+        "ln"
+      ]
+    },
+    {
+      "objective": "closing",
+      "kind": "answer",
+      "text": "Te, kaka na lobaka, mama na mobali, abanga mingi, po ya ba fievre. Kaka- ...si biso to lingaka, kaka ba na bazala na sente malamu.",
+      "themes": [],
+      "evidence_index": 23,
+      "languages": [
+        "ln"
+      ]
+    }
+  ],
+  "analysis": {
+    "provider": "gemini",
+    "model": "gemini-3.6-flash",
+    "status": "completed",
+    "summary_en": "The participant discusses challenges with childhood vaccinations and healthcare access. Her husband is afraid of vaccines because their child developed a severe fever following a previous injection. Language barriers also pose a significant obstacle, as nurses at the clinic mostly speak French, making communication difficult. To overcome this, the participant consults her sister-in-law, who explains medical matters in simpler Lingala. Additionally, clinic visits conflict with her work selling at the market from morning until evening, as attending the clinic results in lost income. Despite these hurdles and her husband's anxieties, they still desire good health for their children.",
+    "findings": [
+      {
+        "theme": "vaccine_side_effects",
+        "finding_en": "The participant's husband is fearful of child vaccinations due to past severe fevers after injections.",
+        "quotes": [
+          {
+            "transcript_index": 7,
+            "quote": "Akutana kina fièvre, makasi nsima yakutobolo."
+          },
+          {
+            "transcript_index": 23,
+            "quote": "mama na mobali, abanga mingi, po ya ba fievre."
+          }
+        ]
+      },
+      {
+        "theme": "language_barrier",
+        "finding_en": "Communication at the clinic is difficult because nurses primarily speak French.",
+        "quotes": [
+          {
+            "transcript_index": 9,
+            "quote": "Kunan a clinique, bas infirmière bas salakam mingin a français, wanam pe zali mwa likambo."
+          },
+          {
+            "transcript_index": 11,
+            "quote": "Eza pasika si to tele maka kaka, poya koyoka bango malamute."
+          }
+        ]
+      },
+      {
+        "theme": "informal_support_networks",
+        "finding_en": "The participant relies on her sister-in-law to translate and explain medical information in accessible Lingala.",
+        "quotes": [
+          {
+            "transcript_index": 13,
+            "quote": "Nakene kolobela ndeko nangai ya mwasi oyo ayebaka mwalingala malamu."
+          },
+          {
+            "transcript_index": 15,
+            "quote": "Ayebaka kotimola malamu mwa makambo ya bahopito. Mpe alobaka mwa lingala ya pete tempo, nakoyoka bangoma lamo."
+          }
+        ]
+      },
+      {
+        "theme": "opportunity_cost_and_livelihood",
+        "finding_en": "Attending the clinic takes away time from working at the market, causing direct financial losses.",
+        "quotes": [
+          {
+            "transcript_index": 21,
+            "quote": "Na key na marche tongo-tongo. Na- Mh. ...van dit kuna ti na pokwa. Soki na kendé na clinique na kozwa retarde na mon bongo na ngai."
+          }
+        ]
+      },
+      {
+        "theme": "desire_for_child_health",
+        "finding_en": "The underlying motivation for navigating these challenges is ensuring the children remain healthy.",
+        "quotes": [
+          {
+            "transcript_index": 23,
+            "quote": "si biso to lingaka, kaka ba na bazala na sente malamu."
+          }
+        ]
+      }
+    ],
+    "dropped_quotes": 0,
+    "note": "Model-generated; every quote was checked against the transcript, the wording of findings and glosses was not.",
+    "latency_ms": 6816.57
+  },
+  "latency": [
+    {
+      "at": "2026-12-24T04:23:25.436572+00:00",
+      "kind": "provider",
+      "metric": "TTFBMetricsData",
+      "processor": "ContextualScribeSTTService#0",
+      "model": null,
+      "value_ms": 0.0
+    },
+    {
+      "at": "2026-12-24T04:23:25.436585+00:00",
+      "kind": "provider",
+      "metric": "ProcessingMetricsData",
+      "processor": "ContextualScribeSTTService#0",
+      "model": null,
+      "value_ms": 0.0
+    },
+    {
+      "at": "2026-12-24T04:23:25.436591+00:00",
+      "kind": "provider",
+      "metric": "TTFBMetricsData",
+      "processor": "ElevenLabsHttpTTSService#0",
+      "model": null,
+      "value_ms": 0.0
+    },
+    {
+      "at": "2026-12-24T04:23:25.436598+00:00",
+      "kind": "provider",
+      "metric": "ProcessingMetricsData",
+      "processor": "ElevenLabsHttpTTSService#0",
+      "model": null,
+      "value_ms": 0.0
+    },
+    {
+      "at": "2026-12-24T04:23:27.193729+00:00",
+      "kind": "provider",
+      "metric": "TTFBMetricsData",
+      "processor": "ElevenLabsHttpTTSService#0",
+      "model": "eleven_v3",
+      "value_ms": 1753.18
+    },
+    {
+      "at": "2026-12-24T04:23:31.474958+00:00",
+      "kind": "provider",
+      "metric": "ProcessingMetricsData",
+      "processor": "ElevenLabsHttpTTSService#0",
+      "model": "eleven_v3",
+      "value_ms": 6034.37
+    },
+    {
+      "at": "2026-12-24T04:23:50.876911+00:00",
+      "kind": "provider",
+      "metric": "TTFBMetricsData",
+      "processor": "ContextualScribeSTTService#0",
+      "model": "scribe_v2_realtime",
+      "value_ms": 798.44
+    },
+    {
+      "at": "2026-12-24T04:23:50.878507+00:00",
+      "kind": "provider",
+      "metric": "ProcessingMetricsData",
+      "processor": "ContextualScribeSTTService#0",
+      "model": "scribe_v2_realtime",
+      "value_ms": 1557.13
+    },
+    {
+      "at": "2026-12-24T04:23:51.141446+00:00",
+      "kind": "turn",
+      "assistant_index": 2,
+      "vad_stop_to_turn_ms": 849.18,
+      "policy_ms": 13.88,
+      "turn_to_first_audio_ms": 1348.19,
+      "vad_stop_to_first_audio_ms": 2197.37,
+      "interrupted": false,
+      "quiet_required_s": 1.4
+    },
+    {
+      "at": "2026-12-24T04:23:52.471587+00:00",
+      "kind": "provider",
+      "metric": "TTFBMetricsData",
+      "processor": "ElevenLabsHttpTTSService#0",
+      "model": "eleven_v3",
+      "value_ms": 773.57
+    },
+    {
+      "at": "2026-12-24T04:23:53.450848+00:00",
+      "kind": "provider",
+      "metric": "ProcessingMetricsData",
+      "processor": "ElevenLabsHttpTTSService#0",
+      "model": "eleven_v3",
+      "value_ms": 1753.17
+    },
+    {
+      "at": "2026-12-24T04:23:58.766853+00:00",
+      "kind": "provider",
+      "metric": "ProcessingMetricsData",
+      "processor": "ContextualScribeSTTService#0",
+      "model": "scribe_v2_realtime",
+      "value_ms": 620.48
+    },
+    {
+      "at": "2026-12-24T04:24:01.517293+00:00",
+      "kind": "provider",
+      "metric": "TTFBMetricsData",
+      "processor": "ContextualScribeSTTService#0",
+      "model": "scribe_v2_realtime",
+      "value_ms": 831.49
+    },
+    {
+      "at": "2026-12-24T04:24:01.527672+00:00",
+      "kind": "turn",
+      "assistant_index": 3,
+      "vad_stop_to_turn_ms": 636.96,
+      "policy_ms": 5.13,
+      "turn_to_first_audio_ms": 1508.05,
+      "vad_stop_to_first_audio_ms": 2145.01,
+      "interrupted": false,
+      "quiet_required_s": 1.4
+    },
+    {
+      "at": "2026-12-24T04:24:03.026204+00:00",
+      "kind": "provider",
+      "metric": "TTFBMetricsData",
+      "processor": "ElevenLabsHttpTTSService#0",
+      "model": "eleven_v3",
+      "value_ms": 726.15
+    },
+    {
+      "at": "2026-12-24T04:24:04.552013+00:00",
+      "kind": "provider",
+      "metric": "ProcessingMetricsData",
+      "processor": "ElevenLabsHttpTTSService#0",
+      "model": "eleven_v3",
+      "value_ms": 2252.28
+    },
+    {
+      "at": "2026-12-24T04:24:25.992838+00:00",
+      "kind": "provider",
+      "metric": "TTFBMetricsData",
+      "processor": "ElevenLabsHttpTTSService#0",
+      "model": "eleven_v3",
+      "value_ms": 746.87
+    },
+    {
+      "at": "2026-12-24T04:24:27.324298+00:00",
+      "kind": "provider",
+      "metric": "ProcessingMetricsData",
+      "processor": "ElevenLabsHttpTTSService#0",
+      "model": "eleven_v3",
+      "value_ms": 2078.58
+    },
+    {
+      "at": "2026-12-24T04:24:34.628809+00:00",
+      "kind": "provider",
+      "metric": "ProcessingMetricsData",
+      "processor": "ContextualScribeSTTService#0",
+      "model": "scribe_v2_realtime",
+      "value_ms": 553.09
+    },
+    {
+      "at": "2026-12-24T04:24:34.986803+00:00",
+      "kind": "provider",
+      "metric": "TTFBMetricsData",
+      "processor": "ContextualScribeSTTService#0",
+      "model": "scribe_v2_realtime",
+      "value_ms": 810.98
+    },
+    {
+      "at": "2026-12-24T04:24:34.995778+00:00",
+      "kind": "turn",
+      "assistant_index": 6,
+      "vad_stop_to_turn_ms": 616.33,
+      "policy_ms": 3.87,
+      "turn_to_first_audio_ms": 1393.99,
+      "vad_stop_to_first_audio_ms": 2010.32,
+      "interrupted": false,
+      "quiet_required_s": 1.4
+    },
+    {
+      "at": "2026-12-24T04:24:36.381092+00:00",
+      "kind": "provider",
+      "metric": "TTFBMetricsData",
+      "processor": "ElevenLabsHttpTTSService#0",
+      "model": "eleven_v3",
+      "value_ms": 582.3
+    },
+    {
+      "at": "2026-12-24T04:24:37.414947+00:00",
+      "kind": "provider",
+      "metric": "ProcessingMetricsData",
+      "processor": "ElevenLabsHttpTTSService#0",
+      "model": "eleven_v3",
+      "value_ms": 1616.45
+    },
+    {
+      "at": "2026-12-24T04:24:43.841243+00:00",
+      "kind": "provider",
+      "metric": "ProcessingMetricsData",
+      "processor": "ContextualScribeSTTService#0",
+      "model": "scribe_v2_realtime",
+      "value_ms": 756.09
+    },
+    {
+      "at": "2026-12-24T04:24:47.839942+00:00",
+      "kind": "provider",
+      "metric": "ProcessingMetricsData",
+      "processor": "ContextualScribeSTTService#0",
+      "model": "scribe_v2_realtime",
+      "value_ms": 94.74
+    },
+    {
+      "at": "2026-12-24T04:24:47.844789+00:00",
+      "kind": "provider",
+      "metric": "TTFBMetricsData",
+      "processor": "ContextualScribeSTTService#0",
+      "model": "scribe_v2_realtime",
+      "value_ms": 816.02
+    },
+    {
+      "at": "2026-12-24T04:24:53.357121+00:00",
+      "kind": "provider",
+      "metric": "ProcessingMetricsData",
+      "processor": "ContextualScribeSTTService#0",
+      "model": "scribe_v2_realtime",
+      "value_ms": 90.92
+    },
+    {
+      "at": "2026-12-24T04:24:53.361966+00:00",
+      "kind": "provider",
+      "metric": "TTFBMetricsData",
+      "processor": "ContextualScribeSTTService#0",
+      "model": "scribe_v2_realtime",
+      "value_ms": 853.06
+    },
+    {
+      "at": "2026-12-24T04:24:58.951339+00:00",
+      "kind": "provider",
+      "metric": "TTFBMetricsData",
+      "processor": "ContextualScribeSTTService#0",
+      "model": "scribe_v2_realtime",
+      "value_ms": 847.52
+    },
+    {
+      "at": "2026-12-24T04:24:59.168582+00:00",
+      "kind": "turn",
+      "assistant_index": 8,
+      "vad_stop_to_turn_ms": null,
+      "policy_ms": 10.12,
+      "turn_to_first_audio_ms": 3000.83,
+      "vad_stop_to_first_audio_ms": 3855.62,
+      "interrupted": true,
+      "quiet_required_s": 1.4,
+      "llm": {
+        "provider": "gemini",
+        "model": "gemini-3.6-flash",
+        "status": "applied",
+        "generated": true,
+        "latency_ms": 2354.29,
+        "intent": "answer",
+        "covered": [],
+        "rejected_evidence": 0,
+        "kept_open": 2
+      }
+    },
+    {
+      "at": "2026-12-24T04:25:02.154447+00:00",
+      "kind": "provider",
+      "metric": "TTFBMetricsData",
+      "processor": "ElevenLabsHttpTTSService#0",
+      "model": "eleven_v3",
+      "value_ms": 622.26
+    },
+    {
+      "at": "2026-12-24T04:25:03.546278+00:00",
+      "kind": "provider",
+      "metric": "ProcessingMetricsData",
+      "processor": "ElevenLabsHttpTTSService#0",
+      "model": "eleven_v3",
+      "value_ms": 2014.41
+    },
+    {
+      "at": "2026-12-24T04:25:05.658832+00:00",
+      "kind": "provider",
+      "metric": "TTFBMetricsData",
+      "processor": "ContextualScribeSTTService#0",
+      "model": "scribe_v2_realtime",
+      "value_ms": 757.6
+    },
+    {
+      "at": "2026-12-24T04:25:05.660963+00:00",
+      "kind": "provider",
+      "metric": "ProcessingMetricsData",
+      "processor": "ContextualScribeSTTService#0",
+      "model": "scribe_v2_realtime",
+      "value_ms": 158.5
+    },
+    {
+      "at": "2026-12-24T04:25:12.767961+00:00",
+      "kind": "provider",
+      "metric": "TTFBMetricsData",
+      "processor": "ContextualScribeSTTService#0",
+      "model": "scribe_v2_realtime",
+      "value_ms": 826.65
+    },
+    {
+      "at": "2026-12-24T04:25:12.779606+00:00",
+      "kind": "turn",
+      "assistant_index": 10,
+      "vad_stop_to_turn_ms": 632.39,
+      "policy_ms": 6.01,
+      "turn_to_first_audio_ms": 2500.8,
+      "vad_stop_to_first_audio_ms": 3133.19,
+      "interrupted": false,
+      "quiet_required_s": 1.4,
+      "llm": {
+        "provider": "gemini",
+        "model": "gemini-3.6-flash",
+        "status": "applied",
+        "generated": true,
+        "latency_ms": 1749.18,
+        "intent": "answer",
+        "covered": [],
+        "rejected_evidence": 0,
+        "kept_open": 1
+      }
+    },
+    {
+      "at": "2026-12-24T04:25:15.268596+00:00",
+      "kind": "provider",
+      "metric": "TTFBMetricsData",
+      "processor": "ElevenLabsHttpTTSService#0",
+      "model": "eleven_v3",
+      "value_ms": 729.89
+    },
+    {
+      "at": "2026-12-24T04:25:17.343444+00:00",
+      "kind": "provider",
+      "metric": "ProcessingMetricsData",
+      "processor": "ElevenLabsHttpTTSService#0",
+      "model": "eleven_v3",
+      "value_ms": 2805.04
+    },
+    {
+      "at": "2026-12-24T04:25:26.365998+00:00",
+      "kind": "provider",
+      "metric": "ProcessingMetricsData",
+      "processor": "ContextualScribeSTTService#0",
+      "model": "scribe_v2_realtime",
+      "value_ms": 1013.27
+    },
+    {
+      "at": "2026-12-24T04:25:30.142061+00:00",
+      "kind": "provider",
+      "metric": "ProcessingMetricsData",
+      "processor": "ContextualScribeSTTService#0",
+      "model": "scribe_v2_realtime",
+      "value_ms": 210.5
+    },
+    {
+      "at": "2026-12-24T04:25:30.147985+00:00",
+      "kind": "provider",
+      "metric": "TTFBMetricsData",
+      "processor": "ContextualScribeSTTService#0",
+      "model": "scribe_v2_realtime",
+      "value_ms": 810.85
+    },
+    {
+      "at": "2026-12-24T04:25:33.444972+00:00",
+      "kind": "provider",
+      "metric": "TTFBMetricsData",
+      "processor": "ContextualScribeSTTService#0",
+      "model": "scribe_v2_realtime",
+      "value_ms": 813.27
+    },
+    {
+      "at": "2026-12-24T04:25:33.659784+00:00",
+      "kind": "turn",
+      "assistant_index": 12,
+      "vad_stop_to_turn_ms": null,
+      "policy_ms": 8.46,
+      "turn_to_first_audio_ms": 2877.95,
+      "vad_stop_to_first_audio_ms": 3697.66,
+      "interrupted": false,
+      "quiet_required_s": 1.4,
+      "llm": {
+        "provider": "gemini",
+        "model": "gemini-3.6-flash",
+        "status": "applied",
+        "generated": true,
+        "latency_ms": 1940.43,
+        "intent": "answer",
+        "covered": [],
+        "rejected_evidence": 0,
+        "kept_open": 1
+      }
+    },
+    {
+      "at": "2026-12-24T04:25:36.523412+00:00",
+      "kind": "provider",
+      "metric": "TTFBMetricsData",
+      "processor": "ElevenLabsHttpTTSService#0",
+      "model": "eleven_v3",
+      "value_ms": 912.78
+    },
+    {
+      "at": "2026-12-24T04:25:39.489813+00:00",
+      "kind": "provider",
+      "metric": "ProcessingMetricsData",
+      "processor": "ElevenLabsHttpTTSService#0",
+      "model": "eleven_v3",
+      "value_ms": 3879.44
+    },
+    {
+      "at": "2026-12-24T04:25:50.890866+00:00",
+      "kind": "provider",
+      "metric": "ProcessingMetricsData",
+      "processor": "ContextualScribeSTTService#0",
+      "model": "scribe_v2_realtime",
+      "value_ms": 868.19
+    },
+    {
+      "at": "2026-12-24T04:25:54.009321+00:00",
+      "kind": "provider",
+      "metric": "ProcessingMetricsData",
+      "processor": "ContextualScribeSTTService#0",
+      "model": "scribe_v2_realtime",
+      "value_ms": 247.8
+    },
+    {
+      "at": "2026-12-24T04:25:54.014904+00:00",
+      "kind": "provider",
+      "metric": "TTFBMetricsData",
+      "processor": "ContextualScribeSTTService#0",
+      "model": "scribe_v2_realtime",
+      "value_ms": 827.1
+    },
+    {
+      "at": "2026-12-24T04:25:57.383119+00:00",
+      "kind": "provider",
+      "metric": "ProcessingMetricsData",
+      "processor": "ContextualScribeSTTService#0",
+      "model": "scribe_v2_realtime",
+      "value_ms": 117.66
+    },
+    {
+      "at": "2026-12-24T04:25:57.388622+00:00",
+      "kind": "provider",
+      "metric": "TTFBMetricsData",
+      "processor": "ContextualScribeSTTService#0",
+      "model": "scribe_v2_realtime",
+      "value_ms": 839.95
+    },
+    {
+      "at": "2026-12-24T04:26:03.752868+00:00",
+      "kind": "provider",
+      "metric": "TTFBMetricsData",
+      "processor": "ContextualScribeSTTService#0",
+      "model": "scribe_v2_realtime",
+      "value_ms": 811.74
+    },
+    {
+      "at": "2026-12-24T04:26:03.970037+00:00",
+      "kind": "turn",
+      "assistant_index": 14,
+      "vad_stop_to_turn_ms": null,
+      "policy_ms": 9.81,
+      "turn_to_first_audio_ms": 3109.23,
+      "vad_stop_to_first_audio_ms": 3928.33,
+      "interrupted": false,
+      "quiet_required_s": 2.5,
+      "llm": {
+        "provider": "gemini",
+        "model": "gemini-3.6-flash",
+        "status": "applied",
+        "generated": true,
+        "latency_ms": 2364.86,
+        "intent": "answer",
+        "covered": [],
+        "rejected_evidence": 0,
+        "kept_open": 1
+      }
+    },
+    {
+      "at": "2026-12-24T04:26:07.062584+00:00",
+      "kind": "provider",
+      "metric": "TTFBMetricsData",
+      "processor": "ElevenLabsHttpTTSService#0",
+      "model": "eleven_v3",
+      "value_ms": 718.22
+    },
+    {
+      "at": "2026-12-24T04:26:08.490715+00:00",
+      "kind": "provider",
+      "metric": "ProcessingMetricsData",
+      "processor": "ElevenLabsHttpTTSService#0",
+      "model": "eleven_v3",
+      "value_ms": 2146.64
+    },
+    {
+      "at": "2026-12-24T04:26:15.427720+00:00",
+      "kind": "provider",
+      "metric": "ProcessingMetricsData",
+      "processor": "ContextualScribeSTTService#0",
+      "model": "scribe_v2_realtime",
+      "value_ms": 995.41
+    },
+    {
+      "at": "2026-12-24T04:26:18.394001+00:00",
+      "kind": "provider",
+      "metric": "ProcessingMetricsData",
+      "processor": "ContextualScribeSTTService#0",
+      "model": "scribe_v2_realtime",
+      "value_ms": 180.91
+    },
+    {
+      "at": "2026-12-24T04:26:18.399646+00:00",
+      "kind": "provider",
+      "metric": "TTFBMetricsData",
+      "processor": "ContextualScribeSTTService#0",
+      "model": "scribe_v2_realtime",
+      "value_ms": 841.29
+    },
+    {
+      "at": "2026-12-24T04:26:23.205010+00:00",
+      "kind": "provider",
+      "metric": "TTFBMetricsData",
+      "processor": "ContextualScribeSTTService#0",
+      "model": "scribe_v2_realtime",
+      "value_ms": 833.22
+    },
+    {
+      "at": "2026-12-24T04:26:23.468017+00:00",
+      "kind": "turn",
+      "assistant_index": 16,
+      "vad_stop_to_turn_ms": null,
+      "policy_ms": 8.89,
+      "turn_to_first_audio_ms": 3303.22,
+      "vad_stop_to_first_audio_ms": 4190.68,
+      "interrupted": false,
+      "quiet_required_s": 2.5,
+      "llm": {
+        "provider": "gemini",
+        "model": "gemini-3.6-flash",
+        "status": "applied",
+        "generated": true,
+        "latency_ms": 2552.47,
+        "intent": "answer",
+        "covered": [
+          "trust"
+        ],
+        "rejected_evidence": 0,
+        "kept_open": 0
+      }
+    },
+    {
+      "at": "2026-12-24T04:26:26.754800+00:00",
+      "kind": "provider",
+      "metric": "TTFBMetricsData",
+      "processor": "ElevenLabsHttpTTSService#0",
+      "model": "eleven_v3",
+      "value_ms": 722.44
+    },
+    {
+      "at": "2026-12-24T04:26:28.985970+00:00",
+      "kind": "provider",
+      "metric": "ProcessingMetricsData",
+      "processor": "ElevenLabsHttpTTSService#0",
+      "model": "eleven_v3",
+      "value_ms": 2953.9
+    },
+    {
+      "at": "2026-12-24T04:26:38.257187+00:00",
+      "kind": "provider",
+      "metric": "ProcessingMetricsData",
+      "processor": "ContextualScribeSTTService#0",
+      "model": "scribe_v2_realtime",
+      "value_ms": 861.19
+    },
+    {
+      "at": "2026-12-24T04:26:40.960410+00:00",
+      "kind": "provider",
+      "metric": "ProcessingMetricsData",
+      "processor": "ContextualScribeSTTService#0",
+      "model": "scribe_v2_realtime",
+      "value_ms": 226.08
+    },
+    {
+      "at": "2026-12-24T04:26:40.967617+00:00",
+      "kind": "provider",
+      "metric": "TTFBMetricsData",
+      "processor": "ContextualScribeSTTService#0",
+      "model": "scribe_v2_realtime",
+      "value_ms": 825.55
+    },
+    {
+      "at": "2026-12-24T04:26:44.720208+00:00",
+      "kind": "provider",
+      "metric": "TTFBMetricsData",
+      "processor": "ContextualScribeSTTService#0",
+      "model": "scribe_v2_realtime",
+      "value_ms": 846.63
+    },
+    {
+      "at": "2026-12-24T04:26:44.931268+00:00",
+      "kind": "turn",
+      "assistant_index": 18,
+      "vad_stop_to_turn_ms": null,
+      "policy_ms": 5.35,
+      "turn_to_first_audio_ms": 2827.08,
+      "vad_stop_to_first_audio_ms": 3679.49,
+      "interrupted": false,
+      "quiet_required_s": 1.4,
+      "llm": {
+        "provider": "gemini",
+        "model": "gemini-3.6-flash",
+        "status": "applied",
+        "generated": true,
+        "latency_ms": 1963.14,
+        "intent": "answer",
+        "covered": [
+          "experiences"
+        ],
+        "rejected_evidence": 0,
+        "kept_open": 0
+      }
+    },
+    {
+      "at": "2026-12-24T04:26:47.745740+00:00",
+      "kind": "provider",
+      "metric": "TTFBMetricsData",
+      "processor": "ElevenLabsHttpTTSService#0",
+      "model": "eleven_v3",
+      "value_ms": 838.65
+    },
+    {
+      "at": "2026-12-24T04:26:50.020331+00:00",
+      "kind": "provider",
+      "metric": "ProcessingMetricsData",
+      "processor": "ElevenLabsHttpTTSService#0",
+      "model": "eleven_v3",
+      "value_ms": 3113.54
+    },
+    {
+      "at": "2026-12-24T04:26:58.636218+00:00",
+      "kind": "provider",
+      "metric": "ProcessingMetricsData",
+      "processor": "ContextualScribeSTTService#0",
+      "model": "scribe_v2_realtime",
+      "value_ms": 862.05
+    },
+    {
+      "at": "2026-12-24T04:26:59.641404+00:00",
+      "kind": "provider",
+      "metric": "ProcessingMetricsData",
+      "processor": "ContextualScribeSTTService#0",
+      "model": "scribe_v2_realtime",
+      "value_ms": 228.32
+    },
+    {
+      "at": "2026-12-24T04:26:59.648507+00:00",
+      "kind": "provider",
+      "metric": "TTFBMetricsData",
+      "processor": "ContextualScribeSTTService#0",
+      "model": "scribe_v2_realtime",
+      "value_ms": 827.32
+    },
+    {
+      "at": "2026-12-24T04:27:03.867713+00:00",
+      "kind": "turn",
+      "assistant_index": 20,
+      "vad_stop_to_turn_ms": 568.31,
+      "policy_ms": 6.15,
+      "turn_to_first_audio_ms": 2402.04,
+      "vad_stop_to_first_audio_ms": 2970.35,
+      "interrupted": false,
+      "quiet_required_s": 1.4,
+      "llm": {
+        "provider": "gemini",
+        "model": "gemini-3.6-flash",
+        "status": "applied",
+        "generated": true,
+        "latency_ms": 1585.56,
+        "intent": "answer",
+        "covered": [],
+        "rejected_evidence": 0,
+        "kept_open": 0
+      }
+    },
+    {
+      "at": "2026-12-24T04:27:05.596246+00:00",
+      "kind": "provider",
+      "metric": "TTFBMetricsData",
+      "processor": "ContextualScribeSTTService#0",
+      "model": "scribe_v2_realtime",
+      "value_ms": -3452.27
+    },
+    {
+      "at": "2026-12-24T04:27:06.255724+00:00",
+      "kind": "provider",
+      "metric": "TTFBMetricsData",
+      "processor": "ElevenLabsHttpTTSService#0",
+      "model": "eleven_v3",
+      "value_ms": 787.68
+    },
+    {
+      "at": "2026-12-24T04:27:08.279037+00:00",
+      "kind": "provider",
+      "metric": "ProcessingMetricsData",
+      "processor": "ElevenLabsHttpTTSService#0",
+      "model": "eleven_v3",
+      "value_ms": 2811.28
+    },
+    {
+      "at": "2026-12-24T04:27:15.966611+00:00",
+      "kind": "provider",
+      "metric": "ProcessingMetricsData",
+      "processor": "ContextualScribeSTTService#0",
+      "model": "scribe_v2_realtime",
+      "value_ms": 961.44
+    },
+    {
+      "at": "2026-12-24T04:27:19.199574+00:00",
+      "kind": "provider",
+      "metric": "ProcessingMetricsData",
+      "processor": "ContextualScribeSTTService#0",
+      "model": "scribe_v2_realtime",
+      "value_ms": 215.6
+    },
+    {
+      "at": "2026-12-24T04:27:19.207317+00:00",
+      "kind": "provider",
+      "metric": "TTFBMetricsData",
+      "processor": "ContextualScribeSTTService#0",
+      "model": "scribe_v2_realtime",
+      "value_ms": 815.82
+    },
+    {
+      "at": "2026-12-24T04:27:25.395866+00:00",
+      "kind": "provider",
+      "metric": "TTFBMetricsData",
+      "processor": "ContextualScribeSTTService#0",
+      "model": "scribe_v2_realtime",
+      "value_ms": 831.53
+    },
+    {
+      "at": "2026-12-24T04:27:25.615467+00:00",
+      "kind": "turn",
+      "assistant_index": 22,
+      "vad_stop_to_turn_ms": null,
+      "policy_ms": 10.48,
+      "turn_to_first_audio_ms": 1320.04,
+      "vad_stop_to_first_audio_ms": 2160.88,
+      "interrupted": false,
+      "quiet_required_s": 1.4
+    },
+    {
+      "at": "2026-12-24T04:27:26.916265+00:00",
+      "kind": "provider",
+      "metric": "TTFBMetricsData",
+      "processor": "ElevenLabsHttpTTSService#0",
+      "model": "eleven_v3",
+      "value_ms": 742.76
+    },
+    {
+      "at": "2026-12-24T04:27:28.447147+00:00",
+      "kind": "provider",
+      "metric": "ProcessingMetricsData",
+      "processor": "ElevenLabsHttpTTSService#0",
+      "model": "eleven_v3",
+      "value_ms": 2273.95
+    },
+    {
+      "at": "2026-12-24T04:27:35.986579+00:00",
+      "kind": "provider",
+      "metric": "ProcessingMetricsData",
+      "processor": "ContextualScribeSTTService#0",
+      "model": "scribe_v2_realtime",
+      "value_ms": 957.34
+    },
+    {
+      "at": "2026-12-24T04:27:40.818206+00:00",
+      "kind": "provider",
+      "metric": "ProcessingMetricsData",
+      "processor": "ContextualScribeSTTService#0",
+      "model": "scribe_v2_realtime",
+      "value_ms": 231.33
+    },
+    {
+      "at": "2026-12-24T04:27:40.826402+00:00",
+      "kind": "provider",
+      "metric": "TTFBMetricsData",
+      "processor": "ContextualScribeSTTService#0",
+      "model": "scribe_v2_realtime",
+      "value_ms": 851.07
+    },
+    {
+      "at": "2026-12-24T04:27:45.123389+00:00",
+      "kind": "provider",
+      "metric": "TTFBMetricsData",
+      "processor": "ContextualScribeSTTService#0",
+      "model": "scribe_v2_realtime",
+      "value_ms": 836.18
+    },
+    {
+      "at": "2026-12-24T04:27:45.343603+00:00",
+      "kind": "turn",
+      "assistant_index": 24,
+      "vad_stop_to_turn_ms": null,
+      "policy_ms": 10.36,
+      "turn_to_first_audio_ms": 2492.47,
+      "vad_stop_to_first_audio_ms": 3338.74,
+      "interrupted": false,
+      "quiet_required_s": 2.5
+    },
+    {
+      "at": "2026-12-24T04:27:47.816719+00:00",
+      "kind": "provider",
+      "metric": "TTFBMetricsData",
+      "processor": "ElevenLabsHttpTTSService#0",
+      "model": "eleven_v3",
+      "value_ms": 804.8
+    },
+    {
+      "at": "2026-12-24T04:27:49.625131+00:00",
+      "kind": "provider",
+      "metric": "ProcessingMetricsData",
+      "processor": "ElevenLabsHttpTTSService#0",
+      "model": "eleven_v3",
+      "value_ms": 2613.53
+    }
+  ],
+  "interruptions": [
+    {
+      "at": "2026-12-24T04:25:05.654581+00:00",
+      "assistant_index": 8
+    }
+  ],
+  "idle_events": [
+    {
+      "at": "2026-12-24T04:24:25.240582+00:00",
+      "phase": "eligibility",
+      "checkin": 1
+    }
+  ],
+  "started_language": "ln",
+  "language_switches": [],
+  "time_limit_reached": false,
+  "duration_seconds": 259.9,
+  "demo_recording": null,
+  "max_duration_seconds": 300,
+  "max_probes": 3,
+  "min_probes": 2,
+  "withdrawn": [],
+  "recognition_confidence": null,
+  "unclear_turns": 0,
+  "dropped_segments": [
+    {
+      "at": "2026-12-24T04:26:03.709779+00:00",
+      "text": "Mm-hmm",
+      "confidence": null,
+      "reason": "hum_inside_answer"
+    }
+  ],
+  "questions_answered": 0,
+  "continuations": 8,
+  "schema_version": "3.0",
+  "study_id": "vaccine-perceptions",
+  "themes": [
+    "access",
+    "experience"
+  ]
+}

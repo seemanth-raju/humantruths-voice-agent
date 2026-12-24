@@ -2,11 +2,11 @@
 
 The participant's words are written by an LLM playing a persona, synthesised with a
 separate ElevenLabs voice, and injected as paced 16 kHz PCM. From there everything is
-the production path: Silero VAD, Gladia streaming STT, the interview policy, the LLM
+the production path: Silero VAD, ElevenLabs streaming STT, the interview policy, the LLM
 interviewer, ElevenLabs TTS and Pipecat interruption handling. One participant turn
 deliberately starts while the interviewer is still asking, to exercise barge-in.
 
-Uses provider credits (Gladia, ElevenLabs, Groq). Fictional persona, no microphone.
+Uses provider credits (ElevenLabs and the configured LLM). Fictional persona, no microphone.
 
     ./scripts/simulate.sh voice_converse --persona mother --minutes 6
 """
@@ -76,7 +76,8 @@ class ParticipantVoice:
         await asyncio.wait_for(self.runner, 6)
 
 
-async def run(persona, language, minutes, barge_in_turn, max_turns, output, participant_model):
+async def run(persona, language, minutes, barge_in_turn, max_turns, output, participant_model, barge_in_language=None,
+              barge_in_after=1.0):
     load_dotenv(override=False)
     output.mkdir(parents=True, exist_ok=True)
     async with aiohttp.ClientSession(trust_env=True) as http:
@@ -137,7 +138,7 @@ async def run(persona, language, minutes, barge_in_turn, max_turns, output, part
                     # last answer and talks over the start of the next question.
                     text, gloss, pcm = afterthought
                     afterthought = None
-                    await asyncio.sleep(1.0)
+                    await asyncio.sleep(barge_in_after)
                 else:
                     # Write and voice the reply while the question is still playing.
                     if research:
@@ -159,8 +160,11 @@ async def run(persona, language, minutes, barge_in_turn, max_turns, output, part
                 injecting = asyncio.create_task(inject(task, timeline, pcm, 1.5))
                 if research and n + 1 == barge_in_turn and state.phase == "research":
                     # Prepare the afterthought now, while the interviewer is thinking.
+                    spoken = NAMES[barge_in_language or language]
                     extra = system + ("\nYou have just remembered one more thing about what you said. Begin with a short "
-                                      "'sorry' or 'wait' in your language, then add it in one or two sentences.")
+                                      f"'sorry' or 'wait' in {spoken}, then add it in one or two sentences.")
+                    if barge_in_language:
+                        extra += f" Say this one remark entirely in {spoken}, as bilingual speakers do."
                     a_text, a_gloss = await participant_reply(interviewer, extra, dialogue, participant_model)
                     afterthought = (a_text, a_gloss, await voice.say(a_text))
                 await injecting
@@ -236,13 +240,15 @@ def main():
     parser.add_argument("--language", choices=["ln", "fr", "en"], default="ln")
     parser.add_argument("--minutes", type=float, default=6, help="Interview time limit before wrap-up.")
     parser.add_argument("--barge-in-turn", type=int, default=6, help="Participant turn that talks over the question.")
+    parser.add_argument("--barge-in-language", choices=["ln", "fr", "en"], help="Language of that remark, to test switching.")
+    parser.add_argument("--barge-in-after", type=float, default=1.0, help="Seconds into the question when it starts.")
     parser.add_argument("--max-turns", type=int, default=18)
     parser.add_argument("--participant-model", default="openai/gpt-oss-120b")
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
     output = args.output or Path("data/simulations") / f"voice-{args.persona}-{args.language}-{uuid4().hex[:6]}"
     report = asyncio.run(run(args.persona, args.language, args.minutes, args.barge_in_turn, args.max_turns,
-                             output, args.participant_model))
+                             output, args.participant_model, args.barge_in_language, args.barge_in_after))
     raise SystemExit(0 if report["passed"] else 1)
 
 

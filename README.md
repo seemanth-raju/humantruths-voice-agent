@@ -7,6 +7,7 @@ The interview has a greeting, verbal consent and an 18+ check. It then holds an 
 | Deliverable | Where |
 |---|---|
 | Sample call (full voice pipeline, Lingala, simulated participant) | [examples/sample_voice_call_ln.json](examples/sample_voice_call_ln.json) · [report](examples/sample_voice_call_ln_report.json) · [41 s of audio with an interruption](examples/sample_voice_call_ln_interruption.m4a) |
+| Full Lingala call with a French interruption (simulated participant) | [Audio, 4:34](examples/sample_full_call_ln_fr.m4a) · [transcript with English](examples/sample_full_call_ln_fr.md) · [record](examples/sample_full_call_ln_fr.json) |
 | Verification | `./scripts/verify.sh`, about 620 tests, no credentials needed · [docs/EVALUATION.md](docs/EVALUATION.md) |
 | Interview design | [docs/INTERVIEW_GUIDE.md](docs/INTERVIEW_GUIDE.md) · provider research: [docs/LINGALA_RESEARCH.md](docs/LINGALA_RESEARCH.md) |
 
@@ -14,12 +15,27 @@ The interview has a greeting, verbal consent and an 18+ check. It then holds an 
 
 **The protocol is separate from the conversation.** A deterministic Python policy ([app/interview.py](app/interview.py)) owns everything that must not vary: consent, eligibility, withdrawal, skipping, silence, the time limit, and which research objectives are still open. An LLM interviewer ([app/interviewer.py](app/interviewer.py)) decides *how* to explore the participant's perspective within those boundaries. It sees the objectives, rolling notes on the earlier conversation and the recent turns, and proposes the next question. The policy accepts the proposal only if it passes checks; otherwise a fixed question is spoken instead. Any finding in the record must cite the participant's exact words.
 
-### Why these choices
+### Speech providers for Lingala
+
+Few providers support Lingala, so I started from the ones that list it and tested on the exact model and endpoint the agent uses.
+
+**Speech recognition: ElevenLabs Scribe v2 Realtime.** I built the agent on Gladia `solaria-1` first, then compared the two:
+
+| | ElevenLabs | Gladia |
+|---|---:|---:|
+| Wrong letters, 8 synthetic Lingala clips | 8–9% | 17% |
+| Final text after speech ends, one recorded English call | 0.3 s | 0.8 s |
+
+Gladia also labelled Lingala as French and spelled it like French, which once switched the whole interview to French. Scribe needs help too: without a language hint, short Lingala answers came back as Hindi. It is therefore told the language and shown the agent's own greeting as context, never an expected answer, so it cannot be primed to hear a consent.
+
+**Voice: ElevenLabs Eleven v3.** It is the ElevenLabs model whose language list includes Lingala, and the same voice can continue in French when the participant switches. The cost is speed: about 0.8 s to start speaking, against 0.2 s for Flash v2.5, which is used for English only. Meta's MMS has a Lingala voice that runs locally, but its licence is non-commercial, so I did not pursue it.
+
+**What this does not show.** The test clips were spoken by ElevenLabs voices, which may favour ElevenLabs. No native speaker has judged the voice or the transcripts, and longer Lingala answers still contain many errors (see [Limitations](#limitations)). Before real use I would repeat the comparison with recordings of native speakers. The provider is a setting (`STT_PROVIDER`), so that needs no code change. More detail: [evaluation](docs/EVALUATION.md#4-recognition-elevenlabs-against-gladia) and [provider research](docs/LINGALA_RESEARCH.md).
+
+### Other choices
 
 | Choice | Reason |
 |---|---|
-| **ElevenLabs Scribe realtime** for recognition | On 8 synthetic Lingala clips, 8–9% wrong letters against 17% for Gladia, and about 0.3 s to final text against 0.8 s on a recorded English call. It is told the language and shown the agent's own greeting as context, never an expected answer, so it cannot be primed to hear a consent |
-| **Eleven v3** for the voice | It lists Lingala; Flash v2.5 is faster and is used for English |
 | **Gemini 3.6 Flash** as interviewer | In a replay of misheard answers it noticed when one made no sense; two faster models did not. It costs about 1 s more per turn |
 | **Python policy around the model** | Consent, age and withdrawal must not depend on a prompt |
 | **Pipecat with a silent reply** | Waiting for the model overlaps with waiting for the participant, so patience costs little extra delay |
@@ -106,7 +122,7 @@ A skip ("Please skip this question", "Passez cette question", "Leka motuna oyo")
 - If the participant carries on, the unheard reply is dropped and both parts become one answer.
 - If the agent had just started speaking, it stops, takes the question back and records it under `withdrawn`.
 
-**Interruptions.** While the agent speaks, "wait", "stop", "attends" or "zela" stops it at once, other speech needs three words, and "mm-hm" or "okay" never does. An interrupted prompt is marked `interrupted` in the record. "Repeat" after a check-in repeats the real question, not the check-in.
+**Interruptions.** While the agent speaks, 0.6 s of continuous voice stops it, without waiting for recognised words, which take one to two seconds to arrive. A shorter "wait", "stop", "attends" or "zela" stops it once recognised. A short "mm-hm" or "okay" does not. An interrupted prompt is marked `interrupted` in the record. "Repeat" after a check-in repeats the real question, not the check-in.
 
 **Language.** The agent starts in Lingala. It follows the participant into French after two clearly French turns. Borrowed French words inside a Lingala sentence do not flip the language. An explicit "parlons français" switches language and repeats the current question.
 
@@ -142,6 +158,8 @@ Examples (fictional, simulated participants): [voice call](examples/sample_voice
 
 The [audio excerpt](examples/sample_voice_call_ln_interruption.m4a) is from that voice call (transcript entries 8 to 10). The male voice is the interviewer; the female voice is the simulated participant, who cuts in with "Ah, wait" just after the interviewer starts a question. The interviewer stops, listens and asks again. The excerpt was cleaned for listening: small gaps added by the test recorder were removed and the volume was levelled.
 
+**Full call with a French interruption.** [Listen to the whole call](examples/sample_full_call_ln_fr.m4a) (4:34) or [read it with English translations](examples/sample_full_call_ln_fr.md). At 1:39 the simulated participant cuts in with "Attends, n'oublie pas que…" and slides from French back into Lingala. The interviewer stops 0.7 s later, in the middle of its question, and asks about what she said. I recorded two takes. This is the first; in the second, the question had already finished when the participant spoke, so there was no interruption to hear. The transcript page also lists what went wrong in this call.
+
 ## Testing
 
 | Tool | What it exercises |
@@ -172,7 +190,7 @@ These times run from the end of the participant's speech to the *start* of the a
 
 ## Limitations
 
-- **Short replies over the agent are ignored.** While the agent speaks, fewer than three words do not stop it, so that "mm-hm" does not. A two-word answer given during the greeting is therefore lost, and the silence check-in asks again.
+- **Short replies over the agent are ignored.** While the agent speaks, less than 0.6 s of voice or three words does not stop it, so that "mm-hm" does not. A two-word answer given during the greeting is therefore lost, and the silence check-in asks again.
 - **After a skip the next question is a fixed one**, because no model is consulted on that turn. If every remaining objective already has an answer, the interview moves to its closing question.
 - **Consent, age, stop and skip are recognised by phrase lists**, tested in three languages. At the gates, wording outside the lists is asked again, so garbled Lingala ages are repeated more often. Later in the interview it is treated as an answer unless the model notices, and then the participant is asked.
 - **Lingala quality is unverified.** The fixed Lingala prompts are drafts, and generated questions can contain wrong or unnatural words. The English gloss is written by the same model, so it shows what was *meant*, not what was said. A native speaker must review both before this is used with participants.

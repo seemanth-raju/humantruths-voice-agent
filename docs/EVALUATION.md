@@ -96,6 +96,18 @@ Consent, age, a barge-in, all four objectives and structural validation passed i
 
 After these runs, one more rule was corrected: "I don't wish to continue" now ends the interview, and "I don't want to continue vaccinating my kids" no longer does. Later, a live call showed that "Uh, yes, it's fine" was asked again at the consent question; hesitation sounds are now ignored at the consent and age questions, while "uh-uh" and an unfinished "Yes, um..." are still asked again. Everyday answers such as "Yes, ma'am", "Okay, yes" and "Sure" were added for the same reason. These changes are covered by unit tests; the voice runs and the Docker call were not repeated.
 
+**Faster interruption, and a full Lingala call with a French interruption.** After a human tester found the agent slow to stop, 0.6 s of continuous voice now stops it, without waiting for recognised words. Two Lingala calls were then recorded with a participant told to cut in in French:
+
+| | Take 1 ([published](../examples/sample_full_call_ln_fr.md)) | Take 2 |
+|---|---:|---:|
+| Length, outcome | 4.6 min, completed | 3.7 min, completed |
+| Interruption | agent stopped 0.7 s after the participant started | none: the question had already finished |
+| LLM questions applied | 7 / 7 | 5 / 7 |
+| End of speech → question, median (longest) | 3.3 s (4.2 s) | 2.9 s (5.1 s) |
+| Word error rate | 0.75 | 0.72 |
+
+Both had to repeat a gate question twice (age in take 1, consent in take 2), because short or garbled Lingala answers were not recognised. In both, the findings misread "mama na mobali na ngai" (my mother-in-law).
+
 **Docker.** A scripted WebRTC client held a ten-turn English call with the container: "I am confused" and "My son is 18" were asked again, "Stop, I'm tired" → "I'm not sure" was clarified, "Skip this question" skipped the objective, and "Please end this call" ended it as withdrawn. The record passed validation.
 
 ## 4. Recognition: ElevenLabs against Gladia
