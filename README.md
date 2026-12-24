@@ -55,6 +55,19 @@ flowchart LR
     P --> D[(SQLite JSON record)]
 ```
 
+### Designing for natural conversation
+
+A pause can mean someone is still thinking. The agent starts preparing a question during the pause. If the participant keeps talking, it discards the unsaid question and joins the two parts of the answer. When the participant has finished, a brief “Mm-hm” can acknowledge them while the next question is being prepared.
+
+In the [recorded English interview](examples/walkthrough.mp4) (see 2:46), both timers start when the participant stops speaking.
+
+| What the participant hears | Median | Maximum |
+|---|---:|---:|
+| First sound, including acknowledgements | **1.4 s** | 1.7 s |
+| Agent reply, excluding acknowledgements | **2.5 s** | 3.4 s |
+
+Five of the nine timed turns included an acknowledgement. On the other four, the reply itself was the first sound. Reporting both timings shows how long the silence lasted and how long the participant waited for the reply.
+
 ## Quick start
 
 Python 3.11.
