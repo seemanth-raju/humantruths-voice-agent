@@ -6,6 +6,7 @@ The interview has a greeting, verbal consent and an 18+ check. It then holds an 
 
 | Deliverable | Where |
 |---|---|
+| Walkthrough video, 4:54 | [examples/walkthrough.mp4](examples/walkthrough.mp4): a live English call, the call record, a live interruption (2:57), Lingala with a French interruption (3:30), and the design |
 | Sample call (full voice pipeline, Lingala, simulated participant) | [examples/sample_voice_call_ln.json](examples/sample_voice_call_ln.json) · [report](examples/sample_voice_call_ln_report.json) · [41 s of audio with an interruption](examples/sample_voice_call_ln_interruption.m4a) |
 | Full Lingala call with a French interruption (simulated participant) | [Audio, 4:34](examples/sample_full_call_ln_fr.m4a) · [transcript with English](examples/sample_full_call_ln_fr.md) · [record](examples/sample_full_call_ln_fr.json) |
 | Verification | `./scripts/verify.sh`, about 620 tests, no credentials needed · [docs/EVALUATION.md](docs/EVALUATION.md) |
