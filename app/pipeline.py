@@ -30,7 +30,8 @@ def make_aggregator(vad=None, *, user_speech_timeout=0.4, interrupt_min_words=No
     # While the bot is talking, a barge-in needs a few real words, so a cough, a
     # "thank you" hallucinated from noise, or the bot's own echo does not cut it off.
     words = int(os.getenv("INTERRUPT_MIN_WORDS", "3")) if interrupt_min_words is None else interrupt_min_words
-    start = [BargeInStrategy(min_words=words)] if words > 1 else [VADUserTurnStartStrategy()]
+    voice = float(os.getenv("INTERRUPT_SPEECH_SECONDS", "0.6"))   # 0 waits for words only
+    start = [BargeInStrategy(min_words=words, speech_seconds=voice)] if words > 1 else [VADUserTurnStartStrategy()]
     if smart_turn:
         # A turn-detection model listens to how the last words sounded: a finished
         # sentence ends the turn promptly, a trailing "and..." or "um" keeps the floor

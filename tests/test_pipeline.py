@@ -3,7 +3,7 @@ import asyncio
 
 import pytest
 from pipecat.frames.frames import (
-    BotStartedSpeakingFrame, BotStoppedSpeakingFrame, InterruptionFrame, TTSAudioRawFrame, TTSSpeakFrame,
+    BotStartedSpeakingFrame, BotStoppedSpeakingFrame, InputAudioRawFrame, InterruptionFrame, TTSAudioRawFrame, TTSSpeakFrame,
     TranscriptionFrame, VADUserStartedSpeakingFrame, VADUserStoppedSpeakingFrame,
 )
 from pipecat.pipeline.pipeline import Pipeline
@@ -546,3 +546,67 @@ async def test_a_stuck_hang_up_is_closed_once_the_browser_has_left():
     released.clear()   # a normal ending is left alone
     await asyncio.wait_for(run_until_gone(asyncio.create_task(asyncio.sleep(0)), asyncio.Event(), release), 1)
     assert not released
+
+
+def tone(seconds, level=6000):
+    """20 ms microphone frames of steady sound (or silence, at level 0)."""
+    import numpy as np
+    wave = (level * np.sin(np.arange(320) * 2 * np.pi * 200 / 16000)).astype(np.int16).tobytes()
+    return [InputAudioRawFrame(wave, 16000, 1) for _ in range(round(seconds / 0.02))]
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("asked_for,joined", [(0, True), (10, False)])
+async def test_agent_stops_for_a_voice_before_any_words_arrive(tmp_path, asked_for, joined):
+    """Recognised words take 1-2 s; the agent must not talk over the participant that long.
+    Early in a question the reply is taken back, later it is an ordinary interruption."""
+    state = Interview(language="en")
+    controller = InterviewProcessor(state, Store(tmp_path / "voice.sqlite"), idle_timeout=0, hold=0)
+    tts = FakeTTS()
+    task = PipelineTask(Pipeline([make_aggregator(), controller, tts, OutputTelemetry(controller)]))
+    runner = asyncio.create_task(PipelineRunner(handle_sigint=False).run(task))
+    try:
+        state.start(); state.respond("yes"); state.respond("yes")
+        await task.queue_frames([VADUserStartedSpeakingFrame(), TranscriptionFrame("My mother is against them.", "test", utc(), finalized=True),
+                                 VADUserStoppedSpeakingFrame()])
+        await until(lambda: len(tts.spoken) == 1 and controller.bot_started_at is not None)
+        controller.bot_started_at -= asked_for
+        before, earlier = tts.interruptions, len(state.interruptions)
+        # A listening sound, and the pause the voice detector waits out, do not stop the agent.
+        await task.queue_frames([VADUserStartedSpeakingFrame(), *tone(0.4), *tone(0.5, 0), VADUserStoppedSpeakingFrame()])
+        await asyncio.sleep(0.3)
+        assert tts.interruptions == before
+        await task.queue_frames([VADUserStartedSpeakingFrame(), *tone(0.7)])
+        await until(lambda: tts.interruptions == before + 1)
+        assert len(state.withdrawn) == joined and len(state.interruptions) == earlier + (not joined)
+        await task.queue_frames([TranscriptionFrame("Wait, sorry, she decides these things.", "test", utc(), finalized=True),
+                                 VADUserStoppedSpeakingFrame()])
+        await until(lambda: len(tts.spoken) == 2)
+        said = [a["text"] for a in state.answers]
+        assert said == (["My mother is against them. Wait, sorry, she decides these things."] if joined else
+                        ["My mother is against them.", "Wait, sorry, she decides these things."])
+        assert validate(state.record())["passed"]
+    finally:
+        await task.cancel()
+        await asyncio.wait_for(runner, 5)
+
+
+@pytest.mark.asyncio
+async def test_a_voice_without_words_does_not_lose_the_question(tmp_path):
+    """A sound that recognition finds no words in: the agent stopped, then asks again."""
+    state = Interview(language="en")
+    controller = InterviewProcessor(state, Store(tmp_path / "noise.sqlite"), idle_timeout=0, hold=0)
+    tts = FakeTTS()
+    task = PipelineTask(Pipeline([make_aggregator(), controller, tts, OutputTelemetry(controller)]))
+    runner = asyncio.create_task(PipelineRunner(handle_sigint=False).run(task))
+    try:
+        state.start(); state.respond("yes"); state.respond("yes")
+        await task.queue_frames([VADUserStartedSpeakingFrame(), TranscriptionFrame("My mother is against them.", "test", utc(), finalized=True),
+                                 VADUserStoppedSpeakingFrame()])
+        await until(lambda: len(tts.spoken) == 1 and controller.bot_started_at is not None)
+        await task.queue_frames([VADUserStartedSpeakingFrame(), *tone(0.7), VADUserStoppedSpeakingFrame()])
+        await until(lambda: len(tts.spoken) == 2)
+        assert len(state.answers) == 1 and state.status == "active"
+    finally:
+        await task.cancel()
+        await asyncio.wait_for(runner, 5)

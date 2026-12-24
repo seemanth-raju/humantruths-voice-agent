@@ -1,6 +1,9 @@
 """Turn-taking rules on top of Pipecat: when the participant is done, when the agent stops."""
+import numpy as np
+
 from pipecat.audio.turn.smart_turn.local_smart_turn_v3 import LocalSmartTurnAnalyzerV3
-from pipecat.frames.frames import InterimTranscriptionFrame, TranscriptionFrame, UninterruptibleFrame
+from pipecat.frames.frames import (InputAudioRawFrame, InterimTranscriptionFrame, TranscriptionFrame, UninterruptibleFrame,
+                                   VADUserStartedSpeakingFrame, VADUserStoppedSpeakingFrame)
 from pipecat.processors.frame_processor import FrameDirection
 from pipecat.turns.types import ProcessFrameResult
 from pipecat.turns.user_start import MinWordsUserTurnStartStrategy
@@ -50,7 +53,42 @@ class ConfidentSmartTurn(LocalSmartTurnAnalyzerV3):
 
 
 class BargeInStrategy(MinWordsUserTurnStartStrategy):
-    """While the agent talks: "wait" stops it, "hmm okay" does not, other speech needs a few words."""
+    """While the agent talks: "wait" stops it, "hmm okay" does not, other speech needs a few words.
+
+    Recognised words take one to two seconds to arrive, so an interruption used to be talked
+    over for that long. `speech_seconds` of actual voice therefore also stops the agent. A
+    listening sound is shorter than that.
+    """
+    def __init__(self, *, speech_seconds=0.0, **kwargs):
+        super().__init__(**kwargs)
+        self._speech_seconds = speech_seconds
+        self._over_agent = False   # they are speaking, and started or went on while the agent talked
+        self._voiced = self._peak = 0.0
+
+    async def reset(self):
+        await super().reset()
+        self._over_agent = False
+
+    async def process_frame(self, frame):
+        if isinstance(frame, VADUserStartedSpeakingFrame):
+            self._over_agent, self._voiced, self._peak = True, 0.0, 0.0
+        elif isinstance(frame, VADUserStoppedSpeakingFrame):
+            self._over_agent = False
+        elif (isinstance(frame, InputAudioRawFrame) and self._speech_seconds and self._over_agent
+              and self._bot_speaking and self._enough_voice(frame)):
+            await self.trigger_user_turn_started()
+            return ProcessFrameResult.STOP
+        return await super().process_frame(frame)
+
+    def _enough_voice(self, frame):
+        """Count sound, not time: the voice detector waits out a pause before it says "stopped"."""
+        samples = np.frombuffer(frame.audio, dtype=np.int16).astype(np.float32)
+        level = float(np.sqrt(np.mean(samples ** 2))) if samples.size else 0.0
+        self._peak = max(self._peak, level)
+        if level > max(150.0, 0.15 * self._peak):
+            self._voiced += samples.size / (frame.sample_rate * frame.num_channels)
+        return self._voiced >= self._speech_seconds
+
     async def _handle_transcription(self, frame: TranscriptionFrame | InterimTranscriptionFrame):
         if self._bot_speaking:
             words = normalize(frame.text).split()
